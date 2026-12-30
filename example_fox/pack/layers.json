@@ -1,0 +1,3712 @@
+{
+  "format": "layer-pack/1",
+  "title": "狐耳角色",
+  "canvas": {
+    "w": 2000,
+    "h": 1125
+  },
+  "pixels_per_unit": 2,
+  "original": "original.webp",
+  "groups": [
+    {
+      "name": "臉同眼",
+      "character": true
+    },
+    {
+      "name": "頭髮",
+      "character": true
+    },
+    {
+      "name": "耳仔同鈴鐺",
+      "character": true
+    },
+    {
+      "name": "衣服同胸前飾物",
+      "character": true
+    },
+    {
+      "name": "手腳",
+      "character": true
+    },
+    {
+      "name": "環境光",
+      "character": false
+    },
+    {
+      "name": "前景",
+      "character": false
+    },
+    {
+      "name": "花瓣",
+      "character": false
+    },
+    {
+      "name": "遠景",
+      "character": false
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "name": "天空",
+      "group": "遠景",
+      "file": "layers/sky.png",
+      "x": -18.0,
+      "y": -18.0,
+      "w": 2036.0,
+      "h": 1161.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.28
+    },
+    {
+      "id": "meteors",
+      "name": "流星",
+      "group": "遠景",
+      "file": "layers/meteors.png",
+      "x": 8.5,
+      "y": 0.0,
+      "w": 1747.0,
+      "h": 250.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": 0.58
+    },
+    {
+      "id": "stars",
+      "name": "細星星",
+      "group": "遠景",
+      "file": "layers/stars.png",
+      "x": 72.0,
+      "y": 0.0,
+      "w": 1840.0,
+      "h": 661.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.81
+    },
+    {
+      "id": "star_glow",
+      "name": "大星光暈",
+      "group": "遠景",
+      "file": "layers/star_glow.png",
+      "x": 1369.5,
+      "y": 143.5,
+      "w": 209.0,
+      "h": 155.0,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "star_big",
+      "name": "大星",
+      "group": "遠景",
+      "file": "layers/star_big.png",
+      "x": 1369.0,
+      "y": 162.0,
+      "w": 140.5,
+      "h": 125.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": 1
+    },
+    {
+      "id": "cloud_l",
+      "name": "左邊雲",
+      "group": "遠景",
+      "file": "layers/cloud_l.png",
+      "x": -342.0,
+      "y": 98.0,
+      "w": 1020.5,
+      "h": 759.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "float",
+        "dx": 14,
+        "dy": 2,
+        "turns": 1,
+        "phase": 0
+      },
+      "visible": 0.25
+    },
+    {
+      "id": "cloud_r",
+      "name": "右邊雲",
+      "group": "遠景",
+      "file": "layers/cloud_r.png",
+      "x": 1171.0,
+      "y": 154.0,
+      "w": 1195.0,
+      "h": 831.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "float",
+        "dx": 18,
+        "dy": 2,
+        "turns": 1,
+        "phase": 0.3
+      },
+      "visible": 0.19
+    },
+    {
+      "id": "tree_l",
+      "name": "左邊樹叢",
+      "group": "遠景",
+      "file": "layers/tree_l.png",
+      "x": 0.0,
+      "y": 381.5,
+      "w": 951.0,
+      "h": 743.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.19
+    },
+    {
+      "id": "tree_r",
+      "name": "右邊樹叢",
+      "group": "遠景",
+      "file": "layers/tree_r.png",
+      "x": 1051.5,
+      "y": 412.0,
+      "w": 948.5,
+      "h": 713.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.55
+    },
+    {
+      "id": "leaf1",
+      "name": "樹葉主枝",
+      "group": "前景",
+      "file": "layers/leaf1.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 323.0,
+      "h": 160.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          16.3,
+          8.2
+        ],
+        "swing": 1.2,
+        "turns": 6,
+        "phase": 0
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "leaf2",
+      "name": "亮綠樹葉",
+      "group": "前景",
+      "file": "layers/leaf2.png",
+      "x": 289.0,
+      "y": 0.0,
+      "w": 236.0,
+      "h": 87.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          297.6,
+          4.6
+        ],
+        "swing": 1.8,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 0.93
+    },
+    {
+      "id": "leaf3",
+      "name": "左邊垂葉",
+      "group": "前景",
+      "file": "layers/leaf3.png",
+      "x": 0.0,
+      "y": 120.5,
+      "w": 45.5,
+      "h": 153.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          2.5,
+          126.9
+        ],
+        "swing": 2.5,
+        "turns": 6,
+        "phase": 0.3
+      },
+      "visible": 1
+    },
+    {
+      "id": "sun",
+      "name": "太陽光暈",
+      "group": "環境光",
+      "file": "layers/sun.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 525.5,
+      "h": 463.5,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "haze",
+      "name": "環境柔光",
+      "group": "環境光",
+      "file": "layers/haze.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 2000.0,
+      "h": 1125.0,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "field_b",
+      "name": "後面花田",
+      "group": "遠景",
+      "file": "layers/field_b.png",
+      "x": 0.0,
+      "y": 919.0,
+      "w": 2000.0,
+      "h": 206.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.21
+    },
+    {
+      "id": "petal1",
+      "name": "蝴蝶",
+      "group": "花瓣",
+      "file": "layers/petal1.png",
+      "x": 1239.0,
+      "y": 268.5,
+      "w": 95.0,
+      "h": 140.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "float",
+        "dx": 16,
+        "dy": 11,
+        "turns": 3,
+        "phase": 0.15
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal2",
+      "name": "花瓣 2",
+      "group": "花瓣",
+      "file": "layers/petal2.png",
+      "x": 1878.5,
+      "y": 138.5,
+      "w": 112.5,
+      "h": 43.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -792,
+        "dy": 1002,
+        "spin": 301,
+        "turns": 3,
+        "phase": 0.594
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal3",
+      "name": "花瓣 3",
+      "group": "花瓣",
+      "file": "layers/petal3.png",
+      "x": -0.5,
+      "y": 352.0,
+      "w": 68.5,
+      "h": 65.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -704,
+        "dy": 865,
+        "spin": -201,
+        "turns": 3,
+        "phase": 0.289
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal4",
+      "name": "花瓣 4",
+      "group": "花瓣",
+      "file": "layers/petal4.png",
+      "x": 1284.0,
+      "y": 752.0,
+      "w": 77.5,
+      "h": 62.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -615,
+        "dy": 1047,
+        "spin": 362,
+        "turns": 3,
+        "phase": 0.783
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal5",
+      "name": "花瓣 5",
+      "group": "花瓣",
+      "file": "layers/petal5.png",
+      "x": 1788.0,
+      "y": 561.0,
+      "w": 52.5,
+      "h": 84.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -527,
+        "dy": 909,
+        "spin": -263,
+        "turns": 3,
+        "phase": 0.478
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal6",
+      "name": "花瓣 6",
+      "group": "花瓣",
+      "file": "layers/petal6.png",
+      "x": 1577.5,
+      "y": 742.0,
+      "w": 54.0,
+      "h": 76.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -799,
+        "dy": 1092,
+        "spin": 163,
+        "turns": 3,
+        "phase": 0.172
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal7",
+      "name": "花瓣 7",
+      "group": "花瓣",
+      "file": "layers/petal7.png",
+      "x": 895.0,
+      "y": 63.0,
+      "w": 79.5,
+      "h": 36.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -711,
+        "dy": 954,
+        "spin": -324,
+        "turns": 3,
+        "phase": 0.667
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal8",
+      "name": "花瓣 8",
+      "group": "花瓣",
+      "file": "layers/petal8.png",
+      "x": 123.0,
+      "y": 134.0,
+      "w": 42.0,
+      "h": 46.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -622,
+        "dy": 1136,
+        "spin": 225,
+        "turns": 2,
+        "phase": 0.361
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal9",
+      "name": "花瓣 9",
+      "group": "花瓣",
+      "file": "layers/petal9.png",
+      "x": 1843.5,
+      "y": 653.0,
+      "w": 77.5,
+      "h": 32.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -534,
+        "dy": 999,
+        "spin": -386,
+        "turns": 3,
+        "phase": 0.855
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal10",
+      "name": "花瓣 10",
+      "group": "花瓣",
+      "file": "layers/petal10.png",
+      "x": 343.5,
+      "y": 282.0,
+      "w": 49.0,
+      "h": 22.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -806,
+        "dy": 861,
+        "spin": 286,
+        "turns": 2,
+        "phase": 0.55
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal11",
+      "name": "花瓣 11",
+      "group": "花瓣",
+      "file": "layers/petal11.png",
+      "x": 40.5,
+      "y": 442.5,
+      "w": 43.0,
+      "h": 33.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -718,
+        "dy": 1043,
+        "spin": -187,
+        "turns": 2,
+        "phase": 0.244
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal12",
+      "name": "花瓣 12",
+      "group": "花瓣",
+      "file": "layers/petal12.png",
+      "x": 1963.0,
+      "y": 631.5,
+      "w": 37.5,
+      "h": 22.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -629,
+        "dy": 906,
+        "spin": 348,
+        "turns": 2,
+        "phase": 0.739
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal13",
+      "name": "花瓣 13",
+      "group": "花瓣",
+      "file": "layers/petal13.png",
+      "x": 1921.5,
+      "y": 606.5,
+      "w": 45.5,
+      "h": 32.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -541,
+        "dy": 1088,
+        "spin": -248,
+        "turns": 2,
+        "phase": 0.433
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal14",
+      "name": "花瓣 14",
+      "group": "花瓣",
+      "file": "layers/petal14.png",
+      "x": 1799.5,
+      "y": 92.5,
+      "w": 38.0,
+      "h": 32.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -813,
+        "dy": 951,
+        "spin": 149,
+        "turns": 2,
+        "phase": 0.128
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal15",
+      "name": "花瓣 15",
+      "group": "花瓣",
+      "file": "layers/petal15.png",
+      "x": 1047.5,
+      "y": 418.5,
+      "w": 39.5,
+      "h": 23.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -725,
+        "dy": 1133,
+        "spin": -310,
+        "turns": 2,
+        "phase": 0.622
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal16",
+      "name": "花瓣 16",
+      "group": "花瓣",
+      "file": "layers/petal16.png",
+      "x": 1397.0,
+      "y": 652.0,
+      "w": 35.0,
+      "h": 28.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -636,
+        "dy": 995,
+        "spin": 210,
+        "turns": 2,
+        "phase": 0.316
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal17",
+      "name": "花瓣 17",
+      "group": "花瓣",
+      "file": "layers/petal17.png",
+      "x": 1598.0,
+      "y": 865.5,
+      "w": 20.5,
+      "h": 27.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -548,
+        "dy": 858,
+        "spin": -371,
+        "turns": 2,
+        "phase": 0.811
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal18",
+      "name": "花瓣 18",
+      "group": "花瓣",
+      "file": "layers/petal18.png",
+      "x": 302.5,
+      "y": 165.5,
+      "w": 34.0,
+      "h": 15.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -820,
+        "dy": 1040,
+        "spin": 272,
+        "turns": 2,
+        "phase": 0.505
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal19",
+      "name": "花瓣 19",
+      "group": "花瓣",
+      "file": "layers/petal19.png",
+      "x": 987.0,
+      "y": 26.0,
+      "w": 29.5,
+      "h": 10.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -732,
+        "dy": 902,
+        "spin": -172,
+        "turns": 2,
+        "phase": 0.2
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal20",
+      "name": "花瓣 20",
+      "group": "花瓣",
+      "file": "layers/petal20.png",
+      "x": 417.0,
+      "y": 276.0,
+      "w": 17.0,
+      "h": 21.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -643,
+        "dy": 1085,
+        "spin": 333,
+        "turns": 2,
+        "phase": 0.694
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal21",
+      "name": "花瓣 21",
+      "group": "花瓣",
+      "file": "layers/petal21.png",
+      "x": 1642.0,
+      "y": 811.5,
+      "w": 15.0,
+      "h": 17.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -555,
+        "dy": 947,
+        "spin": -234,
+        "turns": 2,
+        "phase": 0.389
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal22",
+      "name": "花瓣 22",
+      "group": "花瓣",
+      "file": "layers/petal22.png",
+      "x": 1367.0,
+      "y": 680.5,
+      "w": 17.0,
+      "h": 24.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -827,
+        "dy": 1129,
+        "spin": 394,
+        "turns": 2,
+        "phase": 0.883
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal23",
+      "name": "花瓣 23",
+      "group": "花瓣",
+      "file": "layers/petal23.png",
+      "x": 1031.0,
+      "y": 30.0,
+      "w": 19.0,
+      "h": 8.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -739,
+        "dy": 992,
+        "spin": -295,
+        "turns": 2,
+        "phase": 0.577
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal24",
+      "name": "花瓣 24",
+      "group": "花瓣",
+      "file": "layers/petal24.png",
+      "x": 427.5,
+      "y": 260.0,
+      "w": 19.0,
+      "h": 10.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -650,
+        "dy": 854,
+        "spin": 196,
+        "turns": 2,
+        "phase": 0.272
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal25",
+      "name": "花瓣 25",
+      "group": "花瓣",
+      "file": "layers/petal25.png",
+      "x": 353.0,
+      "y": 184.5,
+      "w": 17.5,
+      "h": 13.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -562,
+        "dy": 1036,
+        "spin": -357,
+        "turns": 2,
+        "phase": 0.766
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal26",
+      "name": "花瓣 26",
+      "group": "花瓣",
+      "file": "layers/petal26.png",
+      "x": 1104.5,
+      "y": 406.5,
+      "w": 15.0,
+      "h": 6.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -834,
+        "dy": 899,
+        "spin": 257,
+        "turns": 2,
+        "phase": 0.461
+      },
+      "visible": 1
+    },
+    {
+      "id": "petal28",
+      "name": "花瓣 27",
+      "group": "花瓣",
+      "file": "layers/petal28.png",
+      "x": 1936.0,
+      "y": 653.0,
+      "w": 11.0,
+      "h": 4.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -746,
+        "dy": 1081,
+        "spin": -158,
+        "turns": 2,
+        "phase": 0.155
+      },
+      "visible": 1
+    },
+    {
+      "id": "hb_l",
+      "name": "左後髮",
+      "group": "頭髮",
+      "file": "layers/hb_l.png",
+      "x": 174.0,
+      "y": 256.5,
+      "w": 473.5,
+      "h": 745.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          553.4,
+          292.9
+        ],
+        "tip": [
+          268.1,
+          928.2
+        ],
+        "segments": 4,
+        "swing": 3,
+        "turns": 6,
+        "phase": 0.05
+      },
+      "visible": 0.2
+    },
+    {
+      "id": "hb_r",
+      "name": "右後髮",
+      "group": "頭髮",
+      "file": "layers/hb_r.png",
+      "x": 682.5,
+      "y": 230.0,
+      "w": 588.5,
+      "h": 782.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          799.6,
+          268.2
+        ],
+        "tip": [
+          1153.9,
+          935.1
+        ],
+        "segments": 4,
+        "swing": 3,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 0.17
+    },
+    {
+      "id": "hb_c",
+      "name": "後腦頭髮",
+      "group": "頭髮",
+      "file": "layers/hb_c.png",
+      "x": 498.0,
+      "y": 79.5,
+      "w": 297.5,
+      "h": 259.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.0
+    },
+    {
+      "id": "tassel_l",
+      "name": "左鈴鐺飄帶",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/tassel_l.png",
+      "x": 373.5,
+      "y": 256.0,
+      "w": 121.0,
+      "h": 143.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          458.6,
+          262.2
+        ],
+        "tip": [
+          409.4,
+          392.8
+        ],
+        "segments": 4,
+        "swing": 6,
+        "turns": 6,
+        "phase": 0.1
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "tail_l1",
+      "name": "左長髮",
+      "group": "頭髮",
+      "file": "layers/tail_l1.png",
+      "x": 154.0,
+      "y": 251.5,
+      "w": 394.0,
+      "h": 549.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          493.6,
+          283.6
+        ],
+        "tip": [
+          200.5,
+          724.8
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0
+      },
+      "visible": 0.95
+    },
+    {
+      "id": "tail_l2",
+      "name": "左長髮細束",
+      "group": "頭髮",
+      "file": "layers/tail_l2.png",
+      "x": 331.5,
+      "y": 323.5,
+      "w": 207.5,
+      "h": 217.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          529.5,
+          333.4
+        ],
+        "tip": [
+          341.0,
+          530.5
+        ],
+        "segments": 4,
+        "swing": 6,
+        "turns": 6,
+        "phase": 0.1
+      },
+      "visible": 1
+    },
+    {
+      "id": "tail_r1",
+      "name": "右長髮",
+      "group": "頭髮",
+      "file": "layers/tail_r1.png",
+      "x": 772.0,
+      "y": 204.0,
+      "w": 505.5,
+      "h": 577.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          811.6,
+          232.0
+        ],
+        "tip": [
+          1243.0,
+          724.6
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.15
+      },
+      "visible": 0.92
+    },
+    {
+      "id": "tail_r2",
+      "name": "右長髮細束",
+      "group": "頭髮",
+      "file": "layers/tail_r2.png",
+      "x": 861.0,
+      "y": 393.5,
+      "w": 216.0,
+      "h": 126.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          868.7,
+          402.8
+        ],
+        "tip": [
+          1069.3,
+          510.7
+        ],
+        "segments": 4,
+        "swing": 6,
+        "turns": 6,
+        "phase": 0.25
+      },
+      "visible": 0.57
+    },
+    {
+      "id": "tassel_r",
+      "name": "右鈴鐺飄帶",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/tassel_r.png",
+      "x": 820.0,
+      "y": 222.0,
+      "w": 147.0,
+      "h": 149.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          848.8,
+          228.6
+        ],
+        "tip": [
+          938.2,
+          364.9
+        ],
+        "segments": 4,
+        "swing": 6,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 1
+    },
+    {
+      "id": "bell_l",
+      "name": "左鈴鐺",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/bell_l.png",
+      "x": 452.0,
+      "y": 166.5,
+      "w": 97.0,
+      "h": 96.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          500.5,
+          171.4
+        ],
+        "swing": 2.5,
+        "turns": 6,
+        "phase": 0
+      },
+      "visible": 0.47
+    },
+    {
+      "id": "bell_r",
+      "name": "右鈴鐺",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/bell_r.png",
+      "x": 752.5,
+      "y": 129.5,
+      "w": 99.5,
+      "h": 101.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          802.0,
+          134.7
+        ],
+        "swing": 2.5,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 0.74
+    },
+    {
+      "id": "ear_l",
+      "name": "左耳",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/ear_l.png",
+      "x": 433.0,
+      "y": 25.5,
+      "w": 152.0,
+      "h": 165.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          539.8,
+          158.0
+        ],
+        "swing": 1.2,
+        "turns": 6,
+        "phase": 0
+      },
+      "visible": 0.97
+    },
+    {
+      "id": "ear_r",
+      "name": "右耳",
+      "group": "耳仔同鈴鐺",
+      "file": "layers/ear_r.png",
+      "x": 677.0,
+      "y": -30.5,
+      "w": 175.5,
+      "h": 193.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          729.2,
+          124.9
+        ],
+        "swing": 1.2,
+        "turns": 6,
+        "phase": 0.5
+      },
+      "visible": 0.95
+    },
+    {
+      "id": "sleeve_l",
+      "name": "左衫袖",
+      "group": "手腳",
+      "file": "layers/sleeve_l.png",
+      "x": 303.5,
+      "y": 491.0,
+      "w": 347.5,
+      "h": 465.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "visible": 0.78
+    },
+    {
+      "id": "skirt_b",
+      "name": "裙擺內側（腳後面補色）",
+      "group": "衣服同胸前飾物",
+      "file": "layers/skirt_b.png",
+      "x": 626.0,
+      "y": 726.0,
+      "w": 303.0,
+      "h": 241.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "skirt"
+      ],
+      "visible": 0.0
+    },
+    {
+      "id": "torso",
+      "name": "上身",
+      "group": "衣服同胸前飾物",
+      "file": "layers/torso.png",
+      "x": 473.0,
+      "y": 296.0,
+      "w": 407.0,
+      "h": 461.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "motion": {
+        "type": "breathe",
+        "pivot": [
+          720,
+          720
+        ],
+        "sx": 0.004,
+        "sy": 0.008,
+        "turns": 8,
+        "phase": 0
+      },
+      "visible": 0.64
+    },
+    {
+      "id": "cuff_r",
+      "name": "右衫袖同紅袖口",
+      "group": "手腳",
+      "file": "layers/cuff_r.png",
+      "x": 788.5,
+      "y": 516.5,
+      "w": 254.0,
+      "h": 189.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "visible": 0.43
+    },
+    {
+      "id": "arm_r",
+      "name": "舉起嘅前臂",
+      "group": "手腳",
+      "file": "layers/arm_r.png",
+      "x": 893.5,
+      "y": 454.5,
+      "w": 77.0,
+      "h": 222.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "visible": 0.79
+    },
+    {
+      "id": "hand_r",
+      "name": "舉起嘅手掌（手腕起）",
+      "group": "手腳",
+      "file": "layers/hand_r.png",
+      "x": 808.5,
+      "y": 365.0,
+      "w": 125.0,
+      "h": 128.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 1
+    },
+    {
+      "id": "apron",
+      "name": "圍裙",
+      "group": "衣服同胸前飾物",
+      "file": "layers/apron.png",
+      "x": 583.0,
+      "y": 619.5,
+      "w": 454.5,
+      "h": 329.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle",
+        "code"
+      ],
+      "drawings": [
+        "skirt"
+      ],
+      "visible": 0.24
+    },
+    {
+      "id": "hem",
+      "name": "裙擺後幅",
+      "group": "衣服同胸前飾物",
+      "file": "layers/hem.png",
+      "x": 891.5,
+      "y": 872.0,
+      "w": 129.5,
+      "h": 119.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "code"
+      ],
+      "drawings": [],
+      "visible": 0.56
+    },
+    {
+      "id": "leg_b",
+      "name": "後面嘅腳",
+      "group": "手腳",
+      "file": "layers/leg_b.png",
+      "x": 666.5,
+      "y": 632.0,
+      "w": 1006.0,
+      "h": 584.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "legs"
+      ],
+      "visible": 0.52
+    },
+    {
+      "id": "leg_shade_b",
+      "name": "前腳投落後腳嘅陰影",
+      "group": "手腳",
+      "file": "layers/leg_shade_b.png",
+      "x": 767.0,
+      "y": 799.0,
+      "w": 110.5,
+      "h": 160.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "legs"
+      ],
+      "visible": 0.0
+    },
+    {
+      "id": "ring_b",
+      "name": "腳環後半圈",
+      "group": "手腳",
+      "file": "layers/ring_b.png",
+      "x": 1147.0,
+      "y": 1008.0,
+      "w": 101.0,
+      "h": 98.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.03
+    },
+    {
+      "id": "leg_a",
+      "name": "前面嘅腳",
+      "group": "手腳",
+      "file": "layers/leg_a.png",
+      "x": 611.5,
+      "y": 641.0,
+      "w": 795.0,
+      "h": 566.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "legs"
+      ],
+      "visible": 0.77
+    },
+    {
+      "id": "leg_shade_a",
+      "name": "裙邊投落前腳嘅陰影",
+      "group": "手腳",
+      "file": "layers/leg_shade_a.png",
+      "x": 601.0,
+      "y": 729.5,
+      "w": 101.5,
+      "h": 191.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "legs"
+      ],
+      "visible": 0.34
+    },
+    {
+      "id": "ank_shadow",
+      "name": "腳環鈴鐺陰影（腳腕）",
+      "group": "手腳",
+      "file": "layers/ank_shadow.png",
+      "x": 1164.5,
+      "y": 1009.0,
+      "w": 89.0,
+      "h": 114.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "legs"
+      ],
+      "visible": 0.19
+    },
+    {
+      "id": "ring_f",
+      "name": "腳環前半圈",
+      "group": "手腳",
+      "file": "layers/ring_f.png",
+      "x": 1142.0,
+      "y": 1007.0,
+      "w": 102.5,
+      "h": 95.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.73
+    },
+    {
+      "id": "abell1",
+      "name": "腳環鈴鐺 1",
+      "group": "手腳",
+      "file": "layers/abell1.png",
+      "x": 1140.5,
+      "y": 1091.5,
+      "w": 26.5,
+      "h": 32.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.55
+    },
+    {
+      "id": "abell2",
+      "name": "腳環鈴鐺 2",
+      "group": "手腳",
+      "file": "layers/abell2.png",
+      "x": 1159.5,
+      "y": 1058.0,
+      "w": 25.5,
+      "h": 30.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.75
+    },
+    {
+      "id": "abell3",
+      "name": "腳環鈴鐺 3",
+      "group": "手腳",
+      "file": "layers/abell3.png",
+      "x": 1197.5,
+      "y": 1022.5,
+      "w": 26.0,
+      "h": 30.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.47
+    },
+    {
+      "id": "abell4",
+      "name": "腳環鈴鐺 4",
+      "group": "手腳",
+      "file": "layers/abell4.png",
+      "x": 1235.0,
+      "y": 1015.0,
+      "w": 23.5,
+      "h": 26.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.82
+    },
+    {
+      "id": "apron_f",
+      "name": "圍裙前荷葉邊",
+      "group": "衣服同胸前飾物",
+      "file": "layers/apron_f.png",
+      "x": 583.0,
+      "y": 691.0,
+      "w": 117.5,
+      "h": 258.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "skirt"
+      ],
+      "visible": 0.97
+    },
+    {
+      "id": "chain_n",
+      "name": "頸珠鏈",
+      "group": "衣服同胸前飾物",
+      "file": "layers/chain_n.png",
+      "x": 678.5,
+      "y": 374.0,
+      "w": 61.0,
+      "h": 113.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.91
+    },
+    {
+      "id": "ribbon_l",
+      "name": "胸前左飄帶",
+      "group": "衣服同胸前飾物",
+      "file": "layers/ribbon_l.png",
+      "x": 714.5,
+      "y": 479.0,
+      "w": 24.0,
+      "h": 130.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          726.5,
+          483.3
+        ],
+        "tip": [
+          726.5,
+          605.2
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.1
+      },
+      "visible": 0.87
+    },
+    {
+      "id": "ribbon_r",
+      "name": "胸前右飄帶",
+      "group": "衣服同胸前飾物",
+      "file": "layers/ribbon_r.png",
+      "x": 734.5,
+      "y": 480.5,
+      "w": 49.0,
+      "h": 134.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "motion": {
+        "type": "chain",
+        "root": [
+          753.9,
+          485.0
+        ],
+        "tip": [
+          764.1,
+          610.5
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 0.88
+    },
+    {
+      "id": "chain_c",
+      "name": "胸前珠鏈",
+      "group": "衣服同胸前飾物",
+      "file": "layers/chain_c.png",
+      "x": 651.5,
+      "y": 495.0,
+      "w": 149.0,
+      "h": 146.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.99
+    },
+    {
+      "id": "bow",
+      "name": "蝴蝶結",
+      "group": "衣服同胸前飾物",
+      "file": "layers/bow.png",
+      "x": 664.0,
+      "y": 453.0,
+      "w": 135.5,
+      "h": 60.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "clothes"
+      ],
+      "visible": 0.93
+    },
+    {
+      "id": "bell_c",
+      "name": "胸前金鈴",
+      "group": "衣服同胸前飾物",
+      "file": "layers/bell_c.png",
+      "x": 726.0,
+      "y": 470.5,
+      "w": 22.0,
+      "h": 23.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 1
+    },
+    {
+      "id": "face",
+      "name": "素面",
+      "group": "臉同眼",
+      "file": "layers/face.png",
+      "x": 546.0,
+      "y": 118.0,
+      "w": 196.5,
+      "h": 239.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 0.29
+    },
+    {
+      "id": "shadow",
+      "name": "劉海陰影",
+      "group": "臉同眼",
+      "file": "layers/shadow.png",
+      "x": 546.0,
+      "y": 118.0,
+      "w": 196.5,
+      "h": 194.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 0.01
+    },
+    {
+      "id": "crease_l",
+      "name": "左雙眼皮",
+      "group": "臉同眼",
+      "file": "layers/crease_l.png",
+      "x": 565.0,
+      "y": 241.0,
+      "w": 33.0,
+      "h": 24.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 0.94
+    },
+    {
+      "id": "eye_white_l",
+      "name": "左眼白",
+      "group": "臉同眼",
+      "file": "layers/eye_white_l.png",
+      "x": 566.5,
+      "y": 249.0,
+      "w": 46.5,
+      "h": 30.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.16
+    },
+    {
+      "id": "eye_shade_l",
+      "name": "左眼白陰影",
+      "group": "臉同眼",
+      "file": "layers/eye_shade_l.png",
+      "x": 563.0,
+      "y": 244.5,
+      "w": 53.5,
+      "h": 38.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_l",
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "visible": 0.0
+    },
+    {
+      "id": "iris_l",
+      "name": "左瞳孔",
+      "group": "臉同眼",
+      "file": "layers/iris_l.png",
+      "x": 582.0,
+      "y": 249.0,
+      "w": 31.0,
+      "h": 31.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_l",
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.53
+    },
+    {
+      "id": "hl_l",
+      "name": "左眼神高光",
+      "group": "臉同眼",
+      "file": "layers/hl_l.png",
+      "x": 584.5,
+      "y": 257.0,
+      "w": 17.5,
+      "h": 15.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_l",
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "visible": 1
+    },
+    {
+      "id": "eyebag_l",
+      "name": "左眼袋",
+      "group": "臉同眼",
+      "file": "layers/eyebag_l.png",
+      "x": 567.5,
+      "y": 267.5,
+      "w": 45.0,
+      "h": 17.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.91
+    },
+    {
+      "id": "lash_l",
+      "name": "左眼睫毛",
+      "group": "臉同眼",
+      "file": "layers/lash_l.png",
+      "x": 561.5,
+      "y": 246.0,
+      "w": 51.0,
+      "h": 34.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.93
+    },
+    {
+      "id": "crease_r",
+      "name": "右雙眼皮",
+      "group": "臉同眼",
+      "file": "layers/crease_r.png",
+      "x": 661.5,
+      "y": 220.5,
+      "w": 56.5,
+      "h": 20.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 0.84
+    },
+    {
+      "id": "eye_white_r",
+      "name": "右眼白",
+      "group": "臉同眼",
+      "file": "layers/eye_white_r.png",
+      "x": 655.0,
+      "y": 225.5,
+      "w": 61.0,
+      "h": 30.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.13
+    },
+    {
+      "id": "eye_shade_r",
+      "name": "右眼白陰影",
+      "group": "臉同眼",
+      "file": "layers/eye_shade_r.png",
+      "x": 652.0,
+      "y": 221.0,
+      "w": 66.5,
+      "h": 39.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_r",
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "visible": 0.0
+    },
+    {
+      "id": "iris_r",
+      "name": "右瞳孔",
+      "group": "臉同眼",
+      "file": "layers/iris_r.png",
+      "x": 669.5,
+      "y": 226.0,
+      "w": 36.0,
+      "h": 37.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_r",
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.59
+    },
+    {
+      "id": "hl_r",
+      "name": "右眼神高光",
+      "group": "臉同眼",
+      "file": "layers/hl_r.png",
+      "x": 670.0,
+      "y": 234.5,
+      "w": 19.5,
+      "h": 15.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": "eye_white_r",
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "visible": 1
+    },
+    {
+      "id": "eyebag_r",
+      "name": "右眼袋",
+      "group": "臉同眼",
+      "file": "layers/eyebag_r.png",
+      "x": 661.0,
+      "y": 242.0,
+      "w": 56.5,
+      "h": 19.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.93
+    },
+    {
+      "id": "lash_r",
+      "name": "右眼睫毛",
+      "group": "臉同眼",
+      "file": "layers/lash_r.png",
+      "x": 653.5,
+      "y": 220.5,
+      "w": 72.5,
+      "h": 34.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.95
+    },
+    {
+      "id": "mouth",
+      "name": "嘴巴",
+      "group": "臉同眼",
+      "file": "layers/mouth.png",
+      "x": 623.0,
+      "y": 304.5,
+      "w": 38.5,
+      "h": 26.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 1
+    },
+    {
+      "id": "crown",
+      "name": "頭頂內側頭髮",
+      "group": "頭髮",
+      "file": "layers/crown.png",
+      "x": 567.5,
+      "y": 84.5,
+      "w": 117.0,
+      "h": 65.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.17
+    },
+    {
+      "id": "side_l1",
+      "name": "左側髮",
+      "group": "頭髮",
+      "file": "layers/side_l1.png",
+      "x": 499.5,
+      "y": 84.5,
+      "w": 119.5,
+      "h": 268.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.97
+    },
+    {
+      "id": "side_l2",
+      "name": "左側髮細束",
+      "group": "頭髮",
+      "file": "layers/side_l2.png",
+      "x": 496.5,
+      "y": 169.5,
+      "w": 22.0,
+      "h": 122.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          509.9,
+          174.7
+        ],
+        "tip": [
+          505.1,
+          286.3
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.05
+      },
+      "visible": 1
+    },
+    {
+      "id": "side_r1",
+      "name": "右側髮",
+      "group": "頭髮",
+      "file": "layers/side_r1.png",
+      "x": 617.0,
+      "y": 76.5,
+      "w": 159.5,
+      "h": 263.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.95
+    },
+    {
+      "id": "side_r3",
+      "name": "右側髮外翹",
+      "group": "頭髮",
+      "file": "layers/side_r3.png",
+      "x": 766.0,
+      "y": 186.0,
+      "w": 54.0,
+      "h": 116.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          770.6,
+          190.9
+        ],
+        "tip": [
+          809.8,
+          297.1
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.25
+      },
+      "visible": 1
+    },
+    {
+      "id": "side_r2",
+      "name": "右側髮細束",
+      "group": "頭髮",
+      "file": "layers/side_r2.png",
+      "x": 741.0,
+      "y": 135.5,
+      "w": 49.0,
+      "h": 124.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          750.2,
+          140.8
+        ],
+        "tip": [
+          780.8,
+          254.2
+        ],
+        "segments": 4,
+        "swing": 5,
+        "turns": 6,
+        "phase": 0.2
+      },
+      "visible": 1
+    },
+    {
+      "id": "bang_l",
+      "name": "左劉海（固定）",
+      "group": "頭髮",
+      "file": "layers/bang_l.png",
+      "x": 558.0,
+      "y": 116.0,
+      "w": 51.5,
+      "h": 147.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.82
+    },
+    {
+      "id": "bang_r",
+      "name": "右劉海（固定）",
+      "group": "頭髮",
+      "file": "layers/bang_r.png",
+      "x": 622.5,
+      "y": 111.5,
+      "w": 95.0,
+      "h": 122.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "nibelle"
+      ],
+      "drawings": [
+        "hair"
+      ],
+      "visible": 0.87
+    },
+    {
+      "id": "bang_m",
+      "name": "中間劉海（整條）",
+      "group": "頭髮",
+      "file": "layers/bang_m.png",
+      "x": 590.0,
+      "y": 113.5,
+      "w": 72.5,
+      "h": 154.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "chain",
+        "root": [
+          618.8,
+          125.0
+        ],
+        "tip": [
+          626.2,
+          260.7
+        ],
+        "segments": 4,
+        "swing": 3,
+        "turns": 6,
+        "phase": 0.1
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "brow_l",
+      "name": "左眉毛",
+      "group": "臉同眼",
+      "file": "layers/brow_l.png",
+      "x": 553.5,
+      "y": 207.0,
+      "w": 46.0,
+      "h": 27.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 1
+    },
+    {
+      "id": "brow_r",
+      "name": "右眉毛",
+      "group": "臉同眼",
+      "file": "layers/brow_r.png",
+      "x": 650.0,
+      "y": 192.0,
+      "w": 66.5,
+      "h": 15.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [
+        "face"
+      ],
+      "visible": 1
+    },
+    {
+      "id": "field_f",
+      "name": "前面花田",
+      "group": "前景",
+      "file": "layers/field_f.png",
+      "x": 0.0,
+      "y": 621.5,
+      "w": 1112.5,
+      "h": 503.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.65
+    },
+    {
+      "id": "mid",
+      "name": "中層花葉",
+      "group": "前景",
+      "file": "layers/mid.png",
+      "x": -0.5,
+      "y": 899.5,
+      "w": 484.5,
+      "h": 226.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "visible": 0.75
+    },
+    {
+      "id": "fg1",
+      "name": "前景花 1",
+      "group": "前景",
+      "file": "layers/fg1.png",
+      "x": -1.0,
+      "y": 777.0,
+      "w": 119.0,
+      "h": 152.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          58.5,
+          923.8
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.13
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg2",
+      "name": "前景花 2",
+      "group": "前景",
+      "file": "layers/fg2.png",
+      "x": -0.5,
+      "y": 925.0,
+      "w": 116.0,
+      "h": 200.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          57.5,
+          1117.9
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.26
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg3",
+      "name": "前景花 3",
+      "group": "前景",
+      "file": "layers/fg3.png",
+      "x": 200.0,
+      "y": 995.0,
+      "w": 151.0,
+      "h": 130.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          275.5,
+          1121.2
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.39
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg4",
+      "name": "前景花 4",
+      "group": "前景",
+      "file": "layers/fg4.png",
+      "x": 295.5,
+      "y": 866.5,
+      "w": 223.0,
+      "h": 259.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          407.0,
+          1116.1
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.52
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg5",
+      "name": "前景花 5",
+      "group": "前景",
+      "file": "layers/fg5.png",
+      "x": 447.5,
+      "y": 982.5,
+      "w": 72.5,
+      "h": 69.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          483.8,
+          1050.1
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.65
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg7",
+      "name": "前景花 7",
+      "group": "前景",
+      "file": "layers/fg7.png",
+      "x": 616.5,
+      "y": 1000.0,
+      "w": 134.5,
+      "h": 125.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          683.8,
+          1121.4
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.91
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "fg6",
+      "name": "前景花 6",
+      "group": "前景",
+      "file": "layers/fg6.png",
+      "x": 535.0,
+      "y": 980.5,
+      "w": 152.0,
+      "h": 145.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          611.0,
+          1120.6
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.78
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg8",
+      "name": "前景花 8",
+      "group": "前景",
+      "file": "layers/fg8.png",
+      "x": 730.5,
+      "y": 1042.5,
+      "w": 85.5,
+      "h": 82.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          773.2,
+          1122.6
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.04
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg9",
+      "name": "前景花 9",
+      "group": "前景",
+      "file": "layers/fg9.png",
+      "x": 792.0,
+      "y": 953.0,
+      "w": 180.0,
+      "h": 172.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          882.0,
+          1119.5
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.17
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "fg10",
+      "name": "前景花 10",
+      "group": "前景",
+      "file": "layers/fg10.png",
+      "x": 904.5,
+      "y": 968.5,
+      "w": 195.0,
+      "h": 157.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1002.0,
+          1120.1
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.3
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg11",
+      "name": "前景花 11",
+      "group": "前景",
+      "file": "layers/fg11.png",
+      "x": 1053.5,
+      "y": 1044.5,
+      "w": 106.5,
+      "h": 81.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1106.8,
+          1123.2
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.43
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg12",
+      "name": "前景花 12",
+      "group": "前景",
+      "file": "layers/fg12.png",
+      "x": 1124.5,
+      "y": 902.0,
+      "w": 174.0,
+      "h": 223.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1211.2,
+          1117.5
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.56
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg13",
+      "name": "前景花 13",
+      "group": "前景",
+      "file": "layers/fg13.png",
+      "x": 1257.5,
+      "y": 1061.0,
+      "w": 143.5,
+      "h": 64.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1329.0,
+          1123.8
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.69
+      },
+      "visible": 0.99
+    },
+    {
+      "id": "fg14",
+      "name": "前景花 14",
+      "group": "前景",
+      "file": "layers/fg14.png",
+      "x": 1362.5,
+      "y": 968.5,
+      "w": 102.5,
+      "h": 157.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1413.8,
+          1120.1
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.82
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg15",
+      "name": "前景花 15",
+      "group": "前景",
+      "file": "layers/fg15.png",
+      "x": 1423.0,
+      "y": 1015.5,
+      "w": 111.5,
+      "h": 110.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1478.8,
+          1122.5
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.95
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg16",
+      "name": "前景花 16",
+      "group": "前景",
+      "file": "layers/fg16.png",
+      "x": 1525.5,
+      "y": 1058.5,
+      "w": 112.5,
+      "h": 67.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1581.8,
+          1123.7
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.08
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg17",
+      "name": "前景花 17",
+      "group": "前景",
+      "file": "layers/fg17.png",
+      "x": 1608.0,
+      "y": 964.5,
+      "w": 169.5,
+      "h": 161.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1692.8,
+          1120.5
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.21
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg18",
+      "name": "前景花 18",
+      "group": "前景",
+      "file": "layers/fg18.png",
+      "x": 1705.0,
+      "y": 1073.0,
+      "w": 107.5,
+      "h": 53.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1758.8,
+          1124.8
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.34
+      },
+      "visible": 1
+    },
+    {
+      "id": "fg19",
+      "name": "前景花 19",
+      "group": "前景",
+      "file": "layers/fg19.png",
+      "x": 1733.0,
+      "y": 737.0,
+      "w": 268.0,
+      "h": 388.5,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original",
+        "generated",
+        "nibelle"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "rotate",
+        "pivot": [
+          1867.0,
+          1111.4
+        ],
+        "swing": 1.4,
+        "turns": 5,
+        "phase": 0.47
+      },
+      "visible": 1
+    },
+    {
+      "id": "dust",
+      "name": "飄浮光點",
+      "group": "前景",
+      "file": "layers/dust.png",
+      "x": 47.0,
+      "y": 241.0,
+      "w": 1933.0,
+      "h": 883.0,
+      "blend": "normal",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "float",
+        "dx": 10,
+        "dy": 12,
+        "turns": 2,
+        "phase": 0
+      },
+      "visible": 1
+    },
+    {
+      "id": "petalx1",
+      "name": "壓住人物嘅花瓣 1",
+      "group": "花瓣",
+      "file": "layers/petalx1.png",
+      "x": 1076.5,
+      "y": 822.0,
+      "w": 46.0,
+      "h": 81.5,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -657,
+        "dy": 943,
+        "spin": 319,
+        "turns": 3,
+        "phase": 0.65
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "petalx2",
+      "name": "壓住人物嘅花瓣 2",
+      "group": "花瓣",
+      "file": "layers/petalx2.png",
+      "x": 331.5,
+      "y": 707.5,
+      "w": 101.5,
+      "h": 37.0,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -569,
+        "dy": 1126,
+        "spin": -219,
+        "turns": 3,
+        "phase": 0.344
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "petalx3",
+      "name": "壓住人物嘅花瓣 3",
+      "group": "花瓣",
+      "file": "layers/petalx3.png",
+      "x": 290.0,
+      "y": 647.5,
+      "w": 52.0,
+      "h": 39.5,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -841,
+        "dy": 988,
+        "spin": 380,
+        "turns": 3,
+        "phase": 0.838
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "petalx4",
+      "name": "壓住人物嘅花瓣 4",
+      "group": "花瓣",
+      "file": "layers/petalx4.png",
+      "x": 935.0,
+      "y": 933.5,
+      "w": 45.0,
+      "h": 51.0,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -753,
+        "dy": 850,
+        "spin": -281,
+        "turns": 3,
+        "phase": 0.533
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "petalx5",
+      "name": "壓住人物嘅花瓣 5",
+      "group": "花瓣",
+      "file": "layers/petalx5.png",
+      "x": 1007.5,
+      "y": 795.0,
+      "w": 58.0,
+      "h": 52.0,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -664,
+        "dy": 1033,
+        "spin": 181,
+        "turns": 3,
+        "phase": 0.227
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "petalx6",
+      "name": "壓住人物嘅花瓣 6",
+      "group": "花瓣",
+      "file": "layers/petalx6.png",
+      "x": 909.0,
+      "y": 314.0,
+      "w": 30.0,
+      "h": 20.0,
+      "blend": "normal",
+      "hidden": true,
+      "clip": null,
+      "made": [
+        "original"
+      ],
+      "drawings": [],
+      "motion": {
+        "type": "fall",
+        "dx": -576,
+        "dy": 895,
+        "spin": -342,
+        "turns": 2,
+        "phase": 0.722
+      },
+      "visible": 0.0
+    },
+    {
+      "id": "flare_red",
+      "name": "左上紅色光環",
+      "group": "環境光",
+      "file": "layers/flare_red.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 423.5,
+      "h": 361.5,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "flare_shoulder",
+      "name": "膊頭光斑",
+      "group": "環境光",
+      "file": "layers/flare_shoulder.png",
+      "x": 807.0,
+      "y": 442.0,
+      "w": 86.0,
+      "h": 86.0,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "flare_sky",
+      "name": "天空光斑",
+      "group": "環境光",
+      "file": "layers/flare_sky.png",
+      "x": 1178.0,
+      "y": 590.0,
+      "w": 378.5,
+      "h": 287.5,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    },
+    {
+      "id": "flare_ring",
+      "name": "右下彩虹光環",
+      "group": "環境光",
+      "file": "layers/flare_ring.png",
+      "x": 1550.5,
+      "y": 664.0,
+      "w": 449.5,
+      "h": 461.0,
+      "blend": "screen",
+      "hidden": false,
+      "clip": null,
+      "made": [
+        "nibelle"
+      ],
+      "drawings": [
+        "light"
+      ],
+      "visible": null
+    }
+  ],
+  "drawings": [
+    {
+      "id": "all",
+      "title": "全部補畫",
+      "file": "drawings/all.nibl",
+      "layers": [
+        "ank_shadow",
+        "apron",
+        "apron_f",
+        "arm_r",
+        "bang_l",
+        "bang_r",
+        "bow",
+        "brow_l",
+        "brow_r",
+        "crease_l",
+        "crease_r",
+        "crown",
+        "cuff_r",
+        "face",
+        "fg19",
+        "hb_c",
+        "hb_l",
+        "hb_r",
+        "leg_a",
+        "leg_b",
+        "leg_shade_a",
+        "leg_shade_b",
+        "ribbon_l",
+        "ribbon_r",
+        "shadow",
+        "side_l1",
+        "side_r1",
+        "skirt_b",
+        "sleeve_l",
+        "tail_l1",
+        "tail_r1",
+        "torso"
+      ],
+      "box": [
+        0,
+        0,
+        2000,
+        1125
+      ]
+    },
+    {
+      "id": "face",
+      "title": "臉、劉海陰影同眉毛",
+      "file": "drawings/face.nibl",
+      "layers": [
+        "brow_l",
+        "brow_r",
+        "crease_l",
+        "crease_r",
+        "face",
+        "shadow"
+      ],
+      "box": [
+        540,
+        95,
+        752,
+        365
+      ]
+    },
+    {
+      "id": "hair",
+      "title": "頭髮補畫",
+      "file": "drawings/hair.nibl",
+      "layers": [
+        "bang_l",
+        "bang_r",
+        "crown",
+        "hb_c",
+        "hb_l",
+        "hb_r",
+        "side_l1",
+        "side_r1",
+        "tail_l1",
+        "tail_r1"
+      ],
+      "box": [
+        330,
+        60,
+        1290,
+        960
+      ]
+    },
+    {
+      "id": "clothes",
+      "title": "衫袖、上身同蝴蝶結",
+      "file": "drawings/clothes.nibl",
+      "layers": [
+        "arm_r",
+        "bow",
+        "cuff_r",
+        "ribbon_l",
+        "ribbon_r",
+        "sleeve_l",
+        "torso"
+      ],
+      "box": [
+        300,
+        330,
+        1050,
+        960
+      ]
+    },
+    {
+      "id": "skirt",
+      "title": "圍裙同裙擺",
+      "file": "drawings/skirt.nibl",
+      "layers": [
+        "apron",
+        "apron_f",
+        "skirt_b"
+      ],
+      "box": [
+        550,
+        590,
+        1060,
+        1010
+      ]
+    },
+    {
+      "id": "legs",
+      "title": "雙腳同陰影",
+      "file": "drawings/legs.nibl",
+      "layers": [
+        "ank_shadow",
+        "leg_a",
+        "leg_b",
+        "leg_shade_a",
+        "leg_shade_b"
+      ],
+      "box": [
+        580,
+        560,
+        1300,
+        1125
+      ]
+    },
+    {
+      "id": "light",
+      "title": "環境光、流星同大星",
+      "file": "drawings/light.nibl",
+      "layers": [
+        "sun",
+        "haze",
+        "flare_red",
+        "flare_shoulder",
+        "flare_sky",
+        "flare_ring",
+        "meteors",
+        "star_glow",
+        "star_big"
+      ],
+      "box": [
+        0,
+        0,
+        2000,
+        1125
+      ]
+    }
+  ]
+}

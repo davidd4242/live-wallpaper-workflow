@@ -1,0 +1,2296 @@
+{
+ "title": "狐耳角色",
+ "groups": [
+  {
+   "name": "臉同眼",
+   "character": true
+  },
+  {
+   "name": "頭髮",
+   "character": true
+  },
+  {
+   "name": "耳仔同鈴鐺",
+   "character": true
+  },
+  {
+   "name": "衣服同胸前飾物",
+   "character": true
+  },
+  {
+   "name": "手腳",
+   "character": true
+  },
+  {
+   "name": "環境光",
+   "character": false
+  },
+  {
+   "name": "前景",
+   "character": false
+  },
+  {
+   "name": "花瓣",
+   "character": false
+  },
+  {
+   "name": "遠景",
+   "character": false
+  }
+ ],
+ "layers": {
+  "sky": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.28,
+   "drawings": [],
+   "group": "遠景"
+  },
+  "meteors": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 0.58,
+   "drawings": [
+    "light"
+   ],
+   "group": "遠景"
+  },
+  "stars": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.81,
+   "drawings": [],
+   "group": "遠景"
+  },
+  "star_glow": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "遠景"
+  },
+  "star_big": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 1,
+   "drawings": [
+    "light"
+   ],
+   "group": "遠景"
+  },
+  "cloud_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.25,
+   "drawings": [],
+   "group": "遠景",
+   "motion": {
+    "type": "float",
+    "dx": 14,
+    "dy": 2,
+    "turns": 1,
+    "phase": 0
+   }
+  },
+  "cloud_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.19,
+   "drawings": [],
+   "group": "遠景",
+   "motion": {
+    "type": "float",
+    "dx": 18,
+    "dy": 2,
+    "turns": 1,
+    "phase": 0.3
+   }
+  },
+  "tree_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.19,
+   "drawings": [],
+   "group": "遠景"
+  },
+  "tree_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.55,
+   "drawings": [],
+   "group": "遠景"
+  },
+  "leaf1": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     16.3,
+     8.2
+    ],
+    "swing": 1.2,
+    "turns": 6,
+    "phase": 0
+   }
+  },
+  "leaf2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.93,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     297.6,
+     4.6
+    ],
+    "swing": 1.8,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "leaf3": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     2.5,
+     126.9
+    ],
+    "swing": 2.5,
+    "turns": 6,
+    "phase": 0.3
+   }
+  },
+  "sun": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  },
+  "haze": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  },
+  "field_b": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.21,
+   "drawings": [],
+   "group": "遠景"
+  },
+  "petal1": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "float",
+    "dx": 16,
+    "dy": 11,
+    "turns": 3,
+    "phase": 0.15
+   },
+   "name": "蝴蝶"
+  },
+  "petal2": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -792,
+    "dy": 1002,
+    "spin": 301,
+    "turns": 3,
+    "phase": 0.594
+   }
+  },
+  "petal3": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -704,
+    "dy": 865,
+    "spin": -201,
+    "turns": 3,
+    "phase": 0.289
+   }
+  },
+  "petal4": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -615,
+    "dy": 1047,
+    "spin": 362,
+    "turns": 3,
+    "phase": 0.783
+   }
+  },
+  "petal5": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -527,
+    "dy": 909,
+    "spin": -263,
+    "turns": 3,
+    "phase": 0.478
+   }
+  },
+  "petal6": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -799,
+    "dy": 1092,
+    "spin": 163,
+    "turns": 3,
+    "phase": 0.172
+   }
+  },
+  "petal7": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -711,
+    "dy": 954,
+    "spin": -324,
+    "turns": 3,
+    "phase": 0.667
+   }
+  },
+  "petal8": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -622,
+    "dy": 1136,
+    "spin": 225,
+    "turns": 2,
+    "phase": 0.361
+   }
+  },
+  "petal9": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -534,
+    "dy": 999,
+    "spin": -386,
+    "turns": 3,
+    "phase": 0.855
+   }
+  },
+  "petal10": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -806,
+    "dy": 861,
+    "spin": 286,
+    "turns": 2,
+    "phase": 0.55
+   }
+  },
+  "petal11": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -718,
+    "dy": 1043,
+    "spin": -187,
+    "turns": 2,
+    "phase": 0.244
+   }
+  },
+  "petal12": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -629,
+    "dy": 906,
+    "spin": 348,
+    "turns": 2,
+    "phase": 0.739
+   }
+  },
+  "petal13": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -541,
+    "dy": 1088,
+    "spin": -248,
+    "turns": 2,
+    "phase": 0.433
+   }
+  },
+  "petal14": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -813,
+    "dy": 951,
+    "spin": 149,
+    "turns": 2,
+    "phase": 0.128
+   }
+  },
+  "petal15": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -725,
+    "dy": 1133,
+    "spin": -310,
+    "turns": 2,
+    "phase": 0.622
+   }
+  },
+  "petal16": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -636,
+    "dy": 995,
+    "spin": 210,
+    "turns": 2,
+    "phase": 0.316
+   }
+  },
+  "petal17": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -548,
+    "dy": 858,
+    "spin": -371,
+    "turns": 2,
+    "phase": 0.811
+   }
+  },
+  "petal18": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -820,
+    "dy": 1040,
+    "spin": 272,
+    "turns": 2,
+    "phase": 0.505
+   }
+  },
+  "petal19": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -732,
+    "dy": 902,
+    "spin": -172,
+    "turns": 2,
+    "phase": 0.2
+   }
+  },
+  "petal20": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -643,
+    "dy": 1085,
+    "spin": 333,
+    "turns": 2,
+    "phase": 0.694
+   }
+  },
+  "petal21": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -555,
+    "dy": 947,
+    "spin": -234,
+    "turns": 2,
+    "phase": 0.389
+   }
+  },
+  "petal22": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -827,
+    "dy": 1129,
+    "spin": 394,
+    "turns": 2,
+    "phase": 0.883
+   }
+  },
+  "petal23": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -739,
+    "dy": 992,
+    "spin": -295,
+    "turns": 2,
+    "phase": 0.577
+   }
+  },
+  "petal24": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -650,
+    "dy": 854,
+    "spin": 196,
+    "turns": 2,
+    "phase": 0.272
+   }
+  },
+  "petal25": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -562,
+    "dy": 1036,
+    "spin": -357,
+    "turns": 2,
+    "phase": 0.766
+   }
+  },
+  "petal26": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -834,
+    "dy": 899,
+    "spin": 257,
+    "turns": 2,
+    "phase": 0.461
+   }
+  },
+  "petal28": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -746,
+    "dy": 1081,
+    "spin": -158,
+    "turns": 2,
+    "phase": 0.155
+   }
+  },
+  "hb_l": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.2,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     553.4,
+     292.9
+    ],
+    "tip": [
+     268.1,
+     928.2
+    ],
+    "segments": 4,
+    "swing": 3,
+    "turns": 6,
+    "phase": 0.05
+   }
+  },
+  "hb_r": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.17,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     799.6,
+     268.2
+    ],
+    "tip": [
+     1153.9,
+     935.1
+    ],
+    "segments": 4,
+    "swing": 3,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "hb_c": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.0,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "tassel_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "chain",
+    "root": [
+     458.6,
+     262.2
+    ],
+    "tip": [
+     409.4,
+     392.8
+    ],
+    "segments": 4,
+    "swing": 6,
+    "turns": 6,
+    "phase": 0.1
+   }
+  },
+  "tail_l1": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.95,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     493.6,
+     283.6
+    ],
+    "tip": [
+     200.5,
+     724.8
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0
+   }
+  },
+  "tail_l2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     529.5,
+     333.4
+    ],
+    "tip": [
+     341.0,
+     530.5
+    ],
+    "segments": 4,
+    "swing": 6,
+    "turns": 6,
+    "phase": 0.1
+   }
+  },
+  "tail_r1": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.92,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     811.6,
+     232.0
+    ],
+    "tip": [
+     1243.0,
+     724.6
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.15
+   }
+  },
+  "tail_r2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.57,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     868.7,
+     402.8
+    ],
+    "tip": [
+     1069.3,
+     510.7
+    ],
+    "segments": 4,
+    "swing": 6,
+    "turns": 6,
+    "phase": 0.25
+   }
+  },
+  "tassel_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "chain",
+    "root": [
+     848.8,
+     228.6
+    ],
+    "tip": [
+     938.2,
+     364.9
+    ],
+    "segments": 4,
+    "swing": 6,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "bell_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.47,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     500.5,
+     171.4
+    ],
+    "swing": 2.5,
+    "turns": 6,
+    "phase": 0
+   }
+  },
+  "bell_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.74,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     802.0,
+     134.7
+    ],
+    "swing": 2.5,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "ear_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.97,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     539.8,
+     158.0
+    ],
+    "swing": 1.2,
+    "turns": 6,
+    "phase": 0
+   }
+  },
+  "ear_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.95,
+   "drawings": [],
+   "group": "耳仔同鈴鐺",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     729.2,
+     124.9
+    ],
+    "swing": 1.2,
+    "turns": 6,
+    "phase": 0.5
+   }
+  },
+  "sleeve_l": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.78,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "手腳"
+  },
+  "skirt_b": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.0,
+   "drawings": [
+    "skirt"
+   ],
+   "group": "衣服同胸前飾物"
+  },
+  "torso": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.64,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "衣服同胸前飾物",
+   "motion": {
+    "type": "breathe",
+    "pivot": [
+     720,
+     720
+    ],
+    "sx": 0.004,
+    "sy": 0.008,
+    "turns": 8,
+    "phase": 0
+   }
+  },
+  "cuff_r": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.43,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "手腳"
+  },
+  "arm_r": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.79,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "手腳"
+  },
+  "hand_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "apron": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle",
+    "code"
+   ],
+   "visible": 0.24,
+   "drawings": [
+    "skirt"
+   ],
+   "group": "衣服同胸前飾物"
+  },
+  "hem": {
+   "made": [
+    "original",
+    "generated",
+    "code"
+   ],
+   "visible": 0.56,
+   "drawings": [],
+   "group": "衣服同胸前飾物"
+  },
+  "leg_b": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.52,
+   "drawings": [
+    "legs"
+   ],
+   "group": "手腳"
+  },
+  "leg_shade_b": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 0.0,
+   "drawings": [
+    "legs"
+   ],
+   "group": "手腳"
+  },
+  "ring_b": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.03,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "leg_a": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.77,
+   "drawings": [
+    "legs"
+   ],
+   "group": "手腳"
+  },
+  "leg_shade_a": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 0.34,
+   "drawings": [
+    "legs"
+   ],
+   "group": "手腳"
+  },
+  "ank_shadow": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 0.19,
+   "drawings": [
+    "legs"
+   ],
+   "group": "手腳"
+  },
+  "apron_f": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.97,
+   "drawings": [
+    "skirt"
+   ],
+   "group": "衣服同胸前飾物"
+  },
+  "ring_f": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.73,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "abell1": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.55,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "abell2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.75,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "abell3": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.47,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "abell4": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.82,
+   "drawings": [],
+   "group": "手腳"
+  },
+  "chain_n": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.91,
+   "drawings": [],
+   "group": "衣服同胸前飾物"
+  },
+  "ribbon_l": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.87,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "衣服同胸前飾物",
+   "motion": {
+    "type": "chain",
+    "root": [
+     726.5,
+     483.3
+    ],
+    "tip": [
+     726.5,
+     605.2
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.1
+   }
+  },
+  "ribbon_r": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.88,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "衣服同胸前飾物",
+   "motion": {
+    "type": "chain",
+    "root": [
+     753.9,
+     485.0
+    ],
+    "tip": [
+     764.1,
+     610.5
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "chain_c": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "衣服同胸前飾物"
+  },
+  "bow": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.93,
+   "drawings": [
+    "clothes"
+   ],
+   "group": "衣服同胸前飾物"
+  },
+  "bell_c": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "衣服同胸前飾物"
+  },
+  "face": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.29,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "shadow": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": 0.01,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "crease_l": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.94,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "crease_r": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.84,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "eye_white_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.16,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "eye_white_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.13,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "eye_shade_l": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "eye_shade_r": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "iris_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.53,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "iris_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.59,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "hl_l": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "hl_r": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "eyebag_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.91,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "eyebag_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.93,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "lash_l": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.93,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "lash_r": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.95,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "mouth": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "臉同眼"
+  },
+  "crown": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.17,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "side_l1": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.97,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "side_l2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     509.9,
+     174.7
+    ],
+    "tip": [
+     505.1,
+     286.3
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.05
+   }
+  },
+  "side_r1": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 0.95,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "side_r3": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     770.6,
+     190.9
+    ],
+    "tip": [
+     809.8,
+     297.1
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.25
+   }
+  },
+  "side_r2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     750.2,
+     140.8
+    ],
+    "tip": [
+     780.8,
+     254.2
+    ],
+    "segments": 4,
+    "swing": 5,
+    "turns": 6,
+    "phase": 0.2
+   }
+  },
+  "bang_l": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.82,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "bang_r": {
+   "made": [
+    "original",
+    "nibelle"
+   ],
+   "visible": 0.87,
+   "drawings": [
+    "hair"
+   ],
+   "group": "頭髮"
+  },
+  "bang_m": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "頭髮",
+   "motion": {
+    "type": "chain",
+    "root": [
+     618.8,
+     125.0
+    ],
+    "tip": [
+     626.2,
+     260.7
+    ],
+    "segments": 4,
+    "swing": 3,
+    "turns": 6,
+    "phase": 0.1
+   }
+  },
+  "brow_l": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 1,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "brow_r": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 1,
+   "drawings": [
+    "face"
+   ],
+   "group": "臉同眼"
+  },
+  "field_f": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.65,
+   "drawings": [],
+   "group": "前景"
+  },
+  "mid": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.75,
+   "drawings": [],
+   "group": "前景"
+  },
+  "fg1": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     58.5,
+     923.8
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.13
+   }
+  },
+  "fg2": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     57.5,
+     1117.9
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.26
+   }
+  },
+  "fg3": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     275.5,
+     1121.2
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.39
+   }
+  },
+  "fg4": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     407.0,
+     1116.1
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.52
+   }
+  },
+  "fg5": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     483.8,
+     1050.1
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.65
+   }
+  },
+  "fg7": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     683.8,
+     1121.4
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.91
+   }
+  },
+  "fg6": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     611.0,
+     1120.6
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.78
+   }
+  },
+  "fg8": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     773.2,
+     1122.6
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.04
+   }
+  },
+  "fg9": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     882.0,
+     1119.5
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.17
+   }
+  },
+  "fg10": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1002.0,
+     1120.1
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.3
+   }
+  },
+  "fg11": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1106.8,
+     1123.2
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.43
+   }
+  },
+  "fg12": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1211.2,
+     1117.5
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.56
+   }
+  },
+  "fg13": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 0.99,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1329.0,
+     1123.8
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.69
+   }
+  },
+  "fg14": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1413.8,
+     1120.1
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.82
+   }
+  },
+  "fg15": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1478.8,
+     1122.5
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.95
+   }
+  },
+  "fg16": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1581.8,
+     1123.7
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.08
+   }
+  },
+  "fg17": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1692.8,
+     1120.5
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.21
+   }
+  },
+  "fg18": {
+   "made": [
+    "original",
+    "generated"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1758.8,
+     1124.8
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.34
+   }
+  },
+  "fg19": {
+   "made": [
+    "original",
+    "generated",
+    "nibelle"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "rotate",
+    "pivot": [
+     1867.0,
+     1111.4
+    ],
+    "swing": 1.4,
+    "turns": 5,
+    "phase": 0.47
+   }
+  },
+  "petalx1": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -657,
+    "dy": 943,
+    "spin": 319,
+    "turns": 3,
+    "phase": 0.65
+   }
+  },
+  "petalx2": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -569,
+    "dy": 1126,
+    "spin": -219,
+    "turns": 3,
+    "phase": 0.344
+   }
+  },
+  "petalx3": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -841,
+    "dy": 988,
+    "spin": 380,
+    "turns": 3,
+    "phase": 0.838
+   }
+  },
+  "petalx4": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -753,
+    "dy": 850,
+    "spin": -281,
+    "turns": 3,
+    "phase": 0.533
+   }
+  },
+  "petalx5": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -664,
+    "dy": 1033,
+    "spin": 181,
+    "turns": 3,
+    "phase": 0.227
+   }
+  },
+  "petalx6": {
+   "made": [
+    "original"
+   ],
+   "visible": 0.0,
+   "drawings": [],
+   "group": "花瓣",
+   "motion": {
+    "type": "fall",
+    "dx": -576,
+    "dy": 895,
+    "spin": -342,
+    "turns": 2,
+    "phase": 0.722
+   }
+  },
+  "dust": {
+   "made": [
+    "original"
+   ],
+   "visible": 1,
+   "drawings": [],
+   "group": "前景",
+   "motion": {
+    "type": "float",
+    "dx": 10,
+    "dy": 12,
+    "turns": 2,
+    "phase": 0
+   }
+  },
+  "flare_red": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  },
+  "flare_shoulder": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  },
+  "flare_sky": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  },
+  "flare_ring": {
+   "made": [
+    "nibelle"
+   ],
+   "visible": null,
+   "drawings": [
+    "light"
+   ],
+   "group": "環境光"
+  }
+ },
+ "drawings": [
+  {
+   "id": "all",
+   "title": "全部補畫",
+   "file": "pack/drawings/all.nibl",
+   "layers": [
+    "ank_shadow",
+    "apron",
+    "apron_f",
+    "arm_r",
+    "bang_l",
+    "bang_r",
+    "bow",
+    "brow_l",
+    "brow_r",
+    "crease_l",
+    "crease_r",
+    "crown",
+    "cuff_r",
+    "face",
+    "fg19",
+    "hb_c",
+    "hb_l",
+    "hb_r",
+    "leg_a",
+    "leg_b",
+    "leg_shade_a",
+    "leg_shade_b",
+    "ribbon_l",
+    "ribbon_r",
+    "shadow",
+    "side_l1",
+    "side_r1",
+    "skirt_b",
+    "sleeve_l",
+    "tail_l1",
+    "tail_r1",
+    "torso"
+   ],
+   "box": [
+    0,
+    0,
+    2000,
+    1125
+   ]
+  },
+  {
+   "id": "face",
+   "title": "臉、劉海陰影同眉毛",
+   "file": "pack/drawings/face.nibl",
+   "layers": [
+    "brow_l",
+    "brow_r",
+    "crease_l",
+    "crease_r",
+    "face",
+    "shadow"
+   ],
+   "box": [
+    540,
+    95,
+    752,
+    365
+   ]
+  },
+  {
+   "id": "hair",
+   "title": "頭髮補畫",
+   "file": "pack/drawings/hair.nibl",
+   "layers": [
+    "bang_l",
+    "bang_r",
+    "crown",
+    "hb_c",
+    "hb_l",
+    "hb_r",
+    "side_l1",
+    "side_r1",
+    "tail_l1",
+    "tail_r1"
+   ],
+   "box": [
+    330,
+    60,
+    1290,
+    960
+   ]
+  },
+  {
+   "id": "clothes",
+   "title": "衫袖、上身同蝴蝶結",
+   "file": "pack/drawings/clothes.nibl",
+   "layers": [
+    "arm_r",
+    "bow",
+    "cuff_r",
+    "ribbon_l",
+    "ribbon_r",
+    "sleeve_l",
+    "torso"
+   ],
+   "box": [
+    300,
+    330,
+    1050,
+    960
+   ]
+  },
+  {
+   "id": "skirt",
+   "title": "圍裙同裙擺",
+   "file": "pack/drawings/skirt.nibl",
+   "layers": [
+    "apron",
+    "apron_f",
+    "skirt_b"
+   ],
+   "box": [
+    550,
+    590,
+    1060,
+    1010
+   ]
+  },
+  {
+   "id": "legs",
+   "title": "雙腳同陰影",
+   "file": "pack/drawings/legs.nibl",
+   "layers": [
+    "ank_shadow",
+    "leg_a",
+    "leg_b",
+    "leg_shade_a",
+    "leg_shade_b"
+   ],
+   "box": [
+    580,
+    560,
+    1300,
+    1125
+   ]
+  },
+  {
+   "id": "light",
+   "title": "環境光、流星同大星",
+   "file": "pack/drawings/light.nibl",
+   "layers": [
+    "sun",
+    "haze",
+    "flare_red",
+    "flare_shoulder",
+    "flare_sky",
+    "flare_ring",
+    "meteors",
+    "star_glow",
+    "star_big"
+   ],
+   "box": [
+    0,
+    0,
+    2000,
+    1125
+   ]
+  }
+ ]
+}

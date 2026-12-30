@@ -1,0 +1,145 @@
+/* How things come, go and change. Times and curves are Astryx's motion tokens:
+   arrivals land softly on --ease-standard, departures leave on --ease-exit and
+   take less time. Movement that CSS cannot describe is in motion.js. */
+
+/* Things that are shown and hidden with the hidden attribute. They stay in place
+   until they have faded, then leave the layout. */
+:where(.lv-note,.lv-load,.lv-orig,.lv-box,.map-layer,.map-view,#toast,#drop,#playbackSettings,#layerMenu,.help-tip,.pb-loading,#emptyState){
+  transition:opacity var(--duration-fast) var(--ease-standard),transform var(--duration-fast) var(--ease-standard),display var(--duration-fast) allow-discrete;
+}
+:where(.lv-note,.lv-load,.lv-orig,.lv-box,.map-layer,.map-view,#toast,#drop,#playbackSettings,#layerMenu,.pb-loading,#emptyState)[hidden]{opacity:0;pointer-events:none}
+@starting-style{
+  :where(.lv-note,.lv-orig,.lv-box,.map-layer,.map-view,#toast,#drop,#playbackSettings,#layerMenu):not([hidden]){opacity:0}
+}
+.lv-load{transition-duration:var(--duration-medium)}
+.lv-orig{transition-duration:var(--duration-medium-min)}
+
+/* Menus grow out of the button they belong to, and go back into it. */
+.menu{
+  opacity:0;transform:scale(.92);pointer-events:none;
+  transition:opacity var(--duration-fast-min) var(--ease-exit),transform var(--duration-fast-min) var(--ease-exit),
+    display var(--duration-fast-min) allow-discrete,overlay var(--duration-fast-min) allow-discrete;
+}
+.menu:popover-open{
+  opacity:1;transform:none;pointer-events:auto;
+  transition-duration:var(--duration-fast),var(--duration-medium-min),0s,0s;transition-timing-function:var(--ease-standard);
+}
+@starting-style{
+  .menu:popover-open{opacity:0;transform:scale(.88)}
+  .menu.is-swapped:popover-open{opacity:.4;transform:translateY(-4px)}
+}
+.menu:not(:popover-open){z-index:20}
+#layerMenu{transform-origin:0 0}
+#playbackSettings{transform-origin:100% 100%}
+:is(#layerMenu,#playbackSettings)[hidden]{transform:scale(.92)}
+@starting-style{:is(#layerMenu,#playbackSettings):not([hidden]){transform:scale(.88)}}
+.help-tip{opacity:0;transform:translateY(4px)}
+:is(.help-trigger:is(:hover,:focus-visible)+.help-tip,.help-checkbox:has(input:disabled):hover .help-tip){opacity:1;transform:none}
+@starting-style{:is(.help-trigger:is(:hover,:focus-visible)+.help-tip,.help-checkbox:has(input:disabled):hover .help-tip){opacity:0;transform:translateY(4px)}}
+#toast[hidden]{transform:translate(-50%,8px)}
+@starting-style{#toast:not([hidden]){transform:translate(-50%,16px)}}
+
+/* Dialogs come from the side of the button that opened them. */
+dialog{
+  opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;
+  transition:opacity var(--duration-fast) var(--ease-exit),transform var(--duration-fast) var(--ease-exit),
+    display var(--duration-fast) allow-discrete,overlay var(--duration-fast) allow-discrete;
+}
+dialog[open]{
+  opacity:1;transform:none;pointer-events:auto;
+  transition-duration:var(--duration-fast-max),var(--duration-medium-max),0s,0s;transition-timing-function:var(--ease-standard);
+}
+dialog::backdrop{
+  opacity:0;
+  transition:opacity var(--duration-fast) var(--ease-exit),display var(--duration-fast) allow-discrete,overlay var(--duration-fast) allow-discrete;
+}
+dialog[open]::backdrop{opacity:1;transition-duration:var(--duration-medium-min),0s,0s;transition-timing-function:var(--ease-standard)}
+@starting-style{
+  dialog[open]{opacity:0;transform:translate(var(--from-x,0px),var(--from-y,16px)) scale(.95)}
+  dialog[open]::backdrop{opacity:0}
+}
+/* The player fills the page: it fades in where it is. */
+#playback{transform:none;transition-duration:var(--duration-fast-max)}
+#playback:not([open]){display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 72px}
+@starting-style{#playback[open]{transform:none}}
+#playback .pb-bar{transition:opacity var(--duration-fast) var(--ease-standard),transform var(--duration-medium-max) var(--ease-standard)}
+@starting-style{#playback[open] .pb-bar{transform:translateY(24px)}}
+
+/* The two views. The split layers lie on top, so only they need to fade. */
+#layersView{transition:opacity var(--duration-medium-min) var(--ease-standard),visibility var(--duration-medium-min)}
+body:not([data-view=layers]) #layersView{opacity:0}
+body[data-view=layers] #paintingView{transition:visibility var(--duration-medium-min)}
+
+/* Buttons in a row share one surface that slides to the chosen one. */
+.glide{--thumb:var(--color-accent-muted);--thumb-shadow:none}
+.glide:is(.segments,.pb-rates){--thumb:light-dark(#FFFFFF,#494D53);--thumb-shadow:var(--shadow-low)}
+.glide.side-tabs{--thumb:var(--color-overlay-pressed)}
+.glide:is(.wb-rail,#canvasTools){--thumb:var(--color-accent)}
+.glide>button{position:relative;z-index:1}
+:is(.glide,#canvasTools.glide)>button:is([aria-pressed=true],[aria-selected=true]){z-index:0;isolation:isolate;background:none;box-shadow:none}
+.glide>button:is([aria-pressed=true],[aria-selected=true])::before{
+  content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--thumb);box-shadow:var(--thumb-shadow);pointer-events:none;
+}
+
+/* Small signs that change with their button. */
+@keyframes turn-in{from{opacity:0;transform:rotate(-60deg) scale(.6)}}
+@keyframes pop-in{from{opacity:0;transform:scale(.6)}}
+@keyframes slide-in{from{opacity:0;transform:translateX(-8px)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade-in{from{opacity:0}}
+#theme .glyph{animation:turn-in var(--duration-medium) var(--ease-standard)}
+.pb-bar :is([data-pb=toggle],[data-pb=full]) .glyph{animation:pop-in var(--duration-fast-max) var(--ease-standard)}
+.tool-name .glyph{animation:pop-in var(--duration-medium-min) var(--ease-standard)}
+.wb-options [data-for]:not([hidden]),#toolOptions>div:not([hidden]){animation:slide-in var(--duration-medium-min) var(--ease-standard)}
+.lv-eye .x{stroke-dasharray:24 60;stroke-dashoffset:0;transition:stroke-dashoffset var(--duration-fast-max) var(--ease-standard),opacity 1ms}
+.lv-eye[aria-pressed=true] .x{stroke-dashoffset:24;opacity:0;transition-delay:0s,var(--duration-fast)}
+input[type=checkbox]{background-size:0;transition:background-color var(--duration-fast) var(--ease-standard),background-size var(--duration-fast-max) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}
+input[type=checkbox]:checked{background-size:16px}
+input[type=range]::-webkit-slider-thumb{transition:box-shadow var(--duration-fast) var(--ease-standard)}
+input[type=range]:enabled:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--color-accent-muted)}
+input[type=range]:enabled:active::-webkit-slider-thumb{box-shadow:0 0 0 7px var(--color-accent-muted)}
+progress::-webkit-progress-value{transition:inline-size var(--duration-fast-max) linear}
+
+/* Rows, folders and panels */
+.lv-row,.lv-name,.shelf-list button,.document-tab,.menu-item,.selector,#layerMenu button,.lp-treeitem{transition:var(--duration-fast) var(--ease-standard);transition-property:background-color,color,opacity,box-shadow}
+.lv-tree{interpolate-size:allow-keywords}
+.lv-tree details::details-content{
+  height:0;overflow:clip;opacity:0;
+  transition:height var(--duration-medium) var(--ease-standard),opacity var(--duration-medium-min) var(--ease-standard),content-visibility var(--duration-medium) allow-discrete;
+}
+.lv-tree details[open]::details-content{height:auto;opacity:1}
+.lv-tree details.is-instant::details-content{transition:none}
+.panel.is-moving{display:flex!important;flex:none!important;min-height:0!important;max-height:none!important}
+.panel.is-moving .panel-body{display:flex}
+:is(.map-layer,.map-view){transition-property:opacity,display}
+.map-layer{transition:var(--duration-medium-min) var(--ease-standard);transition-property:left,top,width,height,opacity}
+
+/* The picture */
+.lv-paper,.lv-paper::before{transition:background-color var(--duration-medium-min) var(--ease-standard),opacity var(--duration-medium-min) var(--ease-standard)}
+.lv-paper{transition-property:background-color}
+#paper,#view,.pb-paper{animation:fade-in var(--duration-medium) var(--ease-standard)}
+
+/* Painting view: panels slide in from the side they stand on, and out again
+   before the picture takes their room. */
+:is(#shelf,#aside){transition:opacity var(--duration-fast-max) var(--ease-standard),transform var(--duration-medium) var(--ease-standard),display var(--duration-fast-max) allow-discrete}
+:is(#shelf,#aside)[hidden]{opacity:0;pointer-events:none;transition-timing-function:var(--ease-exit);transition-duration:var(--duration-fast-max)}
+#shelf[hidden]{transform:translateX(-24px)}
+#aside[hidden]{transform:translateX(24px)}
+@starting-style{
+  :is(#shelf,#aside):not([hidden]){opacity:0}
+  #shelf:not([hidden]){transform:translateX(-24px)}
+  #aside:not([hidden]){transform:translateX(24px)}
+}
+:is(#nav,#documentPanel,#layerPanel,#brushPanel):not([hidden]){animation:rise-in var(--duration-medium-min) var(--ease-standard)}
+.shelf-list canvas{animation:fade-in var(--duration-medium) var(--ease-standard)}
+.document-tab{animation:slide-in var(--duration-medium-min) var(--ease-standard)}
+#floatCard:not([hidden]){animation:fade-in var(--duration-fast) var(--ease-standard)}
+#selectionOverlay{transition:opacity var(--duration-fast) var(--ease-standard)}
+
+/* Light and dark */
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--duration-medium-min);animation-timing-function:ease}
+
+@media(prefers-reduced-motion:reduce){
+  *,::before,::after,::backdrop,::details-content,::view-transition-old(root),::view-transition-new(root){transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important}
+  button:where(:enabled):active{transform:none}
+}

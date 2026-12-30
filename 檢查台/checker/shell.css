@@ -1,0 +1,159 @@
+/* The workbench: a menu bar over two views that share one arrangement.
+
+   options ─ what the chosen tool can do
+   rail │ document │ panels
+   status ─ zoom and what is under the pointer
+
+   Every area is its own sheet, with a gutter between them. */
+:root{
+  --head-height:44px;--gutter:light-dark(#CBD3DB,#08080A);--strip:light-dark(#F1F4F7,#17171A);--pasteboard:light-dark(#DDE2E8,#121214);
+  --sheet-radius:6px;--strip-height:32px;
+}
+body{background:var(--gutter);overflow:hidden}
+.menubar{
+  flex:none;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;
+  height:var(--head-height);padding:0 8px 0 12px;background:var(--color-background-surface);white-space:nowrap;
+}
+.menubar .logo{display:block}
+.menubar h1{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.menubar>svg[width="0"]{display:none}
+#menus{display:flex;margin-left:8px}
+#menus button{min-height:28px;padding:4px 10px;background:transparent;font-weight:400}
+#menus button:is(:hover,[aria-expanded=true]){background:var(--color-overlay-pressed)}
+#menus button:active{transform:none}
+.menubar-end{display:flex;justify-content:flex-end;align-items:center;gap:4px;grid-column:5}
+#gpuNotice{border-radius:var(--radius-element)}
+#theme .glyph:last-child{display:none}
+:root[data-shade=dark] #theme .glyph{display:none}
+:root[data-shade=dark] #theme .glyph:last-child{display:block}
+
+/* Studio stays laid out underneath, because its canvas measures itself. */
+#layersView{position:absolute;z-index:8;inset:calc(var(--toy-top) + var(--head-height)) var(--toy-right) var(--toy-bottom) var(--toy-left);background:var(--gutter)}
+body{position:relative}
+body:not([data-view=layers]) #layersView,body:not([data-view=painting]) :is(#paintingView,#gpuNotice){visibility:hidden}
+
+.wb{
+  flex:1;min-height:0;height:100%;display:grid;gap:4px;padding:4px;background:var(--gutter);
+  grid-template:"options options options" 44px "rail document side" minmax(0,1fr) "status status status" 32px / 44px minmax(0,1fr) 304px;
+}
+#paintingView{
+  height:auto;position:relative;
+  grid-template:"options options options options" 44px "rail shelf document side" minmax(0,1fr) "status status status status" 32px / 44px auto minmax(0,1fr) auto;
+}
+.wb>*,.panel{border-radius:var(--sheet-radius);background:var(--color-background-surface)}
+.wb p{margin:0}
+.wb-fill{flex:1}
+.rule{flex:none;width:1px;height:20px;margin:0 4px;background:var(--color-border-emphasized)}
+
+/* Options */
+.wb-options{grid-area:options;position:relative;z-index:3;display:flex;align-items:center;gap:8px;min-width:0;padding:0 8px;white-space:nowrap}
+.wb-options button:not(.icon,.segments button),.canvas-actions button:not(.icon),.actions button:not(.icon){height:28px;min-height:28px;padding:4px 12px;font-size:14px;border-radius:var(--radius-element)}
+.wb-options .icon{width:28px;height:28px;padding:5px}
+.wb-options .glyph{width:16px;height:16px}
+.wb-options .segments button{height:24px;min-height:24px;padding:0 10px}
+.wb-options label{display:flex;align-items:center;gap:8px;color:var(--color-text-secondary)}
+.wb-options input[type=range]{width:160px}
+.wb-options [aria-pressed=true]:not(.segments button){background:var(--color-accent-muted);color:var(--color-text-accent)}
+.tool-name{display:flex;align-items:center;gap:8px;padding:0 4px;font-weight:600}
+.tool-hint{overflow:hidden;text-overflow:ellipsis;color:var(--color-text-secondary)}
+.wb-options:has(#toolOptions>div:not([hidden])) #toolHint{display:none}
+.actions,.canvas-actions{display:flex;align-items:center;gap:4px;flex:none}
+#toolOptions{align-self:center;min-width:0}
+#toolOptions>div{height:28px;padding:0;border:0;box-shadow:none;background:none}
+.tool-copy{border-radius:var(--radius-element)}
+#referenceHint{left:auto;right:0;top:calc(100% + 8px);bottom:auto;width:254px;white-space:normal}
+
+/* Tools */
+:is(.wb-rail,#canvasTools){grid-area:rail;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border:0;background:var(--color-background-surface)}
+:is(.wb-rail,#canvasTools) button{width:36px;height:36px;min-height:0;padding:0;border-radius:var(--radius-element);background:transparent;color:var(--color-text-secondary)}
+:is(.wb-rail,#canvasTools) button:where(:enabled):hover{background:var(--color-overlay-hover);color:var(--color-text-primary)}
+:is(.wb-rail,#canvasTools) button[aria-pressed=true]{background:var(--color-accent);color:var(--color-on-accent)}
+:is(.wb-rail,#canvasTools) .glyph{width:20px;height:20px}
+
+/* Sheets with a title strip */
+.wb-doc,.workspace,.panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.wb-doc,.workspace{grid-area:document}
+.strip,.tabbar{flex:none;display:flex;align-items:center;gap:8px;height:var(--strip-height);padding:0 4px 0 12px;border:0;border-bottom:1px solid var(--color-border);background:var(--strip);font-weight:600;white-space:nowrap}
+.strip small{font-size:12px;font-weight:400;color:var(--color-text-secondary)}
+.tabbar{padding:0 4px 0 0}
+.document-tab{border:0;border-right:1px solid var(--color-border)}
+.document-tab.active{background:var(--color-background-surface);box-shadow:inset 0 2px var(--color-accent)}
+.document-tab [role=tab]{font-size:13px}
+.strip .icon,.tabbar .icon{width:24px;height:24px;padding:4px}
+.side-tabs{gap:4px;height:24px;margin-left:-8px}
+.side-tabs button{height:24px;padding:0 10px;border:0;border-radius:6px;color:var(--color-text-secondary);font-size:13px;font-weight:400}
+.side-tabs button:hover{background:var(--color-overlay-hover)}
+.side-tabs button[aria-pressed=true]{background:var(--color-overlay-pressed);color:var(--color-text-primary);font-weight:600}
+.strip:has(.side-tabs){justify-content:space-between}
+#stage,.lv-stage{background:var(--pasteboard)}
+#stage:has(#emptyState:not([hidden])){background:var(--color-background-surface)}
+
+/* Panels on the right */
+.wb-side{grid-area:side;width:auto;max-width:none;border:0;display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden;background:none!important;border-radius:0!important}
+aside#aside{width:304px;max-width:none;border:0;overflow:hidden}
+#aside .panel{position:relative}
+#aside .panel:last-child{flex:1}
+#overviewPanel{flex:none;max-height:60%}
+#nav{flex:none;height:140px;margin:8px;border-radius:var(--radius-inner)}
+#documentPanel{min-height:0;padding:4px 0}
+#documentPanel .sideblock{padding:8px 16px}
+#documentPanel h3{margin-bottom:4px;font-weight:600}
+#sidebarResize{left:-3px}
+#sidebarResize::after{height:40px}
+
+/* Drawings */
+#shelf{grid-area:shelf;width:196px;padding:0;border:0;overflow:hidden}
+#shelf[hidden]{display:none}
+.shelf-list{flex:1;min-height:0;overflow:auto;padding:4px;scrollbar-width:thin;scrollbar-color:var(--color-border-emphasized) transparent}
+.shelf-list button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;justify-items:start;width:100%;height:auto;padding:4px;background:none;text-align:left}
+.shelf-list button:hover{background:var(--color-overlay-hover)}
+.shelf-list button[aria-current=true]{background:var(--color-accent-muted)}
+.shelf-list button[aria-busy=true]{cursor:progress}
+.shelf-list button[aria-busy=true] small{font-size:0}
+.shelf-list button[aria-busy=true] small::after{content:"載入中…";font-size:12px}
+.shelf-list canvas{display:block;width:64px;height:48px;object-fit:cover;border-radius:var(--radius-inner);background:var(--color-background-muted)}
+.shelf-list span{min-width:0;max-width:100%}
+.shelf-list strong,.shelf-list small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelf-list strong{font-size:13px;font-weight:500}
+.shelf-list small{font-size:12px;line-height:16px;font-weight:400;color:var(--color-text-secondary)}
+
+/* Status */
+.wb-status,.tools{grid-area:status;display:flex;align-items:center;justify-content:flex-start;gap:12px;height:auto;min-height:0;padding:0 12px 0 4px;border:0;font-size:12px;color:var(--color-text-secondary)}
+.zoombar,.tools .zoombar{position:static;transform:none;display:flex;align-items:center;gap:2px;padding:0;background:none}
+.zoombar button,.zoombar output{height:24px;min-height:0;padding:0 8px;gap:4px;border-radius:6px;background:transparent;color:var(--color-text-primary);font-size:12px;font-weight:400;line-height:24px}
+.zoombar button:where(:enabled):hover{background:var(--color-overlay-hover)}
+.zoombar .icon{width:24px;padding:4px}
+.zoombar .glyph{width:16px;height:16px}
+.zoombar :is(output,#zoom){min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.zoombar .rule{height:16px}
+.lv-status,.status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media(max-width:1180px){
+  .wb{grid-template-columns:44px minmax(0,1fr) 280px}
+  #paintingView{grid-template-columns:44px auto minmax(0,1fr) auto}
+  #shelf{width:80px}
+  #shelf .strip{padding:0 8px;font-size:12px}
+  .shelf-list button{grid-template-columns:minmax(0,1fr)}
+  .shelf-list canvas{width:100%}
+  .shelf-list small{display:none}
+  aside#aside{width:280px}
+  .actions button:not(.icon) span,#playDrawing span{display:none}
+  .actions button:not(.icon){padding:4px 6px!important}
+  .tool-hint{display:none}
+}
+@media(max-width:760px){
+  :root{--head-height:76px}
+  .menubar{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:36px 36px;gap:0 8px;padding:2px 8px}
+  .menubar h1{display:none}
+  #menus{margin:0;overflow:auto;scrollbar-width:none}
+  #menus button{padding:4px 8px}
+  .views{grid-row:2;grid-column:1/-1;justify-self:stretch}
+  .views button{flex:1}
+  .menubar-end{grid-column:3;grid-row:1}
+  .wb-options{overflow:auto hidden;scrollbar-width:none}
+  .wb-options .wb-fill{display:none}
+  aside#aside{position:absolute;right:4px;top:4px;bottom:4px;width:min(304px,90%);z-index:5;box-shadow:var(--shadow-high)}
+  .wb-options .help-trigger .glyph{display:none}
+}
+@media(max-height:560px){#nav{height:88px}}
+@media(max-height:460px){#overviewPanel{display:none}}
