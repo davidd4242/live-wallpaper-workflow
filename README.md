@@ -24,6 +24,7 @@
 - [專案結構](#專案結構)
 - [已知限制](#已知限制)
 - [使用的開源軟件與授權](#使用的開源軟件與授權)
+- [本專案的授權](#本專案的授權)
 
 ## 流程
 
@@ -255,6 +256,8 @@ pack/
 ```text
 README.md
 SKILL.md            給 AI 代理的完整步驟
+LICENSE             工具和文件的 MIT 授權
+LICENSE-ARTWORK.md  範例插畫和圖層的版權
 requirements.txt    工具需要的 Python 套件
 references/         每一步的詳細做法、部件表範例、出過的錯
 tools/              轉檔和檢查工具，入口是 wallpaper.py
@@ -299,4 +302,12 @@ docs/images/        本頁的圖片
 
 Spine 是 Esoteric Software 的商業軟件。本倉庫只輸出它的 JSON 格式，不包含 Spine 編輯器或 Spine Runtimes，使用時請遵守它自己的授權。
 
-除了上面列出的第三方部分，本倉庫的工具、文件和範例插畫暫時沒有附上授權條款。
+## 本專案的授權
+
+| 內容 | 授權 |
+| --- | --- |
+| 工具和文件：`tools/`、`references/`、`SKILL.md`、本頁文字，以及對檢查台的修改 | [MIT](LICENSE) |
+| 範例插畫和圖層：`example_fox/`、`檢查台/data/`、`docs/images/` | 保留所有權利，見 [範例插畫與圖層的版權](LICENSE-ARTWORK.md) |
+| 第三方軟件 | 按上面列出的原有授權 |
+
+你可以自由使用和修改工具，用來做自己的圖。範例插畫只供試用工具時打開看，不可以轉載或商用。
