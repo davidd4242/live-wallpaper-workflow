@@ -28,7 +28,7 @@
 ## 流程
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[一張插畫] --> B[1 拆分<br>裁圖、補畫、對位]
   P[已分層的 PSD] --> C
   B --> C[2 修補<br>用 SVG 重畫線條和光]
