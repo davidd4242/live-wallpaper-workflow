@@ -1,18 +1,18 @@
-# 範例插畫與圖層的版權
+# 示例插画与图层的版权
 
-狐耳角色的插畫，以及由它做成的全部內容，**不在 [MIT 授權](LICENSE)範圍內，保留所有權利**。
+狐耳角色的插画，以及由它制作的全部内容，**不在 [MIT 许可证](LICENSE)的授权范围内，保留所有权利**。
 
-包括以下資料夾的全部檔案：
+包括以下文件夹中的全部文件：
 
-| 資料夾 | 內容 |
+| 文件夹 | 内容 |
 | --- | --- |
-| `example_fox/` | 原圖、141 個圖層、補畫畫稿、Spine 資料夾、Zipzi 專案、部件清單 |
-| `檢查台/data/` | 檢查台顯示的圖層和畫稿 |
-| `docs/images/` | README 的圖片和動態圖 |
+| `example_fox/` | 原图、141 个图层、补画画稿、Spine 文件夹、Zipzi 项目、部件清单 |
+| `检查台/data/` | 检查台显示的图层和画稿 |
+| `docs/images/` | README 的图片和动态图 |
 
-你可以在自己的電腦打開這些範例，用來試用本倉庫的工具。未經許可，不可以修改、轉載、再發佈、商用，或者放進其他作品。
+你可以在自己的电脑上打开这些示例，用于试用本仓库的工具。未经许可，不得修改、转载、再发布、商用，或用于其他作品。
 
-用本倉庫的工具處理你自己的圖，不受這份聲明限制。
+使用本仓库的工具处理你自己的图片，不受本声明限制。
 
 ---
 
@@ -20,7 +20,7 @@
 
 The fox-eared character illustration and everything made from it are **not covered by the [MIT License](LICENSE). All rights reserved.**
 
-This applies to every file in `example_fox/`, `檢查台/data/` and `docs/images/`.
+This applies to every file in `example_fox/`, `检查台/data/` and `docs/images/`.
 
 You may open these examples on your own computer to try the tools in this repository. You may not modify, repost, redistribute, use commercially, or include them in other works without permission.
 

@@ -1,13 +1,13 @@
-"""Spine 4.3 通用專案資料夾檢查器（check-spine）。
+"""Spine 4.3 通用项目文件夹检查器（check-spine）。
 
-檢查項目：
-1. 檔名與圖片路徑全為 ASCII。
-2. JSON 數字沒有科學記號（如 1e-05）。
-3. 父骨必定排在子骨之前，且骨名不重複。
-4. 所有引用（插槽、皮膚附件、剪貼 end、約束、動畫軌道）皆存在。
-5. 圖片存在且像素尺寸與 width/height 吻合。
-6. 權重網格每頂點權重總和 = 1，且同一網格各頂點的骨頭次序一致。
-7. 每條循環動作（非 slider 參數動作）的頭尾關鍵格完全相同。
+检查项目：
+1. 文件名与图片路径全为 ASCII。
+2. JSON 数字不含科学记数法（如 1e-05）。
+3. 父骨骼必定排在子骨骼之前，且骨骼名不重复。
+4. 所有引用（插槽、皮肤附件、剪贴 end、约束、动画轨道）均存在。
+5. 图片存在且像素尺寸与 width/height 一致。
+6. 权重网格每个顶点权重总和 = 1，且同一网格各顶点的骨骼顺序一致。
+7. 每条循环动作（非 slider 参数动作）的首尾关键帧完全相同。
 """
 
 from __future__ import annotations
@@ -25,25 +25,25 @@ _SCI_LITERAL_RE = re.compile(r"-?\d+(?:\.\d+)?[eE][+-]?\d+")
 
 
 def resolve_spine_json(folder_or_json: Path) -> Tuple[Path, Path]:
-    """從資料夾或 JSON 路徑定位 Spine JSON 與其所屬資料夾。"""
+    """从文件夹或 JSON 路径定位 Spine JSON 及其所属文件夹。"""
     if folder_or_json.is_file() and folder_or_json.suffix.lower() == ".json":
         return folder_or_json.parent, folder_or_json
     if not folder_or_json.is_dir():
-        raise FileNotFoundError(f"找不到 Spine 專案資料夾或 JSON 檔：{folder_or_json}")
+        raise FileNotFoundError(f"找不到 Spine 项目文件夹或 JSON 文件：{folder_or_json}")
 
     jsons = sorted(
         p for p in folder_or_json.glob("*.json") if not p.name.startswith(".")
     )
     if not jsons:
-        raise FileNotFoundError(f"在資料夾 {folder_or_json} 內找不到任何 .json 骨架檔。")
+        raise FileNotFoundError(f"在文件夹 {folder_or_json} 内找不到任何 .json 骨架文件。")
     if len(jsons) > 1:
-        # 優先排除測試檔（如 test_small.json）
+        # 优先排除测试文件（如 test_small.json）
         non_test = [p for p in jsons if not p.name.startswith("test_")]
         if len(non_test) == 1:
             return folder_or_json, non_test[0]
         names = ", ".join(p.name for p in jsons)
         raise ValueError(
-            f"在資料夾 {folder_or_json} 找到多個 .json 檔（{names}），請直接指定 JSON 檔路徑。"
+            f"在文件夹 {folder_or_json} 找到多个 .json 文件（{names}），请直接指定 JSON 文件路径。"
         )
     return folder_or_json, jsons[0]
 
@@ -69,7 +69,7 @@ def _bone_key_value(prop: str, key: Dict[str, Any]) -> Tuple[float, ...]:
 
 
 def check_spine(folder_or_json: Path) -> Dict[str, Any]:
-    """對 Spine 通用資料夾執行完整驗證。"""
+    """对 Spine 通用文件夹运行完整验证。"""
     errors: List[str] = []
     warnings: List[str] = []
 
@@ -78,76 +78,76 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
     except Exception as exc:
         return {"ok": False, "errors": [str(exc)], "warnings": [], "stats": {}}
 
-    # 1. JSON 檔名必須為 ASCII
+    # 1. JSON 文件名必须为 ASCII
     if not json_path.name.isascii():
-        errors.append(f"骨架檔名含有非 ASCII 字元：{json_path.name}，請改用純英數字檔名。")
+        errors.append(f"骨架文件名含有非 ASCII 字符：{json_path.name}，请改用纯英文数字文件名。")
 
     try:
         raw_text = json_path.read_text(encoding="utf-8")
     except Exception as exc:
-        return {"ok": False, "errors": [f"無法讀取 {json_path}：{exc}"], "warnings": [], "stats": {}}
+        return {"ok": False, "errors": [f"无法读取 {json_path}：{exc}"], "warnings": [], "stats": {}}
 
-    # 2. 檢查原始 JSON 數字中是否含有科學記號（例如 e-05）
+    # 2. 检查原始 JSON 数字中是否含有科学记数法（例如 e-05）
     stripped_strings = _STRING_LITERAL_RE.sub('""', raw_text)
     sci_matches = _SCI_LITERAL_RE.findall(stripped_strings)
     if sci_matches:
         sample = ", ".join(sci_matches[:5])
         errors.append(
-            f"{json_path.name}：發現 {len(sci_matches)} 個科學記號數字（例如 {sample}），Spine 編輯器可能拒收，請改寫為一般小數。"
+            f"{json_path.name}：发现 {len(sci_matches)} 个科学记数法数字（例如 {sample}），Spine 编辑器可能拒收，请改写为常规小数。"
         )
 
     try:
         data = json.loads(raw_text)
     except Exception as exc:
-        return {"ok": False, "errors": [f"{json_path.name} JSON 語法錯誤：{exc}"], "warnings": [], "stats": {}}
+        return {"ok": False, "errors": [f"{json_path.name} JSON 语法错误：{exc}"], "warnings": [], "stats": {}}
 
     skel = data.get("skeleton") or {}
     images_rel = skel.get("images") or "./images/"
     if not str(images_rel).isascii():
-        errors.append(f"{json_path.name}：skeleton.images 路徑 '{images_rel}' 含有非 ASCII 字元。")
+        errors.append(f"{json_path.name}：skeleton.images 路径 '{images_rel}' 含有非 ASCII 字符。")
     images_dir = (folder / str(images_rel)).resolve()
     if not images_dir.is_dir():
-        errors.append(f"找不到圖片資料夾：{images_dir}（由 skeleton.images='{images_rel}' 解析）。")
+        errors.append(f"找不到图片文件夹：{images_dir}（由 skeleton.images='{images_rel}' 解析）。")
     else:
         for p in images_dir.rglob("*"):
             if p.is_file() and not p.name.startswith("."):
                 rel = p.relative_to(images_dir).as_posix()
                 if not rel.isascii():
-                    errors.append(f"圖片資料夾含非 ASCII 檔名：{rel}，請改用純 ASCII 路徑。")
+                    errors.append(f"图片文件夹含非 ASCII 文件名：{rel}，请改用纯 ASCII 路径。")
 
-    # 3. 骨頭檢查：父骨必須先於子骨、名稱不重複
+    # 3. 骨骼检查：父骨骼必须先于子骨骼、名称不重复
     bones = data.get("bones") or []
     seen_bones: Dict[str, int] = {}
     for idx, bone in enumerate(bones):
         bname = bone.get("name")
         if not bname:
-            errors.append(f"第 {idx + 1} 支骨頭缺少 name 欄位。")
+            errors.append(f"第 {idx + 1} 根骨骼缺少 name 字段。")
             continue
         if bname in seen_bones:
-            errors.append(f"骨頭名稱重複：「{bname}」（索引 {seen_bones[bname]} 與 {idx}）。")
+            errors.append(f"骨骼名称重复：“{bname}”（索引 {seen_bones[bname]} 与 {idx}）。")
         parent = bone.get("parent")
         if parent is not None and parent not in seen_bones:
             errors.append(
-                f"骨頭「{bname}」（索引 {idx}）的父骨「{parent}」尚未定義或排在其後方，請把父骨移到前面。"
+                f"骨骼“{bname}”（索引 {idx}）的父骨骼“{parent}”尚未定义或排在其后方，请将父骨骼移到前面。"
             )
         seen_bones[bname] = idx
 
-    # 4. 插槽與引用檢查
+    # 4. 插槽与引用检查
     slots = data.get("slots") or []
     slot_index: Dict[str, int] = {}
     for idx, slot in enumerate(slots):
         sname = slot.get("name")
         if not sname:
-            errors.append(f"第 {idx + 1} 個插槽缺少 name 欄位。")
+            errors.append(f"第 {idx + 1} 个插槽缺少 name 字段。")
             continue
         if sname in slot_index:
-            errors.append(f"插槽名稱重複：「{sname}」。")
+            errors.append(f"插槽名称重复：“{sname}”。")
         slot_index[sname] = idx
         bname = slot.get("bone")
         if bname not in seen_bones:
-            errors.append(f"插槽「{sname}」引用的骨頭「{bname}」不存在。")
+            errors.append(f"插槽“{sname}”引用的骨骼“{bname}”不存在。")
 
-    # 5. 皮膚、附件、圖片尺寸、網格權重與骨序檢查
+    # 5. 皮肤、附件、图片尺寸、网格权重与骨骼顺序检查
     skins = data.get("skins") or []
     skin_map: Dict[str, Dict[str, Dict[str, Any]]] = {}
     all_slot_attachments: Dict[str, set] = {}
@@ -162,38 +162,38 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
         skin_map[sk_name] = att_map
         for sname, atts in att_map.items():
             if sname not in slot_index:
-                errors.append(f"皮膚「{sk_name}」的附件引用了不存在的插槽「{sname}」。")
+                errors.append(f"皮肤“{sk_name}”的附件引用了不存在的插槽“{sname}”。")
             all_slot_attachments.setdefault(sname, set()).update(atts.keys())
 
             for att_name, att in atts.items():
                 att_type = att.get("type", "region")
-                att_label = f"皮膚「{sk_name}」插槽「{sname}」附件「{att_name}」"
+                att_label = f"皮肤“{sk_name}”插槽“{sname}”附件“{att_name}”"
 
                 if att_type == "clipping":
                     clipping_count += 1
                     end_slot = att.get("end")
                     if end_slot is not None:
                         if end_slot not in slot_index:
-                            errors.append(f"{att_label}：clipping end 插槽「{end_slot}」不存在。")
+                            errors.append(f"{att_label}：clipping end 插槽“{end_slot}”不存在。")
                         elif sname in slot_index and slot_index[end_slot] < slot_index[sname]:
                             errors.append(
-                                f"{att_label}：clipping end 插槽「{end_slot}」位於剪裁插槽之前。"
+                                f"{att_label}：clipping end 插槽“{end_slot}”位于剪贴插槽之前。"
                             )
                     color = str(att.get("color", ""))
                     if len(color) == 8 and not color.lower().endswith("00"):
                         warnings.append(
-                            f"{att_label}：clipping color='{color}' 的 alpha 不是 00，Spine 編輯器中可能會偏色。"
+                            f"{att_label}：clipping color='{color}' 的 alpha 不是 00，Spine 编辑器中可能会偏色。"
                         )
                     continue
 
                 if att_type in ("region", "mesh"):
                     img_rel_no_ext = str(att.get("path") or att_name)
                     if not img_rel_no_ext.isascii():
-                        errors.append(f"{att_label}：圖片路徑 '{img_rel_no_ext}' 含有非 ASCII 字元。")
+                        errors.append(f"{att_label}：图片路径 '{img_rel_no_ext}' 含有非 ASCII 字符。")
                     if images_dir.is_dir():
                         img_file = images_dir / f"{img_rel_no_ext}.png"
                         if not img_file.is_file():
-                            errors.append(f"{att_label}：找不到圖片檔案 {img_file}。")
+                            errors.append(f"{att_label}：找不到图片文件 {img_file}。")
                         else:
                             if img_file not in image_size_cache:
                                 with Image.open(img_file) as im:
@@ -202,11 +202,11 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                             aw, ah = att.get("width"), att.get("height")
                             if aw is not None and int(round(float(aw))) != iw:
                                 errors.append(
-                                    f"{att_label}：JSON width={aw} 與實際圖片寬度 {iw} 不符（{img_file.name}）。"
+                                    f"{att_label}：JSON width={aw} 与实际图片宽度 {iw} 不符（{img_file.name}）。"
                                 )
                             if ah is not None and int(round(float(ah))) != ih:
                                 errors.append(
-                                    f"{att_label}：JSON height={ah} 與實際圖片高度 {ih} 不符（{img_file.name}）。"
+                                    f"{att_label}：JSON height={ah} 与实际图片高度 {ih} 不符（{img_file.name}）。"
                                 )
 
                 if att_type == "mesh":
@@ -223,7 +223,7 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                         while i < len(verts):
                             cnt = int(verts[i])
                             if cnt <= 0 or i + 1 + 4 * cnt > len(verts):
-                                errors.append(f"{att_label}：第 {v_idx} 個頂點權重資料長度損毀。")
+                                errors.append(f"{att_label}：第 {v_idx} 个顶点权重数据长度损坏。")
                                 break
                             b_indices: List[int] = []
                             w_sum = 0.0
@@ -232,23 +232,23 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                                 weight = float(verts[i + 4 + 4 * k])
                                 if b_idx < 0 or b_idx >= len(bones):
                                     errors.append(
-                                        f"{att_label}：頂點 {v_idx} 引用無效骨頭索引 {b_idx}（總骨數 {len(bones)}）。"
+                                        f"{att_label}：顶点 {v_idx} 引用无效骨骼索引 {b_idx}（总骨骼数 {len(bones)}）。"
                                     )
                                 b_indices.append(b_idx)
                                 w_sum += weight
 
                             if abs(w_sum - 1.0) > 1e-3 and not mesh_bad_sum:
                                 errors.append(
-                                    f"{att_label}：頂點 {v_idx} 權重總和為 {w_sum:.5f}（應為 1.0）。"
+                                    f"{att_label}：顶点 {v_idx} 权重总和为 {w_sum:.5f}（应为 1.0）。"
                                 )
                                 mesh_bad_sum = True
 
                             if len(set(b_indices)) != len(b_indices):
-                                errors.append(f"{att_label}：頂點 {v_idx} 出現重複骨頭索引 {b_indices}。")
+                                errors.append(f"{att_label}：顶点 {v_idx} 出现重复骨骼索引 {b_indices}。")
 
                             if b_indices != sorted(b_indices) and not mesh_bad_order:
                                 errors.append(
-                                    f"{att_label}：頂點 {v_idx} 骨頭次序 {b_indices} 未依骨架順序排列（Spine 編輯器會拒收）。"
+                                    f"{att_label}：顶点 {v_idx} 骨骼顺序 {b_indices} 未按骨架顺序排列（Spine 编辑器会拒收）。"
                                 )
                                 mesh_bad_order = True
 
@@ -257,17 +257,17 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
 
                         if v_idx != n_pts:
                             errors.append(
-                                f"{att_label}：加權頂點數 {v_idx} 與 UV 頂點數 {n_pts} 不吻合。"
+                                f"{att_label}：加权顶点数 {v_idx} 与 UV 顶点数 {n_pts} 不一致。"
                             )
 
-    # 檢查插槽預設 attachment 是否存在
+    # 检查插槽默认 attachment 是否存在
     for slot in slots:
         sname = slot.get("name")
         default_att = slot.get("attachment")
         if default_att is not None and default_att not in all_slot_attachments.get(sname, set()):
-            errors.append(f"插槽「{sname}」預設附件「{default_att}」在所有皮膚中皆不存在。")
+            errors.append(f"插槽“{sname}”默认附件“{default_att}”在所有皮肤中均不存在。")
 
-    # 6. 約束引用檢查
+    # 6. 约束引用检查
     animations = data.get("animations") or {}
     constraints = data.get("constraints") or []
     slider_anims: set = set()
@@ -280,28 +280,28 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
         if ctype == "slider" and c.get("animation"):
             slider_anims.add(c["animation"])
             if c["animation"] not in animations:
-                errors.append(f"slider 約束「{cname}」引用的動畫「{c['animation']}」不存在。")
+                errors.append(f"slider 约束“{cname}”引用的动画“{c['animation']}”不存在。")
         if c.get("bone") and c["bone"] not in seen_bones:
-            errors.append(f"{ctype} 約束「{cname}」引用的骨頭「{c['bone']}」不存在。")
+            errors.append(f"{ctype} 约束“{cname}”引用的骨骼“{c['bone']}”不存在。")
         for b in c.get("bones") or []:
             if b not in seen_bones:
-                errors.append(f"{ctype} 約束「{cname}」引用的骨頭「{b}」不存在。")
+                errors.append(f"{ctype} 约束“{cname}”引用的骨骼“{b}”不存在。")
         if c.get("target") and ctype in ("ik", "transform") and c["target"] not in seen_bones:
-            errors.append(f"{ctype} 約束「{cname}」引用的目標骨頭「{c['target']}」不存在。")
+            errors.append(f"{ctype} 约束“{cname}”引用的目标骨骼“{c['target']}”不存在。")
         if c.get("target") and ctype == "path" and c["target"] not in slot_index:
-            errors.append(f"path 約束「{cname}」引用的目標插槽「{c['target']}」不存在。")
+            errors.append(f"path 约束“{cname}”引用的目标插槽“{c['target']}”不存在。")
 
-    # 7. 動畫引用檢查 + 循環動作頭尾關鍵格一致性檢查
+    # 7. 动画引用检查 + 循环动作首尾关键帧一致性检查
     checked_loops = 0
     for aname, anim in animations.items():
-        is_slider_anim = aname in slider_anims or aname.startswith("參數/") or aname.startswith("param/")
+        is_slider_anim = aname in slider_anims or aname.startswith(("参数/", "參數/", "param/"))
         if not is_slider_anim:
             checked_loops += 1
 
-        # 骨頭軌道
+        # 骨骼轨道
         for bname, bdata in (anim.get("bones") or {}).items():
             if bname not in seen_bones:
-                errors.append(f"動畫「{aname}」引用了不存在的骨頭「{bname}」。")
+                errors.append(f"动画“{aname}”引用了不存在的骨骼“{bname}”。")
             if is_slider_anim:
                 continue
             for prop, keys in bdata.items():
@@ -311,13 +311,13 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                 v1 = _bone_key_value(prop, keys[-1])
                 if v0 != v1:
                     errors.append(
-                        f"循環動畫「{aname}」骨頭「{bname}」的 {prop} 軌道頭尾關鍵格不同：{v0} vs {v1}。"
+                        f"循环动画“{aname}”骨骼“{bname}”的 {prop} 轨道首尾关键帧不同：{v0} vs {v1}。"
                     )
 
-        # 插槽軌道
+        # 插槽轨道
         for sname, sdata in (anim.get("slots") or {}).items():
             if sname not in slot_index:
-                errors.append(f"動畫「{aname}」引用了不存在的插槽「{sname}」。")
+                errors.append(f"动画“{aname}”引用了不存在的插槽“{sname}”。")
             if is_slider_anim:
                 continue
             for prop, keys in sdata.items():
@@ -327,21 +327,21 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                 k1 = {k: v for k, v in keys[-1].items() if k not in ("time", "curve")}
                 if k0 != k1:
                     errors.append(
-                        f"循環動畫「{aname}」插槽「{sname}」的 {prop} 軌道頭尾關鍵格不同：{k0} vs {k1}。"
+                        f"循环动画“{aname}”插槽“{sname}”的 {prop} 轨道首尾关键帧不同：{k0} vs {k1}。"
                     )
 
-        # 附件／deform 軌道
+        # 附件／deform 轨道
         for sk_name, sk_slots in (anim.get("attachments") or {}).items():
             if sk_name not in skin_map:
-                errors.append(f"動畫「{aname}」引用了不存在的皮膚「{sk_name}」。")
+                errors.append(f"动画“{aname}”引用了不存在的皮肤“{sk_name}”。")
                 continue
             for sname, s_atts in sk_slots.items():
                 if sname not in slot_index:
-                    errors.append(f"動畫「{aname}」deform 引用了不存在的插槽「{sname}」。")
+                    errors.append(f"动画“{aname}”deform 引用了不存在的插槽“{sname}”。")
                 for att_name, adata in s_atts.items():
                     if att_name not in skin_map[sk_name].get(sname, {}):
                         errors.append(
-                            f"動畫「{aname}」引用了不存在的附件「{sk_name}/{sname}/{att_name}」。"
+                            f"动画“{aname}”引用了不存在的附件“{sk_name}/{sname}/{att_name}”。"
                         )
                     if is_slider_anim:
                         continue
@@ -351,7 +351,7 @@ def check_spine(folder_or_json: Path) -> Dict[str, Any]:
                         d1 = (deform_keys[-1].get("offset", 0), deform_keys[-1].get("vertices", []))
                         if d0 != d1:
                             errors.append(
-                                f"循環動畫「{aname}」附件「{sname}/{att_name}」的 deform 頭尾關鍵格不同。"
+                                f"循环动画“{aname}”附件“{sname}/{att_name}”的 deform 首尾关键帧不同。"
                             )
 
     return {

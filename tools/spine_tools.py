@@ -1,8 +1,8 @@
-"""Spine 4.3 通用專案產生與整理工具。
+"""Spine 4.3 通用项目生成与整理工具。
 
-支援兩種模式：
-1. 由圖層包（layer-pack/1）自動建立骨架、插槽、剪貼輪廓與五種循環動作（rotate/chain/float/breathe/fall）。
-2. 由人手綁好的 --rig JSON 與 --images 整理成通用匯入資料夾，保持所有數值不變。
+支持两种模式：
+1. 由图层包（layer-pack/1）自动建立骨架、插槽、剪贴轮廓与五种循环动作（rotate/chain/float/breathe/fall）。
+2. 由手工骨架 --rig JSON 与 --images 整理为通用导入文件夹，保持所有数值不变。
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ _SCI_NUM_RE = re.compile(r"-?\d+(?:\.\d+)?[eE][+-]?\d+")
 
 
 # ---------------------------------------------------------------------------
-# 網格繞向與權重骨序整理（依 ref/spine_wind.py 與 ref/spine_import.py）
+# 网格绕向与权重骨骼顺序整理（按 ref/spine_wind.py 与 ref/spine_import.py）
 # ---------------------------------------------------------------------------
 
 
@@ -55,12 +55,12 @@ def _split_mesh_vertices(att: Dict[str, Any]) -> Tuple[List[List[Any]], List[int
         deform_lens.append(2 * cnt)
         i += 1 + 4 * cnt
     if len(out) != n_pts:
-        raise ValueError(f"網格頂點數不吻合：uvs={n_pts}，解析得 {len(out)}。")
+        raise ValueError(f"网格顶点数不一致：uvs={n_pts}，解析得 {len(out)}。")
     return out, deform_lens
 
 
 def order_mesh_bones(data: Dict[str, Any]) -> Tuple[Dict[str, Any], int]:
-    """確保每個權重網格的所有頂點都依骨架順序排列骨頭索引。"""
+    """确保每个权重网格的所有顶点都按骨架顺序排列骨骼索引。"""
     out = copy.deepcopy(data)
     fixed = 0
     for skin in out.get("skins", []):
@@ -87,7 +87,7 @@ def order_mesh_bones(data: Dict[str, Any]) -> Tuple[Dict[str, Any], int]:
 
 
 def wind_meshes(data: Dict[str, Any], fix_hull: bool = True) -> Tuple[Dict[str, Any], Dict[str, int]]:
-    """讓網格外框與三角形繞向與 Spine 編輯器匯出一致，不改變任何幾何位置與權重。"""
+    """使网格外框与三角形绕向与 Spine 编辑器导出一致，不改变任何几何位置与权重。"""
     out = copy.deepcopy(data)
     flipped = 0
     turned = 0
@@ -168,7 +168,7 @@ def _format_decimal(val: float, max_decimals: int = 8) -> str:
 
 
 def _strip_sci_in_json_line(line: str) -> str:
-    """只把 JSON 字串以外的科學記號數字（例如 1e-05）轉為一般小數。"""
+    """只将 JSON 字符串以外的科学记数法数字（例如 1e-05）转为常规小数。"""
     if "e" not in line and "E" not in line:
         return line
     parts: List[str] = []
@@ -220,7 +220,7 @@ def _format_node(val: Any, indent_level: int = 0, expand_depth: int = 1) -> str:
 
 
 def format_spine_json(data: Dict[str, Any]) -> str:
-    """輸出與 Spine 4.3 編輯器一致排版、且絕無科學記號（e-05）的 JSON 文字。"""
+    """输出与 Spine 4.3 编辑器一致排版、且绝不含科学记数法（e-05）的 JSON 文本。"""
     depth_map = {
         "skeleton": 1,
         "bones": 1,
@@ -261,17 +261,17 @@ def _write_import_guide(
 ) -> None:
     template_path = Path(__file__).resolve().parent / "spine_import_guide.txt"
     if not template_path.is_file():
-        raise FileNotFoundError(f"找不到匯入步驟範本檔：{template_path}")
+        raise FileNotFoundError(f"找不到导入步骤模板文件：{template_path}")
     template = template_path.read_text(encoding="utf-8")
-    visible_anims = [a for a in animation_names if not str(a).startswith("參數/")]
-    anims_text = "、".join(visible_anims) if visible_anims else "無"
+    visible_anims = [a for a in animation_names if not str(a).startswith(("参数/", "參數/"))]
+    anims_text = "、".join(visible_anims) if visible_anims else "无"
     guide = template.replace("{json}", json_name).replace("{animations}", anims_text)
-    with (out_dir / "匯入步驟.txt").open("w", encoding="utf-8", newline="\n") as gf:
+    with (out_dir / "导入步骤.txt").open("w", encoding="utf-8", newline="\n") as gf:
         gf.write(guide)
 
 
 # ---------------------------------------------------------------------------
-# 模式 A：從 --rig 整理成通用匯入資料夾（不改任何數值）
+# 模式 A：从 --rig 整理成通用导入文件夹（不改动任何数值）
 # ---------------------------------------------------------------------------
 
 
@@ -281,24 +281,24 @@ def export_spine_from_rig(
     out_dir: Path,
     name: str = "wallpaper",
 ) -> Dict[str, Any]:
-    """整理人手綁好的 Spine JSON 與圖片成通用文件夾，所有數值與原檔完全相同。"""
+    """整理手工骨架 Spine JSON 与图片为通用文件夹，所有数值与原文件完全相同。"""
     if not rig_json.is_file():
-        raise FileNotFoundError(f"找不到 --rig 骨架檔：{rig_json}")
+        raise FileNotFoundError(f"找不到 --rig 骨架文件：{rig_json}")
     if not images_dir.is_dir():
-        raise FileNotFoundError(f"找不到 --images 圖檔資料夾：{images_dir}")
+        raise FileNotFoundError(f"找不到 --images 图片文件夹：{images_dir}")
 
     safe_name = sanitize_ascii_id(name, "wallpaper")
     if not safe_name.isascii():
-        raise ValueError(f"--name 必須可轉為純 ASCII 檔名：{name!r}")
+        raise ValueError(f"--name 必须可转为纯 ASCII 文件名：{name!r}")
 
     raw_text = rig_json.read_text(encoding="utf-8")
     data = json.loads(raw_text)
 
-    # 僅在必要時整理權重骨序與繞向（不改變任何幾何位置與數值）
+    # 仅在必要时整理权重骨骼顺序与绕向（不改变任何几何位置与数值）
     data, reordered_meshes = order_mesh_bones(data)
     data, wind_stats = wind_meshes(data, fix_hull=True)
 
-    # 更新 skeleton 路徑與 hash，保持所有數值（x, y, width, height 等）原封不動
+    # 更新 skeleton 路径与 hash，保持所有数值（x, y, width, height 等）原封不动
     skel = data.setdefault("skeleton", {})
     if not skel.get("hash"):
         skel["hash"] = base64.b64encode(hashlib.sha1(raw_text.encode("utf-8")).digest()[:8]).decode("ascii").rstrip("=")
@@ -313,7 +313,7 @@ def export_spine_from_rig(
         dirs_exist_ok=True,
     )
 
-    # 檢查圖片檔名是否皆為 ASCII
+    # 检查图片文件名是否全为 ASCII
     non_ascii = []
     for p in out_images.rglob("*"):
         if p.is_file():
@@ -321,7 +321,7 @@ def export_spine_from_rig(
             if not rel.isascii():
                 non_ascii.append(rel)
     if non_ascii:
-        raise ValueError(f"--images 資料夾內含有非 ASCII 檔名，請改名後重試：{non_ascii[:5]}")
+        raise ValueError(f"--images 文件夹内含有非 ASCII 文件名，请重命名后重试：{non_ascii[:5]}")
 
     json_filename = f"{safe_name}.json"
     out_json = out_dir / json_filename
@@ -342,7 +342,7 @@ def export_spine_from_rig(
 
 
 # ---------------------------------------------------------------------------
-# 模式 B：由圖層包自動起骨與五種動作
+# 模式 B：由图层包自动建立骨架与五种动作
 # ---------------------------------------------------------------------------
 
 
@@ -354,7 +354,7 @@ def _extract_clipping_polygon(
     bone_wy: float,
     max_points: int = 40,
 ) -> List[float]:
-    """從底層 Alpha 提取輪廓，簡化至 <= 40 點，並轉為底層骨頭的局部座標。"""
+    """从底层 Alpha 提取轮廓，简化至 <= 40 点，并转为底层骨骼的局部坐标。"""
     ph, pw = rgba.shape[:2]
     alpha = rgba[..., 3]
     mask = (alpha > 127).astype(np.uint8) * 255
@@ -363,12 +363,12 @@ def _extract_clipping_polygon(
 
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     if not contours:
-        # 退回整張圖矩形四頂點
+        # 回退为整张图矩形四个顶点
         pts_px = np.array([[0, 0], [pw, 0], [pw, ph], [0, ph]], dtype=np.float32)
     else:
         cnt = max(contours, key=cv2.contourArea)
         peri = cv2.arcLength(cnt, True)
-        # 逐步提高 epsilon 直到點數 <= max_points
+        # 逐步提高 epsilon 直到点数 <= max_points
         approx = cnt
         eps = max(0.5, peri * 0.002)
         for _ in range(40):
@@ -378,7 +378,7 @@ def _extract_clipping_polygon(
                 break
             eps *= 1.35
         if len(approx) > max_points:
-            # 均勻取樣保底
+            # 均匀采样保底
             idx = np.linspace(0, len(approx) - 1, max_points, endpoint=False).astype(int)
             approx = approx[idx]
         pts_px = approx.reshape(-1, 2).astype(np.float32)
@@ -386,7 +386,7 @@ def _extract_clipping_polygon(
     if len(pts_px) < 3:
         pts_px = np.array([[0, 0], [pw, 0], [pw, ph], [0, ph]], dtype=np.float32)
 
-    # 像素 (px, py) -> Spine 世界座標 -> 骨頭局部座標（骨頭無旋轉）
+    # 像素 (px, py) -> Spine 世界坐标 -> 骨骼局部坐标（骨骼无旋转）
     left_s = cx_s - pw / 2.0
     top_s = cy_s + ph / 2.0
     local_pts: List[Tuple[float, float]] = []
@@ -395,7 +395,7 @@ def _extract_clipping_polygon(
         wy = top_s - float(py)
         local_pts.append((wx - bone_wx, wy - bone_wy))
 
-    # Spine 剪貼多邊形建議為逆時針（正面積）
+    # Spine 剪贴多边形建议为逆时针（正面积）
     if _poly_area(local_pts) < 0:
         local_pts.reverse()
 
@@ -409,10 +409,10 @@ def _extract_clipping_polygon(
 def _validate_turns(motion: Dict[str, Any], layer_label: str) -> int:
     raw = motion.get("turns", 1)
     if isinstance(raw, bool) or not isinstance(raw, (int, float)):
-        raise ValueError(f"{layer_label}：motion.turns 必須為正整數，目前為 {raw!r}。")
+        raise ValueError(f"{layer_label}：motion.turns 必须为正整数，当前为 {raw!r}。")
     if float(raw) < 1 or abs(float(raw) - round(float(raw))) > 1e-6:
         raise ValueError(
-            f"{layer_label}：motion.turns 必須為整數（>=1）才能無縫循環，目前為 {raw!r}。"
+            f"{layer_label}：motion.turns 必须为整数（>=1）才能无缝循环，当前为 {raw!r}。"
         )
     return int(round(float(raw)))
 
@@ -424,7 +424,7 @@ def _make_periodic_scalar_keys(
     deriv_fn: Callable[[float], float],
     samples_per_turn: int = 12,
 ) -> List[Dict[str, Any]]:
-    """使用 Hermite-to-Bezier 建立平滑週期純量關鍵格，保證頭尾值完全相同。"""
+    """使用 Hermite-to-Bezier 创建平滑周期标量关键帧，保证首尾值完全相同。"""
     steps = max(8, turns * samples_per_turn)
     times = [duration * i / steps for i in range(steps + 1)]
     vals = [value_fn(t) for t in times]
@@ -468,7 +468,7 @@ def _make_periodic_vec2_keys(
     dy_fn: Callable[[float], float],
     samples_per_turn: int = 12,
 ) -> List[Dict[str, Any]]:
-    """使用 Hermite-to-Bezier 建立平滑週期二維（translate/scale）關鍵格，頭尾完全相同。"""
+    """使用 Hermite-to-Bezier 创建平滑周期二维（translate/scale）关键帧，首尾完全相同。"""
     steps = max(8, turns * samples_per_turn)
     times = [duration * i / steps for i in range(steps + 1)]
     xs = [x_fn(t) for t in times]
@@ -522,7 +522,7 @@ def _build_chain_mesh(
     tip_s: Tuple[float, float],
     chain_bone_indices: List[int],
 ) -> Dict[str, Any]:
-    """建立沿 root->tip 骨鏈的加權網格（格仔 <= 6x16，權重於相鄰兩骨線性過渡）。"""
+    """创建沿 root->tip 骨骼链的加权网格（细分 <= 6x16，权重在相邻两骨骼间线性过渡）。"""
     rx, ry = root_s
     tx, ty = tip_s
     dx, dy = tx - rx, ty - ry
@@ -535,28 +535,28 @@ def _build_chain_mesh(
     n_bones = len(chain_bone_indices)
     seg_len = length / float(n_bones)
 
-    # 格仔限制 <= 6x16，依鏈方向與尺寸細分
+    # 网格细分限制 <= 6x16，按链方向与尺寸细分
     nx = min(6, max(2, int(round(pw / 80.0))))
     ny = min(16, max(4, min(16, n_bones * 3)))
 
-    # 網格點順序：先放外框（hull），再放內部點
+    # 网格点顺序：先放外框（hull），再放内部点
     grid_order: List[Tuple[int, int]] = []
-    # 頂邊 (j=0, i=0..nx)
+    # 顶边 (j=0, i=0..nx)
     for i in range(nx + 1):
         grid_order.append((i, 0))
-    # 右邊 (i=nx, j=1..ny)
+    # 右边 (i=nx, j=1..ny)
     for j in range(1, ny + 1):
         grid_order.append((nx, j))
-    # 底邊 (j=ny, i=nx-1..0)
+    # 底边 (j=ny, i=nx-1..0)
     for i in range(nx - 1, -1, -1):
         grid_order.append((i, ny))
-    # 左邊 (i=0, j=ny-1..1)
+    # 左边 (i=0, j=ny-1..1)
     for j in range(ny - 1, 0, -1):
         grid_order.append((0, j))
 
     hull_count = len(grid_order)
 
-    # 內部點
+    # 内部点
     for j in range(1, ny):
         for i in range(1, nx):
             grid_order.append((i, j))
@@ -577,7 +577,7 @@ def _build_chain_mesh(
         qx = left_s + u_tex * pw
         qy = top_s - v_tex * ph
 
-        # 投影至骨鏈軸並夾在 [0, 1]
+        # 投影至骨骼链轴并限制在 [0, 1]
         proj = ((qx - rx) * ux + (qy - ry) * uy) / length
         t = min(1.0, max(0.0, proj))
 
@@ -608,7 +608,7 @@ def _build_chain_mesh(
         else:
             lx0, ly0 = local_in_bone(k0)
             lx1, ly1 = local_in_bone(k1)
-            # chain_bone_indices 嚴格遞增，天然滿足同一網格骨序一致
+            # chain_bone_indices 严格递增，天然满足同一网格骨骼顺序一致
             vertices.extend(
                 [
                     2,
@@ -663,24 +663,24 @@ def _build_fall_tracks(
     canvas_w_px: float,
     canvas_h_px: float,
 ) -> Tuple[List[Dict[str, Any]], Optional[List[Dict[str, Any]]]]:
-    """產生 fall 軌跡：保證飛出畫面（加完整半徑與安全邊距）後才以 stepped 跳回畫面外起點。"""
+    """生成 fall 轨迹：保证飞出画面（加完整半径与安全边距）后才以 stepped 跳回画面外起点。"""
     if abs(sdx) < 1e-4 and abs(sdy) < 1e-4:
         sdx, sdy = 0.0, -canvas_h_px
 
     step_len = math.hypot(sdx, sdy)
     ux, uy = sdx / step_len, sdy / step_len
 
-    # 物體旋轉時最大半徑 + 安全留白
+    # 物体旋转时最大半径 + 安全留白
     obj_radius = 0.5 * math.hypot(pw, ph)
     margin = obj_radius + max(40.0, 0.04 * max(canvas_w_px, canvas_h_px))
 
-    # 畫面外擴盒：只要中心在此外擴盒外，任何旋轉角度都 100% 不可見
+    # 画面外扩盒：只要中心在此外扩盒外，任何旋转角度都 100% 不可见
     xmin = -canvas_w_px / 2.0 - margin
     xmax = canvas_w_px / 2.0 + margin
     ymin = -margin
     ymax = canvas_h_px + margin
 
-    # 計算射線 P(s) = (cx_s, cy_s) + s * (ux, uy) 與外擴盒的交點區間 [s_enter, s_exit]
+    # 计算射线 P(s) = (cx_s, cy_s) + s * (ux, uy) 与外扩盒的交点区间 [s_enter, s_exit]
     intervals: List[Tuple[float, float]] = []
     if abs(ux) > 1e-9:
         tx1 = (xmin - cx_s) / ux
@@ -695,31 +695,31 @@ def _build_fall_tracks(
         s_enter = max(iv[0] for iv in intervals)
         s_exit = min(iv[1] for iv in intervals)
         if s_enter > s_exit:
-            # 軌跡完全不經過畫面，取鄰近邊界
+            # 轨迹完全不经过画面，取邻近边界
             s_enter = min(iv[0] for iv in intervals)
             s_exit = max(iv[1] for iv in intervals)
     else:
         s_enter, s_exit = -canvas_h_px, canvas_h_px
 
-    # 加上額外緩衝，確保 s_start 與 s_end 皆嚴格處於畫面外
+    # 加上额外缓冲，确保 s_start 与 s_end 皆严格处于画面外
     extra_pad = max(20.0, 0.02 * max(canvas_w_px, canvas_h_px))
     s_start_min = s_enter - extra_pad
     s_end_max = s_exit + extra_pad
     min_span = s_end_max - s_start_min
     span = max(step_len, min_span + 2.0 * extra_pad)
 
-    # 使起點和終點均對稱位於外擴盒外，並避開 u_wrap 貼近 0 或 1
+    # 使起点和终点均对称位于外扩盒外，并避开 u_wrap 贴近 0 或 1
     center_s = 0.5 * (s_start_min + s_end_max)
     s_start = center_s - 0.5 * span
     s_end = center_s + 0.5 * span
 
-    # u = 0 時的初始位置（根據 phase 決定，避開跳躍點落在邊界）
+    # u = 0 时的初始位置（根据 phase 决定，避开跳跃点落在边界）
     u0 = phase % 1.0
     if u0 < 0.08 or u0 > 0.92:
         u0 = 0.5
     s0 = s_start + u0 * span
-    # 每個週期從 s0 走到 s_end（耗時 u_wrap = (s_end - s0)/span），畫面外跳到 s_start，再走回 s0
-    u_wrap = (s_end - s0) / span  # 位於 [0.08, 0.92]
+    # 每个周期从 s0 走到 s_end（耗时 u_wrap = (s_end - s0)/span），画面外跳到 s_start，再走回 s0
+    u_wrap = (s_end - s0) / span  # 位于 [0.08, 0.92]
 
     cycle_dur = duration / float(turns)
     jump_dt = min(0.005, cycle_dur * 0.002)
@@ -736,7 +736,7 @@ def _build_fall_tracks(
 
     rot0 = 0.0
     rot_end = spin * u_wrap
-    rot_start = rot_end - spin  # 跳回後剩餘 (1 - u_wrap) 剛好旋回 rot0
+    rot_start = rot_end - spin  # 跳回后剩余 (1 - u_wrap) 刚好旋回 rot0
 
     trans_keys.append({"x": x0, "y": y0})
     if rot_keys is not None:
@@ -748,7 +748,7 @@ def _build_fall_tracks(
         t_after = t_wrap + jump_dt
         t_cycle_end = (c + 1) * cycle_dur
 
-        # 抵達畫面外終點並設 stepped，下一瞬間仍在畫面外跳回起點
+        # 抵达画面外终点并设 stepped，下一瞬间仍在画面外跳回起点
         trans_keys.append(
             {
                 "time": _round_num(t_wrap, 4),
@@ -802,9 +802,9 @@ def build_spine_from_pack(
     name: str = "wallpaper",
     seconds: float = 30.0,
 ) -> Dict[str, Any]:
-    """由圖層包（layer-pack/1）建立 Spine 4.3 通用匯入資料夾。"""
+    """由图层包（layer-pack/1）创建 Spine 4.3 通用导入文件夹。"""
     if seconds <= 0:
-        raise ValueError(f"--seconds 必須大於 0，目前為 {seconds}。")
+        raise ValueError(f"--seconds 必须大于 0，当前为 {seconds}。")
 
     safe_name = sanitize_ascii_id(name, "wallpaper")
     data = load_pack(pack_dir)
@@ -820,13 +820,13 @@ def build_spine_from_pack(
 
     layers = data.get("layers", [])
     if not layers:
-        raise ValueError(f"圖層包內沒有任何圖層：{pack_dir / 'layers.json'}")
+        raise ValueError(f"图层包内没有任何图层：{pack_dir / 'layers.json'}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     out_images = out_dir / "images"
     out_images.mkdir(parents=True, exist_ok=True)
 
-    # 預先整理所有名稱防重複
+    # 预先整理所有名称防重复
     used_bone_names: set = {"root"}
     used_slot_names: set = set()
     used_img_names: set = set()
@@ -843,7 +843,7 @@ def build_spine_from_pack(
         used.add(cand)
         return cand
 
-    # 1. 建立骨頭：root -> 資料夾父骨
+    # 1. 创建骨骼：root -> 文件夹父骨骼
     bones: List[Dict[str, Any]] = [{"name": "root"}]
     group_bone_map: Dict[str, str] = {}
 
@@ -851,7 +851,7 @@ def build_spine_from_pack(
         g["name"] for g in data.get("groups", []) if isinstance(g, dict) and g.get("name")
     ]
     for lyr in layers:
-        g = lyr.get("group") or "未分組"
+        g = lyr.get("group") or "未分组"
         if g not in group_names:
             group_names.append(g)
 
@@ -860,19 +860,19 @@ def build_spine_from_pack(
         group_bone_map[gname] = bname
         bones.append({"name": bname, "parent": "root"})
 
-    # 2. 預掃描剪貼關係，找出每個底層最後一個被剪的圖層 id
+    # 2. 预扫描剪贴关系，找出每个底层最后一个被剪贴的图层 id
     clipped_by_base: Dict[str, List[str]] = {}
     for lyr in layers:
         c_id = lyr.get("clip")
         if c_id:
             clipped_by_base.setdefault(c_id, []).append(lyr["id"])
 
-    # 3. 逐層處理：複製圖片、建骨頭、建附件、建動畫
+    # 3. 逐层处理：复制图片、创建骨骼、创建附件、创建动画
     slots: List[Dict[str, Any]] = []
     skin_attachments: Dict[str, Dict[str, Any]] = {}
     anim_bones: Dict[str, Dict[str, Any]] = {}
 
-    # 先指派每個圖層的唯一插槽名稱（讓 clipping 的 end 可提前查詢）
+    # 先分配每个图层的唯一插槽名称（使 clipping 的 end 可提前查询）
     layer_slot_names: Dict[str, str] = {}
     for idx, lyr in enumerate(layers):
         sname = unique_name(lyr.get("name") or lyr["id"], used_slot_names, f"slot_{idx + 1}")
@@ -884,13 +884,13 @@ def build_spine_from_pack(
     for idx, lyr in enumerate(layers):
         lid = lyr["id"]
         lname = lyr.get("name") or lid
-        label = f"圖層「{lname}」({lid})"
-        gname = lyr.get("group") or "未分組"
+        label = f"图层“{lname}”({lid})"
+        gname = lyr.get("group") or "未分组"
         parent_bone = group_bone_map[gname]
 
         src_img_path = pack_dir / lyr["file"]
         if not src_img_path.is_file():
-            raise FileNotFoundError(f"{label}：找不到圖檔 {src_img_path}。")
+            raise FileNotFoundError(f"{label}：找不到图片文件 {src_img_path}。")
 
         ascii_img = unique_name(sanitize_ascii_id(lid, f"layer_{idx + 1}"), used_img_names, f"layer_{idx + 1}")
         dst_img_path = out_images / f"{ascii_img}.png"
@@ -920,7 +920,7 @@ def build_spine_from_pack(
             turns = _validate_turns(motion, label)
             segments = int(motion.get("segments", 4))
             if segments < 1:
-                raise ValueError(f"{label}：chain.segments 必須 >= 1，目前為 {segments}。")
+                raise ValueError(f"{label}：chain.segments 必须 >= 1，当前为 {segments}。")
             swing = float(motion.get("swing", 6.0))
             phase = float(motion.get("phase", 0.0))
 
@@ -987,9 +987,9 @@ def build_spine_from_pack(
             )
             skin_attachments[slot_name] = {ascii_img: mesh_att}
 
-            # 越近尾擺幅越大、相位越遲
+            # 越近尾部摆幅越大、相位越滞后
             omega = 2.0 * math.pi * turns / seconds
-            phase_lag = 0.65  # 弧度，逐節延後
+            phase_lag = 0.65  # 弧度，逐节滞后
             for k, bname in enumerate(chain_bone_names):
                 frac = k / float(max(1, segments - 1)) if segments > 1 else 1.0
                 amp = (swing / float(segments)) * (0.5 + 1.0 * frac)
@@ -1003,7 +1003,7 @@ def build_spine_from_pack(
                 anim_bones[bname] = {"rotate": keys}
 
         else:
-            # 決定單骨頭樞紐點
+            # 决定单骨骼轴心点
             pivot = motion.get("pivot") if isinstance(motion, dict) else None
             if mtype in ("rotate", "breathe") and isinstance(pivot, (list, tuple)) and len(pivot) == 2:
                 bone_wx, bone_wy = to_spine_xy(float(pivot[0]), float(pivot[1]))
@@ -1050,7 +1050,7 @@ def build_spine_from_pack(
                 sdy = -dy_u * ppu
                 omega = 2.0 * math.pi * turns / seconds
                 phi = 2.0 * math.pi * phase
-                # 若 dx、dy 皆不為 0，用 sin/cos 形成平滑橢圓飄浮；否則單軸平滑往返
+                # 若 dx、dy 皆不为 0，用 sin/cos 形成平滑椭圆飘浮；否则单轴平滑往返
                 y_shift = 0.5 * math.pi if (abs(sdx) > 1e-6 and abs(sdy) > 1e-6) else 0.0
                 trans_keys = _make_periodic_vec2_keys(
                     seconds,
@@ -1067,7 +1067,7 @@ def build_spine_from_pack(
                 raw_sx = float(motion.get("sx", 0.02))
                 raw_sy = float(motion.get("sy", 0.02))
                 phase = float(motion.get("phase", 0.0))
-                # 支援輸入增幅（例如 0.02）或目標倍率（例如 1.02）
+                # 支持输入增幅（例如 0.02）或目标倍率（例如 1.02）
                 dsx = (raw_sx - 1.0) if raw_sx >= 0.5 else raw_sx
                 dsy = (raw_sy - 1.0) if raw_sy >= 0.5 else raw_sy
                 omega = 2.0 * math.pi * turns / seconds
@@ -1090,7 +1090,7 @@ def build_spine_from_pack(
                 if "phase" in motion and motion["phase"] is not None:
                     phase = float(motion["phase"])
                 else:
-                    # 按落花次序以黃金比例錯開，避免全部同時落、同時消失
+                    # 按落花顺序以黄金比例错开，避免全部同时落下、同时消失
                     phase = 0.1 + 0.8 * ((fall_index * 0.618034) % 1.0)
                 fall_index += 1
                 trans_keys, rot_keys = _build_fall_tracks(
@@ -1114,10 +1114,10 @@ def build_spine_from_pack(
 
             elif mtype != "still":
                 raise ValueError(
-                    f"{label}：不支援的 motion 種類 '{mtype}'（支援：still, rotate, chain, float, breathe, fall）。"
+                    f"{label}：不支持的 motion 类型 '{mtype}'（支持：still, rotate, chain, float, breathe, fall）。"
                 )
 
-        # 建立插槽（隱藏層保留插槽但不掛載 attachment）
+        # 创建插槽（隐藏层保留插槽但不挂载 attachment）
         slot_entry: Dict[str, Any] = {"name": slot_name, "bone": slot_bone_name}
         if not lyr.get("hidden", False):
             slot_entry["attachment"] = ascii_img
@@ -1126,13 +1126,13 @@ def build_spine_from_pack(
             slot_entry["blend"] = blend
         slots.append(slot_entry)
 
-        # 若此層有被剪貼子層，緊接其後插入 clipping 插槽
+        # 若此层有被剪贴子层，紧接其后插入 clipping 插槽
         if lid in clipped_by_base:
-            clip_slot_name = unique_name(f"{lname}剪裁", used_slot_names, f"{lid}_clip")
+            clip_slot_name = unique_name(f"{lname}剪贴", used_slot_names, f"{lid}_clip")
             last_clipped_id = clipped_by_base[lid][-1]
             end_slot_name = layer_slot_names[last_clipped_id]
 
-            # 若底層本身為 chain，剪裁多邊形轉至 group 父骨以簡化對位
+            # 若底层本身为 chain，剪贴多边形转至 group 父骨骼以简化对位
             if mtype == "chain":
                 clip_bone = parent_bone
                 poly = _extract_clipping_polygon(rgba, cx_s, cy_s, 0.0, 0.0, max_points=40)
@@ -1152,7 +1152,7 @@ def build_spine_from_pack(
                 }
             }
 
-    # 確保 loop 動畫即使全是 still 也有正確長度
+    # 确保 loop 动画即使全是 still 也有正确时长
     if not anim_bones:
         anim_bones["root"] = {
             "rotate": [{"value": 0}, {"time": _round_num(seconds, 4), "value": 0}]

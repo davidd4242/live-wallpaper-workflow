@@ -1,7 +1,7 @@
-"""Zipzi 匯入、影片算圖與循環接駁檢查（zipzi、movie、check-loop）。
+"""Zipzi 导入、视频渲染与循环衔接检查（zipzi、movie、check-loop）。
 
-所有 Zipzi 操作均透過 subprocess 以 `python -I` 呼叫獨立 Zipzi Python，
-不寫死任何本機路徑；影片接駁檢查呼叫 PATH 內的 ffmpeg。
+所有 Zipzi 操作均通过 subprocess 以 `python -I` 调用独立 Zipzi Python，
+不写死任何本机路径；视频衔接检查调用 PATH 内的 ffmpeg。
 """
 
 from __future__ import annotations
@@ -25,21 +25,21 @@ MARKER = "__ZIPZI_RESULT__="
 
 
 def resolve_zipzi_python(cli_path: Optional[str] = None) -> Path:
-    """從 --zipzi-python 或環境變數 ZIPZI_PYTHON 取得 Zipzi Python 執行檔路徑。"""
+    """从 --zipzi-python 或环境变量 ZIPZI_PYTHON 获取 Zipzi Python 可执行文件路径。"""
     raw = cli_path or os.environ.get("ZIPZI_PYTHON")
     if not raw:
         raise RuntimeError(
-            "未設定 Zipzi Python 路徑！請透過 --zipzi-python <路徑> 或環境變數 ZIPZI_PYTHON 指定。\n"
-            "若尚未安裝 Zipzi 獨立環境，請依以下步驟建立（需要 Python 3.12+）：\n"
-            "  uv venv <環境目錄>\n"
-            "  uv pip install --python <環境目錄>/bin/python zipzi==0.10.0a1\n"
-            "完成後設定：export ZIPZI_PYTHON=<環境目錄>/bin/python"
+            "未设置 Zipzi Python 路径！请通过 --zipzi-python <路径> 或环境变量 ZIPZI_PYTHON 指定。\n"
+            "若尚未安装 Zipzi 独立环境，请按以下步骤创建（需要 Python 3.12+）：\n"
+            "  uv venv <环境目录>\n"
+            "  uv pip install --python <环境目录>/bin/python zipzi==0.10.0a1\n"
+            "完成后设置：export ZIPZI_PYTHON=<环境目录>/bin/python"
         )
     exe = Path(raw)
     if not exe.is_file():
         raise FileNotFoundError(
-            f"找不到指定的 Zipzi Python 執行檔：{exe}\n"
-            "請確認 --zipzi-python / ZIPZI_PYTHON 路徑是否正確，或使用 uv venv + uv pip install zipzi==0.10.0a1 安裝。"
+            f"找不到指定的 Zipzi Python 可执行文件：{exe}\n"
+            "请确认 --zipzi-python / ZIPZI_PYTHON 路径是否正确，或使用 uv venv + uv pip install zipzi==0.10.0a1 安装。"
         )
     return exe
 
@@ -53,7 +53,7 @@ def _call_worker(zipzi_py: Path, action: str, args: Sequence[str]) -> Dict[str, 
             result = json.loads(line[len(MARKER) :])
     if result is None:
         err_msg = (proc.stderr or proc.stdout or f"exit code {proc.returncode}").strip()
-        return {"ok": False, "error": f"Zipzi worker 執行失敗：{err_msg}"}
+        return {"ok": False, "error": f"Zipzi worker 运行失败：{err_msg}"}
     if proc.returncode != 0 and result.get("ok", True):
         result["ok"] = False
     return result
@@ -65,13 +65,13 @@ def import_to_zipzi(
     force: bool = False,
     zipzi_python: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """將 Spine 專案匯入 Zipzi、存檔並重開核對動作數目。
+    """将 Spine 项目导入 Zipzi、保存并重新打开核对动作数量。
 
-    若原檔含 type=slider 約束，會於暫存目錄複製一份並去除 slider 約束再匯入（不修改原檔）。
+    若原文件含 type=slider 约束，会在临时目录复制一份并移除 slider 约束后再导入（不修改原文件）。
     """
     if out_zipzi.exists() and not force:
         raise FileExistsError(
-            f"輸出檔已存在，拒絕覆蓋：{out_zipzi}（若確定要覆蓋，請加上 --force）。"
+            f"输出文件已存在，拒绝覆盖：{out_zipzi}（若确定要覆盖，请加上 --force）。"
         )
 
     zipzi_py = resolve_zipzi_python(zipzi_python)
@@ -94,7 +94,7 @@ def import_to_zipzi(
             cleaned["constraints"] = [
                 c for c in constraints if not (isinstance(c, dict) and c.get("type") == "slider")
             ]
-            # Zipzi 會拒絕指向專案外的符號連結，因此複製圖片目錄至暫存專案內（不改動原檔）
+            # Zipzi 会拒绝指向项目外的符号链接，因此将图片目录复制到临时项目内（不改动原文件）
             images_rel = str((data.get("skeleton") or {}).get("images") or "./images/")
             src_images = (folder / images_rel).resolve()
             if src_images.is_dir():
@@ -132,15 +132,15 @@ def render_movie(
     force: bool = False,
     zipzi_python: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """從 .zipzi 算圖輸出 MP4（物理先預熱一圈再錄製第二圈）。"""
+    """从 .zipzi 渲染输出 MP4（物理先预热一圈再录制第二圈）。"""
     if not in_zipzi.is_file():
-        raise FileNotFoundError(f"找不到輸入 .zipzi 檔案：{in_zipzi}")
+        raise FileNotFoundError(f"找不到输入 .zipzi 文件：{in_zipzi}")
     if out_mp4.exists() and not force:
         raise FileExistsError(
-            f"輸出影片已存在，拒絕覆蓋：{out_mp4}（若確定要覆蓋，請加上 --force）。"
+            f"输出视频已存在，拒绝覆盖：{out_mp4}（若确定要覆盖，请加上 --force）。"
         )
     if fps <= 0:
-        raise ValueError(f"--fps 必須大於 0，目前為 {fps}。")
+        raise ValueError(f"--fps 必须大于 0，当前为 {fps}。")
 
     zipzi_py = resolve_zipzi_python(zipzi_python)
     payload = {
@@ -159,7 +159,7 @@ def render_movie(
 def _decode_mp4_rgb(mp4_path: Path, width: int = 640, height: int = 360) -> np.ndarray:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
-        raise RuntimeError("在 PATH 找不到 ffmpeg，無法執行 check-loop 檢查。")
+        raise RuntimeError("在 PATH 中找不到 ffmpeg，无法运行 check-loop 检查。")
 
     attempts = [
         [
@@ -203,24 +203,24 @@ def _decode_mp4_rgb(mp4_path: Path, width: int = 640, height: int = 360) -> np.n
             return np.frombuffer(raw, dtype=np.uint8).reshape(-1, height, width, 3).astype(np.int16)
         last_err = proc.stderr.decode("utf-8", errors="ignore").strip()
 
-    raise RuntimeError(f"ffmpeg 無法解碼影片 {mp4_path}：{last_err or '影格數不足'}")
+    raise RuntimeError(f"ffmpeg 无法解码视频 {mp4_path}：{last_err or '帧数不足'}")
 
 
 def check_loop(mp4_path: Path) -> Dict[str, Any]:
-    """依 ref/seam.py 演算法檢查影片尾→頭接駁是否無縫。"""
+    """按 ref/seam.py 算法检查视频尾→头衔接是否无缝。"""
     if not mp4_path.is_file():
-        raise FileNotFoundError(f"找不到影片檔案：{mp4_path}")
+        raise FileNotFoundError(f"找不到视频文件：{mp4_path}")
 
     w, h = 640, 360
     frames = _decode_mp4_rgb(mp4_path, width=w, height=h)
     n = len(frames)
     if n < 3:
-        raise ValueError(f"影片影格數太少（僅 {n} 格），無法評估循環接駁。")
+        raise ValueError(f"视频帧数太少（仅 {n} 帧），无法评估循环衔接。")
 
-    # 計算相鄰影格全畫面平均差（最後一項 d[-1] 為尾→頭接駁差）
+    # 计算相邻帧全画面平均差（最后一项 d[-1] 为尾→头衔接差）
     diffs = np.array([np.abs(frames[(i + 1) % n] - frames[i]).mean() for i in range(n)], dtype=np.float64)
 
-    # 計算 40x40 局部區塊最大跳變（捕捉單一小花瓣／物件突然彈跳）
+    # 计算 40x40 局部区块最大跳变（捕捉单个小花瓣／物体突然弹跳）
     def worst_patch(f1: np.ndarray, f2: np.ndarray) -> Tuple[float, Tuple[int, int]]:
         grid = np.abs(f1 - f2).mean(axis=2).reshape(9, 40, 16, 40).mean(axis=(1, 3))
         val = float(grid.max())
@@ -244,16 +244,16 @@ def check_loop(mp4_path: Path) -> Dict[str, Any]:
     p99_p = float(np.percentile(interior_p, 99))
     seam_p = float(patch_vals[-1])
 
-    # 判定門檻：尾→頭全畫面或局部 40x40 區塊跳變顯著高於鄰格 p99 與中位數則判為接駁失敗
+    # 判定阈值：尾→头全画面或局部 40x40 区块跳变显著高于相邻帧 p99 与中位数则判为衔接失败
     whole_fail = seam_d > max(p99_d * 2.0, med_d * 3.0 + 0.5) and seam_d > 0.5
     patch_fail = seam_p > max(p99_p * 2.0, med_p * 3.0 + 2.0) and seam_p > 3.0
     ok = not (whole_fail or patch_fail)
 
     reasons: List[str] = []
     if whole_fail:
-        reasons.append(f"全畫面尾→頭差異 {seam_d:.2f} 遠高於鄰格中位數 {med_d:.2f}／p99 {p99_d:.2f}")
+        reasons.append(f"全画面尾→头差异 {seam_d:.2f} 远高于相邻帧中位数 {med_d:.2f}／p99 {p99_d:.2f}")
     if patch_fail:
-        reasons.append(f"局部 40x40 區塊尾→頭跳變 {seam_p:.1f} 遠高於鄰格中位數 {med_p:.1f}／p99 {p99_p:.1f}")
+        reasons.append(f"局部 40x40 区块尾→头跳变 {seam_p:.1f} 远高于相邻帧中位数 {med_p:.1f}／p99 {p99_p:.1f}")
 
     return {
         "ok": ok,

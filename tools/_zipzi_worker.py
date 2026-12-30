@@ -1,6 +1,6 @@
-"""在 Zipzi 獨立 Python 環境中以 `python -I` 執行的內部工作腳本。
+"""在 Zipzi 独立 Python 环境中以 `python -I` 运行的内部工作脚本。
 
-供 zipzi_bridge.py 透過 subprocess 呼叫，輸出單行 JSON 結果至 stdout。
+供 zipzi_bridge.py 通过 subprocess 调用，输出单行 JSON 结果至 stdout。
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ def _stringify_items(items: Any) -> List[str]:
 def _default_framing_from_session(
     session: Any,
 ) -> Tuple[Any, Optional[Tuple[float, float, float, float]], str]:
-    """依序從 source_canvas、export.bounds 或 AutoFit 決定預設算圖裁切範圍。"""
+    """依次从 source_canvas、export.bounds 或 AutoFit 决定默认渲染裁切范围。"""
     summary = session.query(v.QuerySummary()).value
     setup = summary.get("setup") or {}
 
@@ -64,7 +64,7 @@ def _default_framing_from_session(
 
 
 def _set_canvas_export_bounds(session: Any, json_path: Path) -> None:
-    """從 Spine JSON 的 skeleton.{x,y,width,height} 寫入 export.bounds，方便 movie 預設畫布 ROI。"""
+    """从 Spine JSON 的 skeleton.{x,y,width,height} 写入 export.bounds，便于 movie 使用默认画布 ROI。"""
     try:
         skel = json.loads(json_path.read_text(encoding="utf-8")).get("skeleton") or {}
         sx = skel.get("x")
@@ -135,7 +135,7 @@ def cmd_import_spine(args: List[str]) -> int:
                 job.wait()
             s.close()
 
-            # 重開核對動作與網格數目
+            # 重新打开核对动作与网格数量
             s2 = rt.sessions.create()
             try:
                 with s2.open(out_zipzi) as job:
@@ -194,7 +194,7 @@ def cmd_render_movie(args: List[str]) -> int:
                 _emit(
                     {
                         "ok": False,
-                        "error": f"找不到動作「{clip_name}」，此專案可用動作：{list(motion_map.keys())}",
+                        "error": f"找不到动作“{clip_name}”，此项目可用动作：{list(motion_map.keys())}",
                     }
                 )
                 return 1
@@ -214,7 +214,7 @@ def cmd_render_movie(args: List[str]) -> int:
             else:
                 framing, roi_val, roi_source = _default_framing_from_session(s)
 
-            # 物理先預熱一圈（0..secs），再錄製第二圈（secs..2*secs）
+            # 物理先预热一圈（0..secs），再录制第二圈（secs..2*secs）
             scene = v.RenderScenePlayback(
                 motions=((clip_id, 0.0), (clip_id, secs)),
                 physics=True,

@@ -1,7 +1,7 @@
-"""圖層包工具：psd2pack、check-pack、parts、checker。
+"""图层包工具：psd2pack、check-pack、parts、checker。
 
-處理 PSD 轉圖層包（layer-pack/1）、完整度與還原誤差檢查、部件清單匯出、
-以及檢查台所需的 project.js 與 drawings/<id>.js。
+处理 PSD 转图层包（layer-pack/1）、完整度与还原误差检查、部件清单导出，
+以及检查台所需的 project.js 与 drawings/<id>.js。
 """
 
 from __future__ import annotations
@@ -35,18 +35,18 @@ PSD_BLEND_MAP = {
 
 
 def parse_size(text: str) -> Tuple[int, int]:
-    """解析 '寬x高' 格式（例如 2000x1125）。"""
+    """解析 '宽x高' 格式（例如 2000x1125）。"""
     m = re.fullmatch(r"\s*(\d+)\s*[xX]\s*(\d+)\s*", text)
     if not m:
-        raise ValueError(f"尺寸格式錯誤：「{text}」，請使用「寬x高」格式，例如 2000x1125。")
+        raise ValueError(f"尺寸格式错误：“{text}”，请使用“宽x高”格式，例如 2000x1125。")
     w, h = int(m.group(1)), int(m.group(2))
     if w <= 0 or h <= 0:
-        raise ValueError(f"尺寸必須大於 0：「{text}」。")
+        raise ValueError(f"尺寸必须大于 0：“{text}”。")
     return w, h
 
 
 def sanitize_ascii_id(raw: str, fallback: str) -> str:
-    """把字串整理成純 ASCII 識別碼，保留英數字與底線／連字號。"""
+    """将字符串整理为纯 ASCII 标识符，保留英文字母、数字与下划线／连字符。"""
     cleaned = re.sub(r"[^A-Za-z0-9_-]+", "_", raw.strip()).strip("_")
     if not cleaned:
         cleaned = fallback
@@ -73,7 +73,7 @@ def resize_premultiplied_rgba(
     target_h: int,
     interpolation: int = cv2.INTER_AREA,
 ) -> np.ndarray:
-    """使用預乘 Alpha 縮放 RGBA uint8 影像，避免透明邊緣出現白邊或黑邊。"""
+    """使用预乘 Alpha 缩放 RGBA uint8 图像，避免透明边缘出现白边或黑边。"""
     if rgba.shape[1] == target_w and rgba.shape[0] == target_h:
         return rgba.copy()
     arr = rgba.astype(np.float32) / 255.0
@@ -101,9 +101,9 @@ def _scale_layer_aligned(
     sx: float,
     sy: float,
 ) -> Tuple[int, int, np.ndarray]:
-    """對齊目標畫布整數像素格縮放單一圖層，確保疊合時零半像素偏移與零白黑邊。
+    """对齐目标画布整数像素网格缩放单个图层，确保叠合时零半像素偏移与零白黑边。
 
-    回傳 (tx0, ty0, resized_rgba)，座標為目標像素空間。
+    返回 (tx0, ty0, resized_rgba)，坐标为目标像素空间。
     """
     l, t, r, b = bbox
     h, w = rgba.shape[:2]
@@ -120,7 +120,7 @@ def _scale_layer_aligned(
     tw = max(1, tx1 - tx0)
     th = max(1, ty1 - ty0)
 
-    # 檢查是否為精確整數倍縮小（例如 8000x4500 -> 4000x2250，倍率 2x）
+    # 检查是否为精确整数倍缩小（例如 8000x4500 -> 4000x2250，倍率 2x）
     inv_x = round(1.0 / sx)
     inv_y = round(1.0 / sy)
     if (
@@ -141,7 +141,7 @@ def _scale_layer_aligned(
             a = src[..., 3:4]
             padded[pad_t : pad_t + h, pad_l : pad_l + w, :3] = src[..., :3] * a
             padded[pad_t : pad_t + h, pad_l : pad_l + w, 3:4] = a
-            # 精確區塊平均（預乘空間）
+            # 精确区块平均（预乘空间）
             blk = padded.reshape(th, inv_y, tw, inv_x, 4).mean(axis=(1, 3))
             out_a = np.clip(blk[..., 3:4], 0.0, 1.0)
             out_rgb = np.zeros((th, tw, 3), dtype=np.float32)
@@ -153,14 +153,14 @@ def _scale_layer_aligned(
             out[out[..., 3] == 0] = (0, 0, 0, 0)
             return tx0, ty0, out
 
-    # 一般任意比例縮放：用預乘 Alpha 透過 warpAffine 精確對齊目標格點
+    # 一般任意比例缩放：用预乘 Alpha 通过 warpAffine 精确对齐目标格点
     src = rgba.astype(np.float32) / 255.0
     a = src[..., 3:4]
     premul = np.empty_like(src)
     premul[..., :3] = src[..., :3] * a
     premul[..., 3:4] = a
 
-    # 若為縮小，先以像素對應矩陣轉換
+    # 若为缩小，先以像素对应矩阵转换
     mat = np.array(
         [
             [sx, 0.0, l * sx - tx0],
@@ -189,7 +189,7 @@ def _scale_layer_aligned(
 
 
 def _trim_transparent(tx0: int, ty0: int, rgba: np.ndarray) -> Tuple[int, int, np.ndarray]:
-    """裁掉純透明外框（保留至少 1x1 像素）。"""
+    """裁掉纯透明外框（保留至少 1x1 像素）。"""
     alpha_mask = rgba[..., 3] > 0
     if not alpha_mask.any():
         return tx0, ty0, rgba
@@ -214,11 +214,11 @@ def _load_meta(meta_path: Optional[Path]) -> Dict[str, Any]:
     if not meta_path:
         return {}
     if not meta_path.is_file():
-        raise FileNotFoundError(f"找不到 meta 檔案：{meta_path}")
+        raise FileNotFoundError(f"找不到 meta 文件：{meta_path}")
     with meta_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"meta 檔案根節點必須是 JSON 物件：{meta_path}")
+        raise ValueError(f"meta 文件根节点必须是 JSON 对象：{meta_path}")
     return data
 
 
@@ -243,13 +243,13 @@ def psd2pack(
     meta_path: Optional[Path] = None,
     original_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """將 PSD 轉換為標準 layer-pack/1 圖層包。"""
+    """将 PSD 转换为标准 layer-pack/1 图层包。"""
     from psd_tools import PSDImage
 
     if not psd_path.is_file():
-        raise FileNotFoundError(f"找不到輸入 PSD 檔案：{psd_path}")
+        raise FileNotFoundError(f"找不到输入 PSD 文件：{psd_path}")
     if ppu <= 0:
-        raise ValueError(f"--ppu 必須大於 0，目前為 {ppu}。")
+        raise ValueError(f"--ppu 必须大于 0，当前为 {ppu}。")
 
     canvas_w, canvas_h = canvas
     target_w = int(round(canvas_w * ppu))
@@ -272,7 +272,7 @@ def psd2pack(
     warnings: List[str] = []
 
     def walk(container: Any, folder_stack: List[str], ancestor_visible: bool) -> None:
-        # 記錄同一資料夾層級最近一個非剪貼底層 id
+        # 记录同一文件夹层级最近一个非剪贴底层 id
         last_base_id: Optional[str] = None
         for child in container:
             is_vis = ancestor_visible and bool(child.visible)
@@ -289,7 +289,7 @@ def psd2pack(
                 used_ids,
             )
 
-            group_name = folder_stack[-1] if folder_stack else "未分組"
+            group_name = folder_stack[-1] if folder_stack else "未分组"
             if group_name not in group_character:
                 group_order.append(group_name)
                 is_char = any(
@@ -301,7 +301,7 @@ def psd2pack(
             blend, unsupported_blend = _map_blend_mode(child.blend_mode)
             if unsupported_blend:
                 warnings.append(
-                    f"圖層「{child.name}」({layer_id}) 使用不支援的混合模式 {unsupported_blend}，已改為 normal。"
+                    f"图层“{child.name}”({layer_id}) 使用不支持的混合模式 {unsupported_blend}，已改为 normal。"
                 )
 
             clip_target: Optional[str] = None
@@ -310,12 +310,12 @@ def psd2pack(
                     clip_target = last_base_id
                 else:
                     warnings.append(
-                        f"圖層「{child.name}」({layer_id}) 標記為剪貼，但下方無對應底層，已忽略剪貼設定。"
+                        f"图层“{child.name}”({layer_id}) 标记为剪贴，但下方无对应底层，已忽略剪贴设置。"
                     )
             else:
                 last_base_id = layer_id
 
-            # 轉成 RGBA 像素並套用圖層透明度
+            # 转为 RGBA 像素并应用图层不透明度
             pil_img = child.topil()
             if pil_img is None:
                 rgba = np.zeros((1, 1, 4), dtype=np.uint8)
@@ -351,7 +351,7 @@ def psd2pack(
                 "drawings": [],
             }
 
-            # 合併 meta.json 欄位
+            # 合并 meta.json 字段
             ov = meta_layers.get(layer_id)
             if ov:
                 for key in ("name", "group", "made", "drawings", "motion", "blend", "hidden", "clip", "visible"):
@@ -362,11 +362,11 @@ def psd2pack(
 
     walk(psd, [], True)
 
-    # 處理 original.webp（優先使用 --original，否則提取 PSD 內置合成圖）
+    # 处理 original.webp（优先使用 --original，否则提取 PSD 内置合成图）
     orig_rel: Optional[str] = None
     if original_path is not None:
         if not original_path.is_file():
-            raise FileNotFoundError(f"找不到 --original 圖片：{original_path}")
+            raise FileNotFoundError(f"找不到 --original 图片：{original_path}")
         orig_img = Image.open(original_path).convert("RGB")
         if orig_img.size != (target_w, target_h):
             orig_arr = np.array(orig_img)
@@ -387,7 +387,7 @@ def psd2pack(
             orig_rel = "original.webp"
             prev_rgb.save(pack_dir / orig_rel, format="WEBP", lossless=True)
 
-    # 整理 groups：只保留實際有圖層用到的資料夾；若 meta 提供 groups，次序跟從 meta
+    # 整理 groups：只保留实际有图层用到的文件夹；若 meta 提供 groups，顺序跟从 meta
     used_group_names = {lyr["group"] for lyr in extracted_layers}
     groups: List[Dict[str, Any]] = []
     if isinstance(meta.get("groups"), list):
@@ -428,7 +428,7 @@ def psd2pack(
                     src_file = meta_base / src_file
                 if not src_file.is_file():
                     raise FileNotFoundError(
-                        f"meta.drawings 補畫檔「{item.get('title', item.get('id', ''))}」找不到檔案：{src_file}。"
+                        f"meta.drawings 补画文件“{item.get('title', item.get('id', ''))}”找不到文件：{src_file}。"
                     )
                 dst_rel = f"drawings/{src_file.name}"
                 dst_file = pack_dir / dst_rel
@@ -471,21 +471,21 @@ def psd2pack(
 
 
 def load_pack(pack_dir: Path) -> Dict[str, Any]:
-    """讀取 pack/layers.json。"""
+    """读取 pack/layers.json。"""
     json_path = pack_dir / "layers.json"
     if not json_path.is_file():
         raise FileNotFoundError(
-            f"找不到圖層包描述檔：{json_path}（請確認目錄路徑是否正確，或先執行 psd2pack 建立）。"
+            f"找不到图层包描述文件：{json_path}（请确认目录路径是否正确，或先运行 psd2pack 创建）。"
         )
     with json_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"{json_path} 內容格式錯誤：根節點必須是 JSON 物件。")
+        raise ValueError(f"{json_path} 内容格式错误：根节点必须是 JSON 对象。")
     return data
 
 
 def infer_ppu(pack_dir: Path, data: Dict[str, Any]) -> float:
-    """取得圖層包的 pixels_per_unit；若未寫明則從圖片尺寸與畫布尺寸推算。"""
+    """获取图层包的 pixels_per_unit；若未写明则从图片尺寸与画布尺寸推算。"""
     ppu = data.get("pixels_per_unit")
     if isinstance(ppu, (int, float)) and ppu > 0:
         return float(ppu)
@@ -517,7 +517,7 @@ def composite_pack(
     ppu: float,
     loaded_images: Optional[Dict[str, np.ndarray]] = None,
 ) -> np.ndarray:
-    """依 Photoshop 規則由底到頂疊合圖層（含剪貼遮罩與混合模式），回傳 uint8 RGB。"""
+    """按 Photoshop 规则由底到顶叠合图层（含剪贴遮罩与混合模式），返回 uint8 RGB。"""
     canvas_w = int(round(float(data["canvas"]["w"]) * ppu))
     canvas_h = int(round(float(data["canvas"]["h"]) * ppu))
     canvas = np.zeros((canvas_h, canvas_w, 3), dtype=np.float32)
@@ -546,7 +546,7 @@ def composite_pack(
         base_rgb = rgba[..., :3].copy()
         base_a = rgba[..., 3:4]
 
-        # 套用剪貼到此底層的所有可見子層
+        # 应用剪贴到此底层的所有可见子层
         for child in clipped_by_base.get(layer["id"], []):
             if child.get("hidden"):
                 continue
@@ -577,7 +577,7 @@ def composite_pack(
 
 
 def _find_stray_specks(alpha: np.ndarray) -> List[Dict[str, Any]]:
-    """偵測離主體很遠的零星雜點（僅報告，不修改任何像素）。"""
+    """检测远离主体的零星噪点（仅报告，不修改任何像素）。"""
     mask = (alpha > 8).astype(np.uint8)
     total_px = int(mask.sum())
     if total_px < 50:
@@ -589,13 +589,13 @@ def _find_stray_specks(alpha: np.ndarray) -> List[Dict[str, Any]]:
 
     areas = stats[1:, cv2.CC_STAT_AREA]
     max_area = int(areas.max())
-    # 主體：最大連通塊或面積 >= 總面積 5% 的區塊
+    # 主体：最大连通区域或面积 >= 总面积 5% 的区域
     main_thresh = max(50, int(total_px * 0.05), int(max_area * 0.1))
     main_indices = [i + 1 for i, a in enumerate(areas) if a >= main_thresh]
     if not main_indices:
         main_indices = [int(np.argmax(areas)) + 1]
 
-    # 計算主體聯集包圍盒
+    # 计算主体并集包围盒
     mx0 = min(int(stats[i, cv2.CC_STAT_LEFT]) for i in main_indices)
     my0 = min(int(stats[i, cv2.CC_STAT_TOP]) for i in main_indices)
     mx1 = max(int(stats[i, cv2.CC_STAT_LEFT] + stats[i, cv2.CC_STAT_WIDTH]) for i in main_indices)
@@ -633,7 +633,7 @@ def check_pack(
     reference_path: Optional[Path] = None,
     diff_out: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """檢查圖層包完整性、異常像素與疊合誤差。有錯誤回傳 ok=False。"""
+    """检查图层包完整性、异常像素与叠合误差。有错误返回 ok=False。"""
     errors: List[str] = []
     warnings: List[str] = []
     diff_stats: Optional[Dict[str, Any]] = None
@@ -645,73 +645,73 @@ def check_pack(
 
     if data.get("format") != "layer-pack/1":
         errors.append(
-            f"{pack_dir / 'layers.json'}：format 應為 'layer-pack/1'，目前為 {data.get('format')!r}。"
+            f"{pack_dir / 'layers.json'}：format 应为 'layer-pack/1'，当前为 {data.get('format')!r}。"
         )
 
     canvas = data.get("canvas") or {}
     cw, ch = canvas.get("w"), canvas.get("h")
     if not isinstance(cw, (int, float)) or not isinstance(ch, (int, float)) or cw <= 0 or ch <= 0:
         errors.append(
-            f"{pack_dir / 'layers.json'}：canvas.w 與 canvas.h 必須為正數，目前為 {canvas!r}。"
+            f"{pack_dir / 'layers.json'}：canvas.w 与 canvas.h 必须为正数，当前为 {canvas!r}。"
         )
 
     layers = data.get("layers")
     if not isinstance(layers, list):
-        errors.append(f"{pack_dir / 'layers.json'}：layers 必須為清單。")
+        errors.append(f"{pack_dir / 'layers.json'}：layers 必须为列表。")
         return {"ok": False, "errors": errors, "warnings": warnings, "diff": None}
 
     ppu = infer_ppu(pack_dir, data)
 
-    # 1. 檢查 id 重複與順序索引
+    # 1. 检查 id 重复与顺序索引
     seen_ids: Dict[str, int] = {}
     for idx, layer in enumerate(layers):
         lid = layer.get("id")
         lname = layer.get("name", "")
         if not lid or not isinstance(lid, str):
-            errors.append(f"第 {idx + 1} 層（{lname}）：缺少有效的字串 id，請補上唯一 id。")
+            errors.append(f"第 {idx + 1} 层（{lname}）：缺少有效的字符串 id，请补上唯一 id。")
             continue
         if lid in seen_ids:
             errors.append(
-                f"圖層 id 重複：「{lid}」同時出現在第 {seen_ids[lid] + 1} 層與第 {idx + 1} 層（{lname}），請修改為不重複 id。"
+                f"图层 id 重复：“{lid}”同时出现在第 {seen_ids[lid] + 1} 层与第 {idx + 1} 层（{lname}），请修改为不重复的 id。"
             )
         else:
             seen_ids[lid] = idx
 
-    # 2. 逐層檢查檔案、尺寸、混合模式、剪貼目標、透明層、雜點
+    # 2. 逐层检查文件、尺寸、混合模式、剪贴目标、透明层、噪点
     loaded_images: Dict[str, np.ndarray] = {}
     for idx, layer in enumerate(layers):
         lid = str(layer.get("id", f"#{idx + 1}"))
         lname = str(layer.get("name", ""))
-        label = f"圖層「{lname}」({lid})"
+        label = f"图层“{lname}”({lid})"
 
         blend = layer.get("blend", "normal")
         if blend not in VALID_BLENDS:
             errors.append(
-                f"{label}：混合模式 '{blend}' 無效，請改為 {', '.join(VALID_BLENDS)} 之一。"
+                f"{label}：混合模式 '{blend}' 无效，请改为 {', '.join(VALID_BLENDS)} 之一。"
             )
 
         clip_id = layer.get("clip")
         if clip_id is not None:
             if clip_id not in seen_ids:
                 errors.append(
-                    f"{label}：clip 目標 '{clip_id}' 不存在於 layers 清單中，請修正 clip 或補回該底層。"
+                    f"{label}：clip 目标 '{clip_id}' 不存在于 layers 列表中，请修正 clip 或补回该底层。"
                 )
             elif clip_id == lid:
-                errors.append(f"{label}：clip 不可指向自己，請修改為底層圖層 id。")
+                errors.append(f"{label}：clip 不可指向自己，请修改为底层图层 id。")
             elif seen_ids[clip_id] > idx:
                 errors.append(
-                    f"{label}：clip 目標 '{clip_id}' 位於此層上方（第 {seen_ids[clip_id] + 1} 層），剪貼目標必須在下方。"
+                    f"{label}：clip 目标 '{clip_id}' 位于此层上方（第 {seen_ids[clip_id] + 1} 层），剪贴目标必须在下方。"
                 )
 
         rel_file = layer.get("file")
         if not rel_file:
-            errors.append(f"{label}：缺少 file 欄位，請指定圖檔相對路徑。")
+            errors.append(f"{label}：缺少 file 字段，请指定图片文件相对路径。")
             continue
 
         img_path = pack_dir / rel_file
         if not img_path.is_file():
             errors.append(
-                f"{label}：找不到圖檔 {img_path}，請確認檔案是否存在或修正 layers.json 的 file 欄位。"
+                f"{label}：找不到图片文件 {img_path}，请确认文件是否存在或修正 layers.json 的 file 字段。"
             )
             continue
 
@@ -719,7 +719,7 @@ def check_pack(
             with Image.open(img_path) as im:
                 rgba = np.array(im.convert("RGBA"), dtype=np.uint8)
         except Exception as exc:
-            errors.append(f"{label}：無法讀取圖檔 {img_path}（{exc}）。")
+            errors.append(f"{label}：无法读取图片文件 {img_path}（{exc}）。")
             continue
 
         if lid not in loaded_images:
@@ -729,49 +729,49 @@ def check_pack(
         w_u = layer.get("w")
         h_u = layer.get("h")
         if not isinstance(w_u, (int, float)) or not isinstance(h_u, (int, float)) or w_u <= 0 or h_u <= 0:
-            errors.append(f"{label}：w/h 必須為正數，目前為 w={w_u}, h={h_u}。")
+            errors.append(f"{label}：w/h 必须为正数，当前为 w={w_u}, h={h_u}。")
         else:
             exp_w = w_u * ppu
             exp_h = h_u * ppu
             if abs(iw - exp_w) > 1.0 or abs(ih - exp_h) > 1.0:
                 errors.append(
-                    f"{label}：圖片像素尺寸 {iw}x{ih} 與畫布尺寸 {w_u}x{h_u}（ppu={ppu:g}，預期 {exp_w:.1f}x{exp_h:.1f}）不吻合，請更新 w/h 或重匯圖檔。"
+                    f"{label}：图片像素尺寸 {iw}x{ih} 与画布尺寸 {w_u}x{h_u}（ppu={ppu:g}，预期 {exp_w:.1f}x{exp_h:.1f}）不一致，请更新 w/h 或重新导出图片文件。"
                 )
 
         alpha = rgba[..., 3]
         if int(alpha.max()) == 0:
-            warnings.append(f"{label}：整張圖完全透明（所有像素 alpha=0）。")
+            warnings.append(f"{label}：整张图完全透明（所有像素 alpha=0）。")
         else:
             specks = _find_stray_specks(alpha)
             if specks:
                 sample = ", ".join(
-                    f"({s['x']},{s['y']} 面積{s['area']}px 距主體{s['dist']}px)"
+                    f"({s['x']},{s['y']} 面积{s['area']}px 距主体{s['dist']}px)"
                     for s in specks[:3]
                 )
-                more = f" 等共 {len(specks)} 處" if len(specks) > 3 else ""
+                more = f" 等共 {len(specks)} 处" if len(specks) > 3 else ""
                 warnings.append(
-                    f"{label}：偵測到遠離主體的零星雜點：{sample}{more}（僅報告，未自動刪除）。"
+                    f"{label}：检测到远离主体的零星噪点：{sample}{more}（仅报告，未自动删除）。"
                 )
 
-    # 3. 檢查 drawings 檔案
+    # 3. 检查 drawings 文件
     for d in data.get("drawings", []):
         d_file = d.get("file")
         if d_file and not (pack_dir / d_file).is_file():
             errors.append(
-                f"補畫檔「{d.get('title', d.get('id', ''))}」找不到檔案：{pack_dir / d_file}。"
+                f"补画文件“{d.get('title', d.get('id', ''))}”找不到文件：{pack_dir / d_file}。"
             )
 
-    # 4. 檢查 original / --reference 並做疊合差異比較
+    # 4. 检查 original / --reference 并进行叠合差异比较
     ref_file: Optional[Path] = None
     if reference_path is not None:
         if not reference_path.is_file():
-            errors.append(f"找不到 --reference 參考圖：{reference_path}。")
+            errors.append(f"找不到 --reference 参考图：{reference_path}。")
         else:
             ref_file = reference_path
     elif data.get("original"):
         cand = pack_dir / str(data["original"])
         if not cand.is_file():
-            errors.append(f"layers.json 指定的 original 圖檔不存在：{cand}。")
+            errors.append(f"layers.json 指定的 original 图片文件不存在：{cand}。")
         else:
             ref_file = cand
 
@@ -791,7 +791,7 @@ def check_pack(
 
         diff_path = diff_out if diff_out is not None else (pack_dir / "check_diff.png")
         diff_path.parent.mkdir(parents=True, exist_ok=True)
-        # 差異放大 10 倍方便肉眼檢視
+        # 差异放大 10 倍便于肉眼查看
         vis = np.clip(np.round(diff * 10.0), 0, 255).astype(np.uint8)
         Image.fromarray(vis, mode="RGB").save(diff_path, format="PNG")
 
@@ -804,7 +804,7 @@ def check_pack(
         }
         if mean_diff > 1.0 or p99_diff > 6.0:
             warnings.append(
-                f"疊合還原與參考圖差異偏大：平均差 {mean_diff:.3f}/255，p99 {p99_diff:.2f}/255（差異圖：{diff_path}）。"
+                f"叠合还原与参考图差异偏大：平均差 {mean_diff:.3f}/255，p99 {p99_diff:.2f}/255（差异图：{diff_path}）。"
             )
 
     return {
@@ -818,23 +818,23 @@ def check_pack(
 
 
 _MADE_LABELS = {
-    "original": "原圖",
-    "generated": "AI 補畫",
-    "nibelle": "Nibelle 補畫",
-    "script": "程式",
-    "code": "程式",
+    "original": "原图",
+    "generated": "AI 补画",
+    "nibelle": "Nibelle 补画",
+    "script": "程序",
+    "code": "程序",
 }
 
 _BLEND_LABELS = {
     "normal": "正常",
-    "screen": "濾色",
-    "multiply": "色彩增值",
-    "additive": "線性加亮",
+    "screen": "滤色",
+    "multiply": "正片叠底",
+    "additive": "线性加亮",
 }
 
 
 def export_parts(pack_dir: Path, out_md: Path) -> Dict[str, Any]:
-    """輸出部件清單 Markdown 與同名 UTF-8 BOM CSV。"""
+    """输出部件清单 Markdown 与同名 UTF-8 BOM CSV。"""
     data = load_pack(pack_dir)
     layers = data.get("layers", [])
     groups = data.get("groups", [])
@@ -849,13 +849,13 @@ def export_parts(pack_dir: Path, out_md: Path) -> Dict[str, Any]:
 
     group_order = [g["name"] for g in groups if isinstance(g, dict) and g.get("name")]
     for lyr in layers:
-        g = lyr.get("group") or "未分組"
+        g = lyr.get("group") or "未分组"
         if g not in group_order:
             group_order.append(g)
 
     by_group: Dict[str, List[Tuple[int, Dict[str, Any]]]] = {g: [] for g in group_order}
     for idx, lyr in enumerate(layers, start=1):
-        g = lyr.get("group") or "未分組"
+        g = lyr.get("group") or "未分组"
         by_group.setdefault(g, []).append((idx, lyr))
 
     title = data.get("title") or pack_dir.name
@@ -864,10 +864,10 @@ def export_parts(pack_dir: Path, out_md: Path) -> Dict[str, Any]:
     clip_cnt = sum(1 for x in layers if x.get("clip"))
 
     lines: List[str] = [
-        f"# 部件清單：{title}",
+        f"# 部件清单：{title}",
         "",
-        f"- 畫布尺寸：{canvas.get('w', '?')} x {canvas.get('h', '?')}",
-        f"- 圖層總數：{len(layers)}（資料夾：{len(group_order)}、預設隱藏：{hidden_cnt}、剪貼層：{clip_cnt}）",
+        f"- 画布尺寸：{canvas.get('w', '?')} x {canvas.get('h', '?')}",
+        f"- 图层总数：{len(layers)}（文件夹：{len(group_order)}、默认隐藏：{hidden_cnt}、剪贴层：{clip_cnt}）",
         "",
     ]
 
@@ -875,9 +875,9 @@ def export_parts(pack_dir: Path, out_md: Path) -> Dict[str, Any]:
         items = by_group.get(gname, [])
         if not items:
             continue
-        lines.append(f"## {gname}（{len(items)} 層）")
+        lines.append(f"## {gname}（{len(items)} 层）")
         lines.append("")
-        lines.append("| 順序 | 中文名 | ID | 製作方式 | 混合模式 | 剪貼目標 | 預設隱藏 |")
+        lines.append("| 顺序 | 中文名 | ID | 制作方式 | 混合模式 | 剪贴目标 | 默认隐藏 |")
         lines.append("|---:|---|---|---|---|---|---|")
         for idx, lyr in items:
             made = fmt_made(lyr.get("made")) or "-"
@@ -898,19 +898,19 @@ def export_parts(pack_dir: Path, out_md: Path) -> Dict[str, Any]:
         writer = csv.writer(f)
         writer.writerow(
             [
-                "資料夾",
-                "順序",
+                "文件夹",
+                "顺序",
                 "中文名",
                 "id",
-                "製作方式",
+                "制作方式",
                 "混合模式",
-                "剪貼目標",
-                "預設隱藏",
+                "剪贴目标",
+                "默认隐藏",
                 "x",
                 "y",
                 "w",
                 "h",
-                "檔案",
+                "文件",
             ]
         )
         for gname in group_order:
@@ -964,13 +964,13 @@ def export_checker(
     webp_quality: int = 90,
     page_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """產生檢查台資料檔 project.js 與 drawings/<id>.js；指定 page_dir 時一併輸出即開即用頁面。"""
+    """生成检查台数据文件 project.js 与 drawings/<id>.js；指定 page_dir 时一并输出即开即用页面。"""
     data = load_pack(pack_dir)
 
     if page_dir is not None:
         if not page_dir.is_dir():
             raise FileNotFoundError(
-                f"找不到檢查台頁面資料夾：{page_dir}（請確認 --page 路徑或 tools/ 旁的 檢查台/ 是否存在）。"
+                f"找不到检查台页面文件夹：{page_dir}（请确认 --page 路径或 tools/ 旁的 检查台/ 是否存在）。"
             )
         page_root_resolved = page_dir.resolve()
 
@@ -991,7 +991,7 @@ def export_checker(
     if data.get("original"):
         orig_path = pack_dir / str(data["original"])
         if not orig_path.is_file():
-            raise FileNotFoundError(f"找不到 original 圖片：{orig_path}")
+            raise FileNotFoundError(f"找不到 original 图片：{orig_path}")
         with Image.open(orig_path) as im:
             orig_uri = _encode_webp_data_uri(im.convert("RGB"), quality=webp_quality)
 
@@ -999,7 +999,7 @@ def export_checker(
     for lyr in data.get("layers", []):
         img_path = pack_dir / lyr["file"]
         if not img_path.is_file():
-            raise FileNotFoundError(f"圖層「{lyr.get('name', '')}」({lyr.get('id', '')}) 找不到圖檔：{img_path}")
+            raise FileNotFoundError(f"图层“{lyr.get('name', '')}”({lyr.get('id', '')}) 找不到图片文件：{img_path}")
         with Image.open(img_path) as im:
             rgba = np.array(im.convert("RGBA"), dtype=np.uint8)
         src_uri = _encode_webp_data_uri(Image.fromarray(rgba, mode="RGBA"), quality=webp_quality)
@@ -1031,7 +1031,7 @@ def export_checker(
     js_drawings: List[Dict[str, Any]] = []
     drawings_list = data.get("drawings") or []
     drawings_dir = data_dir / "drawings"
-    # 只換走 drawings/（不刪 data/ 內其他檔案）
+    # 只替换 drawings/（不删除 data/ 内其他文件）
     if drawings_dir.exists():
         shutil.rmtree(drawings_dir)
     if drawings_list:
@@ -1040,7 +1040,7 @@ def export_checker(
             did = str(d["id"])
             src_file = pack_dir / str(d["file"])
             if not src_file.is_file():
-                raise FileNotFoundError(f"補畫「{d.get('title', did)}」找不到檔案：{src_file}")
+                raise FileNotFoundError(f"补画“{d.get('title', did)}”找不到文件：{src_file}")
             raw_bytes = src_file.read_bytes()
             b64 = base64.b64encode(raw_bytes).decode("ascii")
             with (drawings_dir / f"{did}.js").open("w", encoding="utf-8", newline="\n") as df:

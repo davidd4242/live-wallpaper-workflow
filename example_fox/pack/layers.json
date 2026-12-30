@@ -9,27 +9,27 @@
   "original": "original.webp",
   "groups": [
     {
-      "name": "臉同眼",
+      "name": "脸和眼睛",
       "character": true
     },
     {
-      "name": "頭髮",
+      "name": "头发",
       "character": true
     },
     {
-      "name": "耳仔同鈴鐺",
+      "name": "耳朵和铃铛",
       "character": true
     },
     {
-      "name": "衣服同胸前飾物",
+      "name": "衣服和胸前饰物",
       "character": true
     },
     {
-      "name": "手腳",
+      "name": "四肢",
       "character": true
     },
     {
-      "name": "環境光",
+      "name": "环境光",
       "character": false
     },
     {
@@ -41,7 +41,7 @@
       "character": false
     },
     {
-      "name": "遠景",
+      "name": "远景",
       "character": false
     }
   ],
@@ -49,7 +49,7 @@
     {
       "id": "sky",
       "name": "天空",
-      "group": "遠景",
+      "group": "远景",
       "file": "layers/sky.png",
       "x": -18.0,
       "y": -18.0,
@@ -68,7 +68,7 @@
     {
       "id": "meteors",
       "name": "流星",
-      "group": "遠景",
+      "group": "远景",
       "file": "layers/meteors.png",
       "x": 8.5,
       "y": 0.0,
@@ -87,8 +87,8 @@
     },
     {
       "id": "stars",
-      "name": "細星星",
-      "group": "遠景",
+      "name": "细星星",
+      "group": "远景",
       "file": "layers/stars.png",
       "x": 72.0,
       "y": 0.0,
@@ -106,8 +106,8 @@
     },
     {
       "id": "star_glow",
-      "name": "大星光暈",
-      "group": "遠景",
+      "name": "大星光晕",
+      "group": "远景",
       "file": "layers/star_glow.png",
       "x": 1369.5,
       "y": 143.5,
@@ -127,7 +127,7 @@
     {
       "id": "star_big",
       "name": "大星",
-      "group": "遠景",
+      "group": "远景",
       "file": "layers/star_big.png",
       "x": 1369.0,
       "y": 162.0,
@@ -146,8 +146,8 @@
     },
     {
       "id": "cloud_l",
-      "name": "左邊雲",
-      "group": "遠景",
+      "name": "左边云",
+      "group": "远景",
       "file": "layers/cloud_l.png",
       "x": -342.0,
       "y": 98.0,
@@ -172,8 +172,8 @@
     },
     {
       "id": "cloud_r",
-      "name": "右邊雲",
-      "group": "遠景",
+      "name": "右边云",
+      "group": "远景",
       "file": "layers/cloud_r.png",
       "x": 1171.0,
       "y": 154.0,
@@ -198,8 +198,8 @@
     },
     {
       "id": "tree_l",
-      "name": "左邊樹叢",
-      "group": "遠景",
+      "name": "左边树丛",
+      "group": "远景",
       "file": "layers/tree_l.png",
       "x": 0.0,
       "y": 381.5,
@@ -217,8 +217,8 @@
     },
     {
       "id": "tree_r",
-      "name": "右邊樹叢",
-      "group": "遠景",
+      "name": "右边树丛",
+      "group": "远景",
       "file": "layers/tree_r.png",
       "x": 1051.5,
       "y": 412.0,
@@ -236,7 +236,7 @@
     },
     {
       "id": "leaf1",
-      "name": "樹葉主枝",
+      "name": "树叶主枝",
       "group": "前景",
       "file": "layers/leaf1.png",
       "x": 0.0,
@@ -265,7 +265,7 @@
     },
     {
       "id": "leaf2",
-      "name": "亮綠樹葉",
+      "name": "亮绿树叶",
       "group": "前景",
       "file": "layers/leaf2.png",
       "x": 289.0,
@@ -294,7 +294,7 @@
     },
     {
       "id": "leaf3",
-      "name": "左邊垂葉",
+      "name": "左边垂叶",
       "group": "前景",
       "file": "layers/leaf3.png",
       "x": 0.0,
@@ -323,8 +323,8 @@
     },
     {
       "id": "sun",
-      "name": "太陽光暈",
-      "group": "環境光",
+      "name": "太阳光晕",
+      "group": "环境光",
       "file": "layers/sun.png",
       "x": 0.0,
       "y": 0.0,
@@ -343,8 +343,8 @@
     },
     {
       "id": "haze",
-      "name": "環境柔光",
-      "group": "環境光",
+      "name": "环境柔光",
+      "group": "环境光",
       "file": "layers/haze.png",
       "x": 0.0,
       "y": 0.0,
@@ -363,8 +363,8 @@
     },
     {
       "id": "field_b",
-      "name": "後面花田",
-      "group": "遠景",
+      "name": "后面花田",
+      "group": "远景",
       "file": "layers/field_b.png",
       "x": 0.0,
       "y": 919.0,
@@ -1083,8 +1083,8 @@
     },
     {
       "id": "hb_l",
-      "name": "左後髮",
-      "group": "頭髮",
+      "name": "左后发",
+      "group": "头发",
       "file": "layers/hb_l.png",
       "x": 174.0,
       "y": 256.5,
@@ -1120,8 +1120,8 @@
     },
     {
       "id": "hb_r",
-      "name": "右後髮",
-      "group": "頭髮",
+      "name": "右后发",
+      "group": "头发",
       "file": "layers/hb_r.png",
       "x": 682.5,
       "y": 230.0,
@@ -1157,8 +1157,8 @@
     },
     {
       "id": "hb_c",
-      "name": "後腦頭髮",
-      "group": "頭髮",
+      "name": "后脑头发",
+      "group": "头发",
       "file": "layers/hb_c.png",
       "x": 498.0,
       "y": 79.5,
@@ -1179,8 +1179,8 @@
     },
     {
       "id": "tassel_l",
-      "name": "左鈴鐺飄帶",
-      "group": "耳仔同鈴鐺",
+      "name": "左铃铛飘带",
+      "group": "耳朵和铃铛",
       "file": "layers/tassel_l.png",
       "x": 373.5,
       "y": 256.0,
@@ -1213,8 +1213,8 @@
     },
     {
       "id": "tail_l1",
-      "name": "左長髮",
-      "group": "頭髮",
+      "name": "左长发",
+      "group": "头发",
       "file": "layers/tail_l1.png",
       "x": 154.0,
       "y": 251.5,
@@ -1250,8 +1250,8 @@
     },
     {
       "id": "tail_l2",
-      "name": "左長髮細束",
-      "group": "頭髮",
+      "name": "左长发细束",
+      "group": "头发",
       "file": "layers/tail_l2.png",
       "x": 331.5,
       "y": 323.5,
@@ -1284,8 +1284,8 @@
     },
     {
       "id": "tail_r1",
-      "name": "右長髮",
-      "group": "頭髮",
+      "name": "右长发",
+      "group": "头发",
       "file": "layers/tail_r1.png",
       "x": 772.0,
       "y": 204.0,
@@ -1321,8 +1321,8 @@
     },
     {
       "id": "tail_r2",
-      "name": "右長髮細束",
-      "group": "頭髮",
+      "name": "右长发细束",
+      "group": "头发",
       "file": "layers/tail_r2.png",
       "x": 861.0,
       "y": 393.5,
@@ -1355,8 +1355,8 @@
     },
     {
       "id": "tassel_r",
-      "name": "右鈴鐺飄帶",
-      "group": "耳仔同鈴鐺",
+      "name": "右铃铛飘带",
+      "group": "耳朵和铃铛",
       "file": "layers/tassel_r.png",
       "x": 820.0,
       "y": 222.0,
@@ -1389,8 +1389,8 @@
     },
     {
       "id": "bell_l",
-      "name": "左鈴鐺",
-      "group": "耳仔同鈴鐺",
+      "name": "左铃铛",
+      "group": "耳朵和铃铛",
       "file": "layers/bell_l.png",
       "x": 452.0,
       "y": 166.5,
@@ -1418,8 +1418,8 @@
     },
     {
       "id": "bell_r",
-      "name": "右鈴鐺",
-      "group": "耳仔同鈴鐺",
+      "name": "右铃铛",
+      "group": "耳朵和铃铛",
       "file": "layers/bell_r.png",
       "x": 752.5,
       "y": 129.5,
@@ -1448,7 +1448,7 @@
     {
       "id": "ear_l",
       "name": "左耳",
-      "group": "耳仔同鈴鐺",
+      "group": "耳朵和铃铛",
       "file": "layers/ear_l.png",
       "x": 433.0,
       "y": 25.5,
@@ -1477,7 +1477,7 @@
     {
       "id": "ear_r",
       "name": "右耳",
-      "group": "耳仔同鈴鐺",
+      "group": "耳朵和铃铛",
       "file": "layers/ear_r.png",
       "x": 677.0,
       "y": -30.5,
@@ -1505,8 +1505,8 @@
     },
     {
       "id": "sleeve_l",
-      "name": "左衫袖",
-      "group": "手腳",
+      "name": "左衣袖",
+      "group": "四肢",
       "file": "layers/sleeve_l.png",
       "x": 303.5,
       "y": 491.0,
@@ -1527,8 +1527,8 @@
     },
     {
       "id": "skirt_b",
-      "name": "裙擺內側（腳後面補色）",
-      "group": "衣服同胸前飾物",
+      "name": "裙摆内侧（腿后面补色）",
+      "group": "衣服和胸前饰物",
       "file": "layers/skirt_b.png",
       "x": 626.0,
       "y": 726.0,
@@ -1550,7 +1550,7 @@
     {
       "id": "torso",
       "name": "上身",
-      "group": "衣服同胸前飾物",
+      "group": "衣服和胸前饰物",
       "file": "layers/torso.png",
       "x": 473.0,
       "y": 296.0,
@@ -1582,8 +1582,8 @@
     },
     {
       "id": "cuff_r",
-      "name": "右衫袖同紅袖口",
-      "group": "手腳",
+      "name": "右衣袖和红袖口",
+      "group": "四肢",
       "file": "layers/cuff_r.png",
       "x": 788.5,
       "y": 516.5,
@@ -1604,8 +1604,8 @@
     },
     {
       "id": "arm_r",
-      "name": "舉起嘅前臂",
-      "group": "手腳",
+      "name": "举起的前臂",
+      "group": "四肢",
       "file": "layers/arm_r.png",
       "x": 893.5,
       "y": 454.5,
@@ -1626,8 +1626,8 @@
     },
     {
       "id": "hand_r",
-      "name": "舉起嘅手掌（手腕起）",
-      "group": "手腳",
+      "name": "举起的手掌（从手腕起）",
+      "group": "四肢",
       "file": "layers/hand_r.png",
       "x": 808.5,
       "y": 365.0,
@@ -1645,8 +1645,8 @@
     },
     {
       "id": "apron",
-      "name": "圍裙",
-      "group": "衣服同胸前飾物",
+      "name": "围裙",
+      "group": "衣服和胸前饰物",
       "file": "layers/apron.png",
       "x": 583.0,
       "y": 619.5,
@@ -1668,8 +1668,8 @@
     },
     {
       "id": "hem",
-      "name": "裙擺後幅",
-      "group": "衣服同胸前飾物",
+      "name": "裙摆后幅",
+      "group": "衣服和胸前饰物",
       "file": "layers/hem.png",
       "x": 891.5,
       "y": 872.0,
@@ -1688,8 +1688,8 @@
     },
     {
       "id": "leg_b",
-      "name": "後面嘅腳",
-      "group": "手腳",
+      "name": "后面的腿",
+      "group": "四肢",
       "file": "layers/leg_b.png",
       "x": 666.5,
       "y": 632.0,
@@ -1710,8 +1710,8 @@
     },
     {
       "id": "leg_shade_b",
-      "name": "前腳投落後腳嘅陰影",
-      "group": "手腳",
+      "name": "前腿投到后腿的阴影",
+      "group": "四肢",
       "file": "layers/leg_shade_b.png",
       "x": 767.0,
       "y": 799.0,
@@ -1730,8 +1730,8 @@
     },
     {
       "id": "ring_b",
-      "name": "腳環後半圈",
-      "group": "手腳",
+      "name": "脚环后半圈",
+      "group": "四肢",
       "file": "layers/ring_b.png",
       "x": 1147.0,
       "y": 1008.0,
@@ -1749,8 +1749,8 @@
     },
     {
       "id": "leg_a",
-      "name": "前面嘅腳",
-      "group": "手腳",
+      "name": "前面的腿",
+      "group": "四肢",
       "file": "layers/leg_a.png",
       "x": 611.5,
       "y": 641.0,
@@ -1771,8 +1771,8 @@
     },
     {
       "id": "leg_shade_a",
-      "name": "裙邊投落前腳嘅陰影",
-      "group": "手腳",
+      "name": "裙边投到前腿的阴影",
+      "group": "四肢",
       "file": "layers/leg_shade_a.png",
       "x": 601.0,
       "y": 729.5,
@@ -1791,8 +1791,8 @@
     },
     {
       "id": "ank_shadow",
-      "name": "腳環鈴鐺陰影（腳腕）",
-      "group": "手腳",
+      "name": "脚环铃铛阴影（脚腕）",
+      "group": "四肢",
       "file": "layers/ank_shadow.png",
       "x": 1164.5,
       "y": 1009.0,
@@ -1811,8 +1811,8 @@
     },
     {
       "id": "ring_f",
-      "name": "腳環前半圈",
-      "group": "手腳",
+      "name": "脚环前半圈",
+      "group": "四肢",
       "file": "layers/ring_f.png",
       "x": 1142.0,
       "y": 1007.0,
@@ -1830,8 +1830,8 @@
     },
     {
       "id": "abell1",
-      "name": "腳環鈴鐺 1",
-      "group": "手腳",
+      "name": "脚环铃铛 1",
+      "group": "四肢",
       "file": "layers/abell1.png",
       "x": 1140.5,
       "y": 1091.5,
@@ -1849,8 +1849,8 @@
     },
     {
       "id": "abell2",
-      "name": "腳環鈴鐺 2",
-      "group": "手腳",
+      "name": "脚环铃铛 2",
+      "group": "四肢",
       "file": "layers/abell2.png",
       "x": 1159.5,
       "y": 1058.0,
@@ -1868,8 +1868,8 @@
     },
     {
       "id": "abell3",
-      "name": "腳環鈴鐺 3",
-      "group": "手腳",
+      "name": "脚环铃铛 3",
+      "group": "四肢",
       "file": "layers/abell3.png",
       "x": 1197.5,
       "y": 1022.5,
@@ -1887,8 +1887,8 @@
     },
     {
       "id": "abell4",
-      "name": "腳環鈴鐺 4",
-      "group": "手腳",
+      "name": "脚环铃铛 4",
+      "group": "四肢",
       "file": "layers/abell4.png",
       "x": 1235.0,
       "y": 1015.0,
@@ -1906,8 +1906,8 @@
     },
     {
       "id": "apron_f",
-      "name": "圍裙前荷葉邊",
-      "group": "衣服同胸前飾物",
+      "name": "围裙前荷叶边",
+      "group": "衣服和胸前饰物",
       "file": "layers/apron_f.png",
       "x": 583.0,
       "y": 691.0,
@@ -1928,8 +1928,8 @@
     },
     {
       "id": "chain_n",
-      "name": "頸珠鏈",
-      "group": "衣服同胸前飾物",
+      "name": "颈部珠链",
+      "group": "衣服和胸前饰物",
       "file": "layers/chain_n.png",
       "x": 678.5,
       "y": 374.0,
@@ -1947,8 +1947,8 @@
     },
     {
       "id": "ribbon_l",
-      "name": "胸前左飄帶",
-      "group": "衣服同胸前飾物",
+      "name": "胸前左飘带",
+      "group": "衣服和胸前饰物",
       "file": "layers/ribbon_l.png",
       "x": 714.5,
       "y": 479.0,
@@ -1984,8 +1984,8 @@
     },
     {
       "id": "ribbon_r",
-      "name": "胸前右飄帶",
-      "group": "衣服同胸前飾物",
+      "name": "胸前右飘带",
+      "group": "衣服和胸前饰物",
       "file": "layers/ribbon_r.png",
       "x": 734.5,
       "y": 480.5,
@@ -2021,8 +2021,8 @@
     },
     {
       "id": "chain_c",
-      "name": "胸前珠鏈",
-      "group": "衣服同胸前飾物",
+      "name": "胸前珠链",
+      "group": "衣服和胸前饰物",
       "file": "layers/chain_c.png",
       "x": 651.5,
       "y": 495.0,
@@ -2040,8 +2040,8 @@
     },
     {
       "id": "bow",
-      "name": "蝴蝶結",
-      "group": "衣服同胸前飾物",
+      "name": "蝴蝶结",
+      "group": "衣服和胸前饰物",
       "file": "layers/bow.png",
       "x": 664.0,
       "y": 453.0,
@@ -2061,8 +2061,8 @@
     },
     {
       "id": "bell_c",
-      "name": "胸前金鈴",
-      "group": "衣服同胸前飾物",
+      "name": "胸前金铃",
+      "group": "衣服和胸前饰物",
       "file": "layers/bell_c.png",
       "x": 726.0,
       "y": 470.5,
@@ -2081,7 +2081,7 @@
     {
       "id": "face",
       "name": "素面",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/face.png",
       "x": 546.0,
       "y": 118.0,
@@ -2102,8 +2102,8 @@
     },
     {
       "id": "shadow",
-      "name": "劉海陰影",
-      "group": "臉同眼",
+      "name": "刘海阴影",
+      "group": "脸和眼睛",
       "file": "layers/shadow.png",
       "x": 546.0,
       "y": 118.0,
@@ -2122,8 +2122,8 @@
     },
     {
       "id": "crease_l",
-      "name": "左雙眼皮",
-      "group": "臉同眼",
+      "name": "左双眼皮",
+      "group": "脸和眼睛",
       "file": "layers/crease_l.png",
       "x": 565.0,
       "y": 241.0,
@@ -2144,7 +2144,7 @@
     {
       "id": "eye_white_l",
       "name": "左眼白",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/eye_white_l.png",
       "x": 566.5,
       "y": 249.0,
@@ -2162,8 +2162,8 @@
     },
     {
       "id": "eye_shade_l",
-      "name": "左眼白陰影",
-      "group": "臉同眼",
+      "name": "左眼白阴影",
+      "group": "脸和眼睛",
       "file": "layers/eye_shade_l.png",
       "x": 563.0,
       "y": 244.5,
@@ -2181,7 +2181,7 @@
     {
       "id": "iris_l",
       "name": "左瞳孔",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/iris_l.png",
       "x": 582.0,
       "y": 249.0,
@@ -2200,7 +2200,7 @@
     {
       "id": "hl_l",
       "name": "左眼神高光",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/hl_l.png",
       "x": 584.5,
       "y": 257.0,
@@ -2218,7 +2218,7 @@
     {
       "id": "eyebag_l",
       "name": "左眼袋",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/eyebag_l.png",
       "x": 567.5,
       "y": 267.5,
@@ -2237,7 +2237,7 @@
     {
       "id": "lash_l",
       "name": "左眼睫毛",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/lash_l.png",
       "x": 561.5,
       "y": 246.0,
@@ -2255,8 +2255,8 @@
     },
     {
       "id": "crease_r",
-      "name": "右雙眼皮",
-      "group": "臉同眼",
+      "name": "右双眼皮",
+      "group": "脸和眼睛",
       "file": "layers/crease_r.png",
       "x": 661.5,
       "y": 220.5,
@@ -2277,7 +2277,7 @@
     {
       "id": "eye_white_r",
       "name": "右眼白",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/eye_white_r.png",
       "x": 655.0,
       "y": 225.5,
@@ -2295,8 +2295,8 @@
     },
     {
       "id": "eye_shade_r",
-      "name": "右眼白陰影",
-      "group": "臉同眼",
+      "name": "右眼白阴影",
+      "group": "脸和眼睛",
       "file": "layers/eye_shade_r.png",
       "x": 652.0,
       "y": 221.0,
@@ -2314,7 +2314,7 @@
     {
       "id": "iris_r",
       "name": "右瞳孔",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/iris_r.png",
       "x": 669.5,
       "y": 226.0,
@@ -2333,7 +2333,7 @@
     {
       "id": "hl_r",
       "name": "右眼神高光",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/hl_r.png",
       "x": 670.0,
       "y": 234.5,
@@ -2351,7 +2351,7 @@
     {
       "id": "eyebag_r",
       "name": "右眼袋",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/eyebag_r.png",
       "x": 661.0,
       "y": 242.0,
@@ -2370,7 +2370,7 @@
     {
       "id": "lash_r",
       "name": "右眼睫毛",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/lash_r.png",
       "x": 653.5,
       "y": 220.5,
@@ -2389,7 +2389,7 @@
     {
       "id": "mouth",
       "name": "嘴巴",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/mouth.png",
       "x": 623.0,
       "y": 304.5,
@@ -2407,8 +2407,8 @@
     },
     {
       "id": "crown",
-      "name": "頭頂內側頭髮",
-      "group": "頭髮",
+      "name": "头顶内侧头发",
+      "group": "头发",
       "file": "layers/crown.png",
       "x": 567.5,
       "y": 84.5,
@@ -2428,8 +2428,8 @@
     },
     {
       "id": "side_l1",
-      "name": "左側髮",
-      "group": "頭髮",
+      "name": "左侧发",
+      "group": "头发",
       "file": "layers/side_l1.png",
       "x": 499.5,
       "y": 84.5,
@@ -2450,8 +2450,8 @@
     },
     {
       "id": "side_l2",
-      "name": "左側髮細束",
-      "group": "頭髮",
+      "name": "左侧发细束",
+      "group": "头发",
       "file": "layers/side_l2.png",
       "x": 496.5,
       "y": 169.5,
@@ -2484,8 +2484,8 @@
     },
     {
       "id": "side_r1",
-      "name": "右側髮",
-      "group": "頭髮",
+      "name": "右侧发",
+      "group": "头发",
       "file": "layers/side_r1.png",
       "x": 617.0,
       "y": 76.5,
@@ -2506,8 +2506,8 @@
     },
     {
       "id": "side_r3",
-      "name": "右側髮外翹",
-      "group": "頭髮",
+      "name": "右侧发外翘",
+      "group": "头发",
       "file": "layers/side_r3.png",
       "x": 766.0,
       "y": 186.0,
@@ -2540,8 +2540,8 @@
     },
     {
       "id": "side_r2",
-      "name": "右側髮細束",
-      "group": "頭髮",
+      "name": "右侧发细束",
+      "group": "头发",
       "file": "layers/side_r2.png",
       "x": 741.0,
       "y": 135.5,
@@ -2574,8 +2574,8 @@
     },
     {
       "id": "bang_l",
-      "name": "左劉海（固定）",
-      "group": "頭髮",
+      "name": "左刘海（固定）",
+      "group": "头发",
       "file": "layers/bang_l.png",
       "x": 558.0,
       "y": 116.0,
@@ -2595,8 +2595,8 @@
     },
     {
       "id": "bang_r",
-      "name": "右劉海（固定）",
-      "group": "頭髮",
+      "name": "右刘海（固定）",
+      "group": "头发",
       "file": "layers/bang_r.png",
       "x": 622.5,
       "y": 111.5,
@@ -2616,8 +2616,8 @@
     },
     {
       "id": "bang_m",
-      "name": "中間劉海（整條）",
-      "group": "頭髮",
+      "name": "中间刘海（整条）",
+      "group": "头发",
       "file": "layers/bang_m.png",
       "x": 590.0,
       "y": 113.5,
@@ -2651,7 +2651,7 @@
     {
       "id": "brow_l",
       "name": "左眉毛",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/brow_l.png",
       "x": 553.5,
       "y": 207.0,
@@ -2673,7 +2673,7 @@
     {
       "id": "brow_r",
       "name": "右眉毛",
-      "group": "臉同眼",
+      "group": "脸和眼睛",
       "file": "layers/brow_r.png",
       "x": 650.0,
       "y": 192.0,
@@ -2713,7 +2713,7 @@
     },
     {
       "id": "mid",
-      "name": "中層花葉",
+      "name": "中层花叶",
       "group": "前景",
       "file": "layers/mid.png",
       "x": -0.5,
@@ -3284,7 +3284,7 @@
     },
     {
       "id": "dust",
-      "name": "飄浮光點",
+      "name": "飘浮光点",
       "group": "前景",
       "file": "layers/dust.png",
       "x": 47.0,
@@ -3309,7 +3309,7 @@
     },
     {
       "id": "petalx1",
-      "name": "壓住人物嘅花瓣 1",
+      "name": "人物前面的花瓣 1",
       "group": "花瓣",
       "file": "layers/petalx1.png",
       "x": 1076.5,
@@ -3335,7 +3335,7 @@
     },
     {
       "id": "petalx2",
-      "name": "壓住人物嘅花瓣 2",
+      "name": "人物前面的花瓣 2",
       "group": "花瓣",
       "file": "layers/petalx2.png",
       "x": 331.5,
@@ -3361,7 +3361,7 @@
     },
     {
       "id": "petalx3",
-      "name": "壓住人物嘅花瓣 3",
+      "name": "人物前面的花瓣 3",
       "group": "花瓣",
       "file": "layers/petalx3.png",
       "x": 290.0,
@@ -3387,7 +3387,7 @@
     },
     {
       "id": "petalx4",
-      "name": "壓住人物嘅花瓣 4",
+      "name": "人物前面的花瓣 4",
       "group": "花瓣",
       "file": "layers/petalx4.png",
       "x": 935.0,
@@ -3413,7 +3413,7 @@
     },
     {
       "id": "petalx5",
-      "name": "壓住人物嘅花瓣 5",
+      "name": "人物前面的花瓣 5",
       "group": "花瓣",
       "file": "layers/petalx5.png",
       "x": 1007.5,
@@ -3439,7 +3439,7 @@
     },
     {
       "id": "petalx6",
-      "name": "壓住人物嘅花瓣 6",
+      "name": "人物前面的花瓣 6",
       "group": "花瓣",
       "file": "layers/petalx6.png",
       "x": 909.0,
@@ -3465,8 +3465,8 @@
     },
     {
       "id": "flare_red",
-      "name": "左上紅色光環",
-      "group": "環境光",
+      "name": "左上红色光环",
+      "group": "环境光",
       "file": "layers/flare_red.png",
       "x": 0.0,
       "y": 0.0,
@@ -3485,8 +3485,8 @@
     },
     {
       "id": "flare_shoulder",
-      "name": "膊頭光斑",
-      "group": "環境光",
+      "name": "肩膀光斑",
+      "group": "环境光",
       "file": "layers/flare_shoulder.png",
       "x": 807.0,
       "y": 442.0,
@@ -3506,7 +3506,7 @@
     {
       "id": "flare_sky",
       "name": "天空光斑",
-      "group": "環境光",
+      "group": "环境光",
       "file": "layers/flare_sky.png",
       "x": 1178.0,
       "y": 590.0,
@@ -3525,8 +3525,8 @@
     },
     {
       "id": "flare_ring",
-      "name": "右下彩虹光環",
-      "group": "環境光",
+      "name": "右下彩虹光环",
+      "group": "环境光",
       "file": "layers/flare_ring.png",
       "x": 1550.5,
       "y": 664.0,
@@ -3547,7 +3547,7 @@
   "drawings": [
     {
       "id": "all",
-      "title": "全部補畫",
+      "title": "全部补画",
       "file": "drawings/all.nibl",
       "layers": [
         "ank_shadow",
@@ -3592,7 +3592,7 @@
     },
     {
       "id": "face",
-      "title": "臉、劉海陰影同眉毛",
+      "title": "脸、刘海阴影和眉毛",
       "file": "drawings/face.nibl",
       "layers": [
         "brow_l",
@@ -3611,7 +3611,7 @@
     },
     {
       "id": "hair",
-      "title": "頭髮補畫",
+      "title": "头发补画",
       "file": "drawings/hair.nibl",
       "layers": [
         "bang_l",
@@ -3634,7 +3634,7 @@
     },
     {
       "id": "clothes",
-      "title": "衫袖、上身同蝴蝶結",
+      "title": "衣袖、上身和蝴蝶结",
       "file": "drawings/clothes.nibl",
       "layers": [
         "arm_r",
@@ -3654,7 +3654,7 @@
     },
     {
       "id": "skirt",
-      "title": "圍裙同裙擺",
+      "title": "围裙和裙摆",
       "file": "drawings/skirt.nibl",
       "layers": [
         "apron",
@@ -3670,7 +3670,7 @@
     },
     {
       "id": "legs",
-      "title": "雙腳同陰影",
+      "title": "双腿和阴影",
       "file": "drawings/legs.nibl",
       "layers": [
         "ank_shadow",
@@ -3688,7 +3688,7 @@
     },
     {
       "id": "light",
-      "title": "環境光、流星同大星",
+      "title": "环境光、流星和大星",
       "file": "drawings/light.nibl",
       "layers": [
         "sun",

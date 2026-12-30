@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""動態壁紙「拆分」工具：plan、prepare、place。
+"""动态壁纸“拆分”工具：plan、prepare、place。
 
-將「裁圖與提示詞準備 → 交由任意生圖工具生成透明部件 → ECC 對位與原圖還原 → 輸出 layer-pack/1 圖層包」
-整理為完全離線、任何圖片皆通用的指令流程。
+将“裁图与提示词准备 → 交由任意生图工具生成透明部件 → ECC 对位与原图还原 → 输出 layer-pack/1 图层包”
+整理为完全离线、适用于任何图片的命令流程。
 """
 
 from __future__ import annotations
@@ -55,11 +55,11 @@ def _write_utf8(path: Path, text: str) -> None:
 
 def _load_jobs_config(jobs_path: Path) -> Dict[str, Any]:
     if not jobs_path.is_file():
-        raise FileNotFoundError(f"搵唔到工作檔：{jobs_path}")
+        raise FileNotFoundError(f"找不到工作文件：{jobs_path}")
     with jobs_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"工作檔根節點必須係 JSON 物件：{jobs_path}")
+        raise ValueError(f"工作文件根节点必须是 JSON 对象：{jobs_path}")
     return data
 
 
@@ -69,7 +69,7 @@ def _resolve_rel(base_dir: Path, raw_path: str) -> Path:
 
 
 def build_job_prompt(cfg: Dict[str, Any], job: Dict[str, Any]) -> str:
-    """組裝單件 job 的完整提示詞（支援逐件覆蓋 prompt 或沿用頂層模板）。"""
+    """组装单件 job 的完整提示词（支持逐件覆盖 prompt 或沿用顶层模板）。"""
     explicit = job.get("prompt")
     if isinstance(explicit, str) and explicit.strip():
         return explicit
@@ -90,7 +90,7 @@ def validate_jobs_config(
     jobs_path: Path,
     allow_missing_source: bool = False,
 ) -> Tuple[Optional[Dict[str, Any]], List[str]]:
-    """檢查 split_jobs.json 格式，回傳 (config, 廣東話錯誤清單)。"""
+    """检查 split_jobs.json 格式，返回 (config, 错误列表)。"""
     errors: List[str] = []
     try:
         cfg = _load_jobs_config(jobs_path)
@@ -101,53 +101,53 @@ def validate_jobs_config(
 
     if cfg.get("format") != "split-jobs/1":
         errors.append(
-            f"format 欄位必須係 'split-jobs/1'，而家係 {cfg.get('format')!r}。"
+            f"format 字段必须为 'split-jobs/1'，当前为 {cfg.get('format')!r}。"
         )
 
     source_raw = cfg.get("source")
     if not source_raw or not isinstance(source_raw, str):
-        errors.append("缺少有效嘅 source 原圖路徑。")
+        errors.append("缺少有效的 source 原图路径。")
     elif not allow_missing_source:
         src_path = _resolve_rel(base_dir, source_raw)
         if not src_path.is_file():
             errors.append(
-                f"搵唔到原圖檔案：{src_path}（如果原圖仲未準備好，可以用 --no-source 略過檔案存在檢查）。"
+                f"找不到原图文件：{src_path}（若原图尚未准备好，可使用 --no-source 跳过文件存在性检查）。"
             )
 
     scale = cfg.get("canvas_scale", 1)
     if not isinstance(scale, (int, float)) or float(scale) <= 0:
-        errors.append(f"canvas_scale 必須係正數，而家係 {scale!r}。")
+        errors.append(f"canvas_scale 必须为正数，当前为 {scale!r}。")
 
     res_name = str(cfg.get("resolution", "2K")).upper()
     if res_name not in RESOLUTION_LONG_EDGE:
         errors.append(
-            f"resolution '{res_name}' 唔支援，請用 {', '.join(sorted(RESOLUTION_LONG_EDGE))}。"
+            f"resolution '{res_name}' 不支持，请使用 {', '.join(sorted(RESOLUTION_LONG_EDGE))}。"
         )
 
     groups_raw = cfg.get("groups")
     group_names: Set[str] = set()
     if not isinstance(groups_raw, list) or not groups_raw:
-        errors.append("groups 必須係非空清單，至少要有一個群組。")
+        errors.append("groups 必须为非空列表，至少需要一个分组。")
     else:
         for idx, g in enumerate(groups_raw):
             if not isinstance(g, dict) or not g.get("name"):
-                errors.append(f"第 {idx + 1} 個群組缺少 name 欄位。")
+                errors.append(f"第 {idx + 1} 个分组缺少 name 字段。")
                 continue
             gname = str(g["name"])
             if gname in group_names:
-                errors.append(f"群組名稱重複：「{gname}」。")
+                errors.append(f"分组名称重复：“{gname}”。")
             group_names.add(gname)
 
     jobs_raw = cfg.get("jobs")
     if not isinstance(jobs_raw, list) or not jobs_raw:
-        errors.append("jobs 必須係非空清單。")
+        errors.append("jobs 必须为非空列表。")
         return cfg, errors
 
     seen_ids: Dict[str, int] = {}
     for idx, job in enumerate(jobs_raw):
-        tag = f"第 {idx + 1} 件工作"
+        tag = f"第 {idx + 1} 项任务"
         if not isinstance(job, dict):
-            errors.append(f"{tag}唔係 JSON 物件。")
+            errors.append(f"{tag}不是 JSON 对象。")
             continue
 
         jid = job.get("id")
@@ -155,19 +155,19 @@ def validate_jobs_config(
         if not isinstance(jid, str) or not jid:
             errors.append(f"{tag}（{jname}）缺少 id。")
             continue
-        label = f"工作「{jname or jid}」({jid})"
+        label = f"任务“{jname or jid}”({jid})"
 
         if not _JOB_ID_RE.fullmatch(jid):
-            errors.append(f"{label}：id 只可以包含英文字母、數字同底線（A-Z, a-z, 0-9, _）。")
+            errors.append(f"{label}：id 只能包含英文字母、数字和下划线（A-Z, a-z, 0-9, _）。")
         if jid in seen_ids:
-            errors.append(f"{label}：id 重複，同第 {seen_ids[jid] + 1} 件工作撞名。")
+            errors.append(f"{label}：id 重复，与第 {seen_ids[jid] + 1} 项任务重名。")
         else:
             seen_ids[jid] = idx
 
         gname = job.get("group")
         if not gname or gname not in group_names:
             errors.append(
-                f"{label}：群組 {gname!r} 唔存在於 groups 清單（已有：{', '.join(sorted(group_names))}）。"
+                f"{label}：分组 {gname!r} 不存在于 groups 列表中（已有：{', '.join(sorted(group_names))}）。"
             )
 
         box = job.get("box")
@@ -177,18 +177,18 @@ def validate_jobs_config(
             or len(box) != 4
             or not all(isinstance(v, (int, float)) for v in box)
         ):
-            errors.append(f"{label}：box 必須係 4 個數字 [x0, y0, x1, y1]，而家係 {box!r}。")
+            errors.append(f"{label}：box 必须是 4 个数字 [x0, y0, x1, y1]，当前为 {box!r}。")
         else:
             x0, y0, x1, y1 = (float(v) for v in box)
             if x1 <= x0 or y1 <= y0:
-                errors.append(f"{label}：box 寬高必須大於 0，而家係 {box}。")
+                errors.append(f"{label}：box 宽高必须大于 0，当前为 {box}。")
             else:
                 box_ok = True
 
         ratio_str = job.get("ratio")
         if ratio_str not in RATIO_MAP:
             errors.append(
-                f"{label}：ratio {ratio_str!r} 唔支援（支援：{', '.join(RATIO_MAP.keys())}）。"
+                f"{label}：ratio {ratio_str!r} 不支持（支持：{', '.join(RATIO_MAP.keys())}）。"
             )
         elif box_ok:
             bw = float(box[2]) - float(box[0])
@@ -197,18 +197,18 @@ def validate_jobs_config(
             rel_diff = abs((bw / bh) / target_r - 1.0)
             if rel_diff >= 0.012:
                 errors.append(
-                    f"{label}：box 長寬比 {bw:.0f}/{bh:.0f} ({bw / bh:.4f}) 同 ratio '{ratio_str}' ({target_r:.4f}) 相差 {rel_diff * 100:.2f}%，超過 1.2% 上限。"
+                    f"{label}：box 宽高比 {bw:.0f}/{bh:.0f} ({bw / bh:.4f}) 与 ratio '{ratio_str}' ({target_r:.4f}) 相差 {rel_diff * 100:.2f}%，超过 1.2% 上限。"
                 )
 
         mark = job.get("mark")
         if mark is not None:
             if not isinstance(mark, list):
-                errors.append(f"{label}：mark 必須係多邊形清單（例如 [[[x,y],...]]）。")
+                errors.append(f"{label}：mark 必须是多边形列表（例如 [[[x,y],...]]）。")
             elif box_ok:
                 x0, y0, x1, y1 = (float(v) for v in box)
                 for p_idx, poly in enumerate(mark):
                     if not isinstance(poly, list) or len(poly) < 3:
-                        errors.append(f"{label}：mark 第 {p_idx + 1} 個多邊形至少要有 3 個點。")
+                        errors.append(f"{label}：mark 第 {p_idx + 1} 个多边形至少需要 3 个点。")
                         continue
                     for pt_idx, pt in enumerate(poly):
                         if (
@@ -216,25 +216,25 @@ def validate_jobs_config(
                             or len(pt) != 2
                             or not all(isinstance(v, (int, float)) for v in pt)
                         ):
-                            errors.append(f"{label}：mark 第 {p_idx + 1} 個多邊形第 {pt_idx + 1} 點格式錯誤。")
+                            errors.append(f"{label}：mark 第 {p_idx + 1} 个多边形第 {pt_idx + 1} 点格式错误。")
                             continue
                         px, py = float(pt[0]), float(pt[1])
                         if not (x0 <= px <= x1 and y0 <= py <= y1):
                             errors.append(
-                                f"{label}：mark 第 {p_idx + 1} 個多邊形第 {pt_idx + 1} 點 ({px:g}, {py:g}) 超出 box 範圍 {box}。"
+                                f"{label}：mark 第 {p_idx + 1} 个多边形第 {pt_idx + 1} 点 ({px:g}, {py:g}) 超出 box 范围 {box}。"
                             )
 
         blend = job.get("blend", "normal")
         if blend not in VALID_BLENDS:
-            errors.append(f"{label}：混合模式 {blend!r} 唔支援（支援：{', '.join(VALID_BLENDS)}）。")
+            errors.append(f"{label}：混合模式 {blend!r} 不支持（支持：{', '.join(VALID_BLENDS)}）。")
 
         if not build_job_prompt(cfg, job).strip():
-            errors.append(f"{label}：提示詞為空，請填寫 what 或 prompt。")
+            errors.append(f"{label}：提示词为空，请填写 what 或 prompt。")
 
         refs = job.get("refs")
         if refs is not None:
             if not isinstance(refs, list):
-                errors.append(f"{label}：refs 必須係路徑或 URL 清單。")
+                errors.append(f"{label}：refs 必须是路径或 URL 列表。")
             elif not allow_missing_source:
                 for ref in refs:
                     ref_s = str(ref)
@@ -242,36 +242,36 @@ def validate_jobs_config(
                         continue
                     ref_p = _resolve_rel(base_dir, ref_s)
                     if not ref_p.is_file():
-                        errors.append(f"{label}：搵唔到參考圖：{ref_p}。")
+                        errors.append(f"{label}：找不到参考图：{ref_p}。")
 
         pieces = job.get("pieces")
         if pieces is not None:
             if not isinstance(pieces, dict):
-                errors.append(f"{label}：pieces 必須係 JSON 物件。")
+                errors.append(f"{label}：pieces 必须是 JSON 对象。")
             else:
                 p_names = pieces.get("names")
                 p_ids = pieces.get("ids")
                 if p_names is not None:
                     if not isinstance(p_names, list) or not p_names or not all(isinstance(x, str) and x.strip() for x in p_names):
-                        errors.append(f"{label}：pieces.names 必須係非空字串清單。")
+                        errors.append(f"{label}：pieces.names 必须是非空字符串列表。")
                 if p_ids is not None:
                     if not isinstance(p_ids, list) or not p_ids or not all(isinstance(x, str) and _JOB_ID_RE.fullmatch(x) for x in p_ids):
-                        errors.append(f"{label}：pieces.ids 必須係英數底線字串清單。")
+                        errors.append(f"{label}：pieces.ids 必须是英文数字与下划线字符串列表。")
                     elif len(set(p_ids)) != len(p_ids):
-                        errors.append(f"{label}：pieces.ids 入面有重複 id。")
+                        errors.append(f"{label}：pieces.ids 中存在重复 id。")
                 if isinstance(p_names, list) and isinstance(p_ids, list) and len(p_names) != len(p_ids):
-                    errors.append(f"{label}：pieces.names（{len(p_names)} 項）同 pieces.ids（{len(p_ids)} 項）數量唔一致。")
+                    errors.append(f"{label}：pieces.names（{len(p_names)} 项）与 pieces.ids（{len(p_ids)} 项）数量不一致。")
                 min_area = pieces.get("min_area", 40)
                 if not isinstance(min_area, (int, float)) or float(min_area) < 0:
-                    errors.append(f"{label}：pieces.min_area 必須 >= 0。")
+                    errors.append(f"{label}：pieces.min_area 必须 >= 0。")
                 gap = pieces.get("gap", 0)
                 if not isinstance(gap, (int, float)) or float(gap) < 0:
-                    errors.append(f"{label}：pieces.gap 必須 >= 0。")
+                    errors.append(f"{label}：pieces.gap 必须 >= 0。")
                 sort_mode = pieces.get("sort", "x")
                 if sort_mode not in ("x", "y", "area"):
-                    errors.append(f"{label}：pieces.sort 必須係 x、y 或 area，而家係 {sort_mode!r}。")
+                    errors.append(f"{label}：pieces.sort 必须为 x、y 或 area，当前为 {sort_mode!r}。")
 
-    # 收集全部可用圖層 id（含 pieces.ids）供 clip 檢查與重複檢查
+    # 收集全部可用图层 id（含 pieces.ids）供 clip 检查与重复检查
     all_target_ids: Set[str] = set(seen_ids.keys())
     piece_id_owner: Dict[str, str] = {}
     for job in jobs_raw:
@@ -283,7 +283,7 @@ def validate_jobs_config(
             for pid in pieces["ids"]:
                 if isinstance(pid, str):
                     if pid in piece_id_owner:
-                        errors.append(f"pieces.ids 重複：「{pid}」同時出現於工作 ({piece_id_owner[pid]}) 同 ({jid})。")
+                        errors.append(f"pieces.ids 重复：“{pid}”同时出现在任务 ({piece_id_owner[pid]}) 与 ({jid}) 中。")
                     else:
                         piece_id_owner[pid] = jid
                         all_target_ids.add(pid)
@@ -296,12 +296,12 @@ def validate_jobs_config(
         if isinstance(clip, dict):
             for c_src, c_tgt in clip.items():
                 if c_tgt is not None and c_tgt not in all_target_ids:
-                    errors.append(f"工作 ({jid}) 分件 ({c_src})：clip 目標 {c_tgt!r} 唔存在於 jobs/pieces 清單。")
+                    errors.append(f"任务 ({jid}) 分件 ({c_src})：clip 目标 {c_tgt!r} 不存在于 jobs/pieces 列表中。")
         elif clip is not None:
             if clip == jid:
-                errors.append(f"工作 ({jid})：clip 唔可以指向自己。")
+                errors.append(f"任务 ({jid})：clip 不可指向自己。")
             elif clip not in all_target_ids:
-                errors.append(f"工作 ({jid})：clip 目標 {clip!r} 唔存在於 jobs/pieces 清單。")
+                errors.append(f"任务 ({jid})：clip 目标 {clip!r} 不存在于 jobs/pieces 列表中。")
 
     return cfg, errors
 
@@ -313,7 +313,7 @@ def _filter_jobs(jobs: Sequence[Dict[str, Any]], only_csv: Optional[str]) -> Lis
     known = {j["id"] for j in jobs}
     unknown = [x for x in wanted if x not in known]
     if unknown:
-        raise ValueError(f"--only 指定咗唔存在嘅 id：{', '.join(unknown)}")
+        raise ValueError(f"--only 指定了不存在的 id：{', '.join(unknown)}")
     wanted_set = set(wanted)
     return [j for j in jobs if j["id"] in wanted_set]
 
@@ -326,7 +326,7 @@ def _filter_jobs(jobs: Sequence[Dict[str, Any]], only_csv: Optional[str]) -> Lis
 def run_plan(jobs_path: Path, no_source: bool = False) -> Tuple[bool, List[str]]:
     cfg, errors = validate_jobs_config(jobs_path, allow_missing_source=no_source)
     if errors or cfg is None:
-        print(f"[plan] 檢查失敗（{jobs_path}），共 {len(errors)} 項錯誤：", file=sys.stderr)
+        print(f"[plan] 检查失败（{jobs_path}），共 {len(errors)} 项错误：", file=sys.stderr)
         for i, err in enumerate(errors, start=1):
             print(f"  {i}. {err}", file=sys.stderr)
         return False, errors
@@ -335,22 +335,22 @@ def run_plan(jobs_path: Path, no_source: bool = False) -> Tuple[bool, List[str]]
     resolution = str(cfg.get("resolution", "2K")).upper()
     scale = cfg.get("canvas_scale", 1)
 
-    print(f"[plan] 檢查通過：{cfg.get('title') or jobs_path.name}")
-    print(f"  原圖：{cfg.get('source')}（{'已略過檔案檢查' if no_source else '存在'}）｜縮放：{scale}x")
-    print(f"  裁圖解像度：{resolution}｜群組：{len(cfg['groups'])} 個")
+    print(f"[plan] 检查通过：{cfg.get('title') or jobs_path.name}")
+    print(f"  原图：{cfg.get('source')}（{'已跳过文件检查' if no_source else '存在'}）｜缩放：{scale}x")
+    print(f"  裁图分辨率：{resolution}｜分组：{len(cfg['groups'])} 个")
     print("")
-    print(f"  {'順序':>4}  {'ID':<16}  {'名稱':<14}  {'群組':<12}  {'比例':<5}  {'Box':<24}  {'標記'}")
+    print(f"  {'顺序':>4}  {'ID':<16}  {'名称':<14}  {'分组':<12}  {'比例':<5}  {'Box':<24}  {'标记'}")
     print("  " + "-" * 90)
     for j in jobs_sorted:
         b = j["box"]
         box_s = f"[{b[0]:g},{b[1]:g},{b[2]:g},{b[3]:g}]"
-        mark_s = f"{len(j['mark'])} 區" if j.get("mark") else "-"
+        mark_s = f"{len(j['mark'])} 区" if j.get("mark") else "-"
         print(
             f"  {int(j.get('order', 0)):>4}  {j['id']:<16}  {j.get('name', ''):<14}  "
             f"{j['group']:<12}  {j['ratio']:<5}  {box_s:<24}  {mark_s}"
         )
     print("")
-    print(f"  總共需要生成 {len(jobs_sorted)} 張圖（裁圖解像度：{resolution}）。")
+    print(f"  总共需要生成 {len(jobs_sorted)} 张图（裁图分辨率：{resolution}）。")
     return True, []
 
 
@@ -360,7 +360,7 @@ def run_plan(jobs_path: Path, no_source: bool = False) -> Tuple[bool, List[str]]
 
 
 def _crop_source_for_job(src_rgba: Image.Image, box: Sequence[float]) -> Image.Image:
-    """從原圖裁切 box（允許超出原圖，超出位透明），再合成到純白底 RGB。"""
+    """从原图裁切 box（允许超出原图，超出部分保持透明），再合成到纯白底 RGB。"""
     x0, y0, x1, y1 = (int(round(float(v))) for v in box)
     bw, bh = x1 - x0, y1 - y0
     canvas = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
@@ -375,7 +375,7 @@ def _render_job_inputs(
     src_rgba: Image.Image,
     job: Dict[str, Any],
 ) -> Tuple[Image.Image, Optional[Image.Image], str]:
-    """依目前 jobs.json 產生單件工作的輸入圖、標記圖（可選）與完整提示詞。"""
+    """根据当前 jobs.json 生成单件任务的输入图、标记图（可选）与完整提示词。"""
     res_name = str(cfg.get("resolution", "2K")).upper()
     long_edge = RESOLUTION_LONG_EDGE[res_name]
     box = [float(v) for v in job["box"]]
@@ -415,7 +415,7 @@ def run_prepare(
 ) -> Dict[str, Any]:
     cfg, errors = validate_jobs_config(jobs_path, allow_missing_source=False)
     if errors or cfg is None:
-        raise ValueError("工作檔檢查失敗：\n  " + "\n  ".join(errors))
+        raise ValueError("工作文件检查失败：\n  " + "\n  ".join(errors))
 
     selected = _filter_jobs(cfg["jobs"], only)
     src_path = _resolve_rel(jobs_path.parent, cfg["source"])
@@ -463,12 +463,12 @@ def run_prepare(
 
 
 # ---------------------------------------------------------------------------
-# 子命令 3：place（ECC 對位 + 成片可見區判斷 + 2*scale RGB 過渡 + 完整保留 alpha）
+# 子命令 3：place（ECC 对位 + 成片可见区判断 + 2*scale RGB 过渡 + 完整保留 alpha）
 # ---------------------------------------------------------------------------
 
 
 def _resize_premul_float(rgba: np.ndarray, target_w: int, target_h: int) -> np.ndarray:
-    """在預乘空間縮放 float32 RGBA [0..255]，回傳預乘 RGBA float32。"""
+    """在预乘空间缩放 float32 RGBA [0..255]，返回预乘 RGBA float32。"""
     pm = rgba.astype(np.float32).copy()
     pm[..., :3] *= pm[..., 3:4] / 255.0
     if pm.shape[1] == target_w and pm.shape[0] == target_h:
@@ -487,7 +487,7 @@ def _unpremul_float(pm: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
 
 
 def _extract_region(full: np.ndarray, bx0: int, by0: int, bx1: int, by1: int) -> Tuple[np.ndarray, np.ndarray]:
-    """從全畫布擷取 [bx0:bx1, by0:by1]，超出範圍補 0 並回傳 in_bounds 遮罩。"""
+    """从全画布截取 [bx0:bx1, by0:by1]，超出范围补 0 并返回 in_bounds 遮罩。"""
     H, W = full.shape[:2]
     bw, bh = bx1 - bx0, by1 - by0
     shape = (bh, bw) + full.shape[2:]
@@ -510,13 +510,13 @@ def _ecc_align_layer(
     scale: float,
     transparent: bool,
 ) -> Tuple[np.ndarray, float, float, bool, Optional[str]]:
-    """以原圖可見像素做 ECC 仿射對位（先平移粗對位、再 MOTION_AFFINE 精修）。"""
+    """以原图可见像素进行 ECC 仿射对位（先平移粗对位，再 MOTION_AFFINE 精修）。"""
     bh, bw = orig_crop.shape[:2]
     gen_rgb, gen_a = _unpremul_float(gen_pm)
 
     fg_mask = (gen_a > 100.0) & in_bounds & unclaimed_crop
     if int(fg_mask.sum()) < 25:
-        return gen_pm, 0.0, 0.0, False, "可見對位像素不足（<25 px），保持原位"
+        return gen_pm, 0.0, 0.0, False, "可见对位像素不足（<25 px），保持原位"
 
     dil_r = max(6, int(round(8 * scale)))
     k_dil = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * dil_r + 1, 2 * dil_r + 1))
@@ -529,9 +529,9 @@ def _ecc_align_layer(
 
     ecc_mask = (fg_dilated & in_bounds & unclaimed_safe).astype(np.uint8) * 255
     if int(cv2.countNonZero(ecc_mask)) < 40:
-        return gen_pm, 0.0, 0.0, False, "有效 ECC 遮罩過細，保持原位"
+        return gen_pm, 0.0, 0.0, False, "有效 ECC 遮罩过小，保持原位"
 
-    # 透明背景填補：取遠離生成物體邊緣的外圍原圖背景中位色，避免偏移造成原圖重影邊
+    # 透明背景填补：取远离生成物体边缘的外围原图背景中位色，避免偏移造成原图重影边
     a01 = (gen_a / 255.0)[..., None]
     if transparent:
         outer_r = max(14, int(round(16 * scale)))
@@ -554,7 +554,7 @@ def _ecc_align_layer(
         g_gray = cv2.GaussianBlur(comp_gen[..., best_c].astype(np.float32), (0, 0), 1.0)
 
     if float(t_gray[ecc_mask > 0].std()) < 0.5 or float(g_gray[ecc_mask > 0].std()) < 0.5:
-        return gen_pm, 0.0, 0.0, False, "原圖或生成圖於對位區域缺乏紋理／邊緣，保持原位"
+        return gen_pm, 0.0, 0.0, False, "原图或生成图在对位区域缺乏纹理／边缘，保持原位"
 
     criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 300, 1e-7)
 
@@ -605,13 +605,13 @@ def _ecc_align_layer(
     elif cc_a >= 0.0:
         warp, cc = warp_a, float(cc_a)
     else:
-        return gen_pm, -1.0, 0.0, False, "ECC 未收斂，保持原位"
+        return gen_pm, -1.0, 0.0, False, "ECC 未收敛，保持原位"
 
     max_shift = _max_shift(warp)
     if cc < 0.6:
-        return gen_pm, float(cc), max_shift, False, f"ECC 相關度 {cc:.3f} < 0.6，唔信對位結果，保持原位"
+        return gen_pm, float(cc), max_shift, False, f"ECC 相关度 {cc:.3f} < 0.6，不采信对位结果，保持原位"
     if max_shift > 6.0:
-        return gen_pm, float(cc), max_shift, False, f"ECC 位移 {max_shift:.2f} px > 6 px，唔信對位結果，保持原位"
+        return gen_pm, float(cc), max_shift, False, f"ECC 位移 {max_shift:.2f} px > 6 px，不采信对位结果，保持原位"
 
     border_mode = cv2.BORDER_CONSTANT if transparent else cv2.BORDER_REPLICATE
     warped_pm = cv2.warpAffine(
@@ -633,17 +633,17 @@ def _refine_vis_mask(
     opaque_mask: np.ndarray,
     scale: float,
 ) -> Tuple[np.ndarray, Optional[int]]:
-    """將逐粒可見判斷整理成連續成片區域：
+    """将逐像素可见判断整理为连续成片区域：
 
-    1. 去除面積 < 40 * scale² 的可見孤島；
-    2. 填補面積 < 40 * scale² 的不可見小窿，但已被前面圖層認領（~unclaimed_crop）的像素絕不填補；
-    3. 再次確認無小於門檻的孤島，回傳 (vis_mask, 最小孤島面積或 None)。
+    1. 去除面积 < 40 * scale² 的可见孤岛；
+    2. 填补面积 < 40 * scale² 的不可见小洞，但已被前面图层认领（~unclaimed_crop）的像素绝不填补；
+    3. 再次确认无小于阈值的孤岛，返回 (vis_mask, 最小孤岛面积或 None)。
     """
     min_area = max(1, int(round(40.0 * scale * scale)))
     if not raw_vis.any():
         return np.zeros_like(raw_vis, dtype=bool), None
 
-    # 1. 移除細過 min_area 嘅可見孤島
+    # 1. 移除小于 min_area 的可见孤岛
     n_pos, labels_pos, stats_pos, _ = cv2.connectedComponentsWithStats(
         raw_vis.astype(np.uint8), connectivity=8
     )
@@ -655,7 +655,7 @@ def _refine_vis_mask(
     if not vis.any():
         return vis, None
 
-    # 2. 填補細過 min_area 嘅不可見窿，但絕不覆蓋 claimed（前面圖層）像素
+    # 2. 填补小于 min_area 的不可见孔洞，但绝不覆盖 claimed（前面图层）像素
     n_neg, labels_neg, stats_neg, _ = cv2.connectedComponentsWithStats(
         (~vis).astype(np.uint8), connectivity=8
     )
@@ -664,7 +664,7 @@ def _refine_vis_mask(
         if int(stats_neg[idx, cv2.CC_STAT_AREA]) < min_area:
             vis[(labels_neg == idx) & allowed_fill] = True
 
-    # 3. 最後確認並統計最小可見連通塊面積
+    # 3. 最后确认并统计最小可见连通区域面积
     n_fin, labels_fin, stats_fin, _ = cv2.connectedComponentsWithStats(
         vis.astype(np.uint8), connectivity=8
     )
@@ -687,7 +687,7 @@ def _blend_interior_seam_rgb(
     unclaimed_crop: np.ndarray,
     scale: float,
 ) -> np.ndarray:
-    """只在原圖與生成圖兩邊皆不透明的內部交界以約 2*scale 像素做 RGB 過渡，完全不碰 alpha。"""
+    """只在原图与生成图两边皆不透明的内部交界以约 2*scale 像素做 RGB 过渡，完全不修改 alpha。"""
     blend_w = vis_mask.astype(np.float32)
     gen_opaque = (~vis_mask) & opaque_mask
     if not vis_mask.any() or not gen_opaque.any():
@@ -701,7 +701,7 @@ def _blend_interior_seam_rgb(
     near_vis = cv2.dilate(vis_mask.astype(np.uint8), kern) > 0
     near_gen = cv2.dilate(gen_opaque.astype(np.uint8), kern) > 0
 
-    # 僅限未認領且兩邊皆不透明的交界帶做顏色過渡；claimed（前層遮擋區）嚴格保持 0 避免滲入前層顏色
+    # 仅限未认领且两边皆不透明的交界带做颜色过渡；claimed（前层遮挡区）严格保持 0 避免渗入前层颜色
     seam_zone = near_vis & near_gen & opaque_mask & in_bounds & unclaimed_crop
     final_w = np.where(seam_zone, soft_w, blend_w)
     return orig_crop * final_w[..., None] + gen_rgb_corr * (1.0 - final_w[..., None])
@@ -714,7 +714,7 @@ def _low_freq_color_match(
     vis_mask: np.ndarray,
     scale: float,
 ) -> np.ndarray:
-    """只校正大範圍光暗與低頻色偏，保留生成圖原有的銳利線條與筆觸。"""
+    """只校正大范围明暗与低频色偏，保留生成图原有的锐利线条与笔触。"""
     k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
     reliable = cv2.erode((vis_mask & (gen_a > 240.0)).astype(np.uint8), k3) > 0
     if int(reliable.sum()) < 16:
@@ -766,7 +766,7 @@ def _split_layer_into_pieces(
     pieces_cfg: Dict[str, Any],
     out_dir: Path,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """將單件還原圖按 alpha > 8 嘅 8 向相連區域（支援 gap 合併、min_area、names/ids、sort）拆成多層。"""
+    """将单件还原图按 alpha > 8 的 8 邻域连通区域（支持 gap 合并、min_area、names/ids、sort）拆成多层。"""
     jid = job["id"]
     jname = job.get("name", jid)
     blend = str(job.get("blend", "normal"))
@@ -784,8 +784,8 @@ def _split_layer_into_pieces(
     if not fg.any():
         if p_names or p_ids:
             target_n = len(p_names or p_ids)
-            raise ValueError(f"工作「{jname}」({jid})：pieces 指定拆成 {target_n} 件，但圖內搵唔到任何 alpha>8 區域（0 件）。")
-        warnings.append(f"工作「{jname}」({jid})：pieces 拆件時搵唔到任何 alpha>8 區域。")
+            raise ValueError(f"任务“{jname}”({jid})：pieces 指定拆成 {target_n} 件，但图中找不到任何 alpha>8 区域（0 件）。")
+        warnings.append(f"任务“{jname}”({jid})：pieces 拆件时找不到任何 alpha>8 区域。")
         return [], warnings
 
     if gap_u > 0.0:
@@ -818,13 +818,13 @@ def _split_layer_into_pieces(
     if fixed_n is not None:
         if len(comps) < fixed_n:
             details = "、".join(
-                f"#{i + 1} 中心({c['cx_u']:.1f},{c['cy_u']:.1f}) 面積{c['area_px'] / (scale * scale):.1f}"
+                f"#{i + 1} 中心({c['cx_u']:.1f},{c['cy_u']:.1f}) 面积{c['area_px'] / (scale * scale):.1f}"
                 for i, c in enumerate(sorted(comps, key=lambda z: (z["cx_u"], z["cy_u"])))
             )
             raise ValueError(
-                f"工作「{jname}」({jid})：pieces 指定要拆成 {fixed_n} 件，但只搵到 {len(comps)} 件（{details or '無'}）。"
+                f"任务“{jname}”({jid})：pieces 指定拆成 {fixed_n} 件，但只找到 {len(comps)} 件（{details or '无'}）。"
             )
-        # 選面積最大的 fixed_n 件為主體，其餘多出嚟嘅細件併入最近嗰件
+        # 选取面积最大的 fixed_n 件为主体，其余多出的小块并入最近的主件
         comps_by_area = sorted(comps, key=lambda c: -c["area_px"])
         main_comps = comps_by_area[:fixed_n]
         extra_comps = comps_by_area[fixed_n:]
@@ -843,15 +843,15 @@ def _split_layer_into_pieces(
         dropped = [c for c in comps if c["area_px"] < min_area_px]
         if dropped:
             sample = "、".join(
-                f"({d['cx_u']:.1f},{d['cy_u']:.1f} 面積{d['area_px'] / (scale * scale):.1f})"
+                f"({d['cx_u']:.1f},{d['cy_u']:.1f} 面积{d['area_px'] / (scale * scale):.1f})"
                 for d in dropped[:5]
             )
-            more = f" 等共 {len(dropped)} 塊" if len(dropped) > 5 else f"（共 {len(dropped)} 塊）"
+            more = f" 等共 {len(dropped)} 块" if len(dropped) > 5 else f"（共 {len(dropped)} 块）"
             warnings.append(
-                f"工作「{jname}」({jid})：丟走細過 min_area({min_area_u:g}) 嘅碎件：{sample}{more}。"
+                f"任务“{jname}”({jid})：丢弃小于 min_area({min_area_u:g}) 的碎件：{sample}{more}。"
             )
 
-    # 處理極少數 alpha==8 邊緣像素（如有）：貼近某件就併入該件，孤立的列為警告丟走
+    # 处理极少数 alpha==8 边缘像素（如有）：紧邻某件则并入该件，孤立像素作为警告丢弃
     edge_a8 = (alpha_u8 > 0) & (alpha_u8 <= 8)
     if edge_a8.any() and main_comps:
         dist_maps = [
@@ -869,10 +869,10 @@ def _split_layer_into_pieces(
                 dropped_a8 += 1
         if dropped_a8 > 0:
             warnings.append(
-                f"工作「{jname}」({jid})：丟走 {dropped_a8} 粒孤立 alpha=8 塵點。"
+                f"任务“{jname}”({jid})：丢弃 {dropped_a8} 个孤立 alpha=8 噪点。"
             )
 
-    # 併完後重算每件質心與面積並排序
+    # 合并后重算每件质心与面积并排序
     for c in main_comps:
         ys, xs = np.nonzero(c["mask"])
         c["area_px"] = int(c["mask"].sum())
@@ -941,7 +941,7 @@ def _split_layer_into_pieces(
 
 
 def _find_generated_image(gen_dir: Path, job_id: str) -> Optional[Path]:
-    """喺 gen/ 搵對應部件結果圖，支援 .png 同 .webp（優先 .png）。"""
+    """在 gen/ 中查找对应部件的结果图，支持 .png 与 .webp（优先 .png）。"""
     for ext in (".png", ".webp"):
         cand = gen_dir / f"{job_id}{ext}"
         if cand.is_file():
@@ -950,17 +950,17 @@ def _find_generated_image(gen_dir: Path, job_id: str) -> Optional[Path]:
 
 
 def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
-    """對位生成圖、成片還原原圖可見像素、輸出 layer-pack/1 圖層包與 compare.png。
+    """对位生成图、成片还原原图可见像素、输出 layer-pack/1 图层包与 compare.png。
 
-    可見像素歸屬假設：
-    - 依 order 由最前到最後掃描；hidden=True 的層不參與原圖可見像素認領；
-    - 先以原圖內、未被前層認領、對位後 alpha > 140 且色差 < 48 取候選像素，
-      再以連通塊過濾移除 < 40*scale² 的孤島並填補 < 40*scale² 的非前層小窿，避免逐粒雜色；
-    - 僅於兩邊皆不透明的內部交界作約 2*scale 像素 RGB 過渡；alpha 逐粒沿用對位清塵後的生成圖，絕不改動。
+    可见像素归属假设：
+    - 按 order 由最前到最后扫描；hidden=True 的层不参与原图可见像素认领；
+    - 先以原图内、未被前层认领、对位后 alpha > 140 且色差 < 48 取候选像素，
+      再以连通区域过滤移除 < 40*scale² 的孤岛并填补 < 40*scale² 的非前层小洞，避免逐像素杂色；
+    - 仅在两边皆不透明的内部交界作约 2*scale 像素 RGB 过渡；alpha 逐像素沿用对位去噪后的生成图，绝不改动。
     """
     cfg, errors = validate_jobs_config(jobs_path, allow_missing_source=False)
     if errors or cfg is None:
-        raise ValueError("工作檔檢查失敗：\n  " + "\n  ".join(errors))
+        raise ValueError("工作文件检查失败：\n  " + "\n  ".join(errors))
 
     src_path = _resolve_rel(jobs_path.parent, cfg["source"])
     src_im = Image.open(src_path).convert("RGB")
@@ -988,7 +988,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             gen_files[job["id"]] = gp
 
     if missing_jobs:
-        lines = [f"缺少 {len(missing_jobs)} 張生成圖，請將結果存入 {gen_dir}："]
+        lines = [f"缺少 {len(missing_jobs)} 张生成图，请将结果存入 {gen_dir}："]
         for job in missing_jobs:
             jid = job["id"]
             jname = job.get("name", jid)
@@ -1018,7 +1018,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
         transparent = bool(job.get("transparent", True))
         if transparent and not np.any(gen_raw_u8[..., 3] < 255):
             warnings.append(
-                f"圖層「{jname}」({jid})：圖片完全冇透明像素（可能生圖工具冇去背景），請確認是否需要透明背景。"
+                f"图层“{jname}”({jid})：图片完全没有透明像素（可能生图工具未去背景），请确认是否需要透明背景。"
             )
 
         gen_h, gen_w = gen_raw_u8.shape[:2]
@@ -1026,7 +1026,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             rel_ratio_diff = abs((gen_w / float(gen_h)) / (bw / float(bh)) - 1.0)
             if rel_ratio_diff > 0.03:
                 warnings.append(
-                    f"圖層「{jname}」({jid})：生成圖比例 {gen_w}x{gen_h} 與裁圖框 {bw}x{bh} 相差 {rel_ratio_diff * 100:.1f}%。"
+                    f"图层“{jname}”({jid})：生成图比例 {gen_w}x{gen_h} 与裁图框 {bw}x{bh} 相差 {rel_ratio_diff * 100:.1f}%。"
                 )
 
         gen_raw = gen_raw_u8.astype(np.float32)
@@ -1044,11 +1044,11 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             transparent=transparent,
         )
         if warn_msg:
-            warnings.append(f"圖層「{jname}」({jid})：{warn_msg}")
+            warnings.append(f"图层“{jname}”({jid})：{warn_msg}")
 
         gen_rgb, gen_a = _unpremul_float(aligned_pm)
 
-        # 淨係清走 alpha < 8 嘅塵粒，之後 alpha 一粒都唔改
+        # 仅清除 alpha < 8 的噪点，之后绝不修改任何像素的 alpha
         gen_a = np.where(gen_a < 8.0, 0.0, gen_a)
         gen_rgb[gen_a == 0.0] = 0.0
         alpha_u8 = np.clip(np.round(gen_a), 0, 255).astype(np.uint8)
@@ -1121,7 +1121,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             warnings.extend(piece_warnings)
             alpha_exact = True
         else:
-            # 裁去純透明外框
+            # 裁去纯透明外框
             nz = alpha_u8 > 0
             if nz.any():
                 ys = np.flatnonzero(nz.any(axis=1))
@@ -1222,22 +1222,22 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="split_job.py",
-        description="第一步「拆分」工具：plan（檢查）／prepare（裁圖與提示詞）／place（對位與圖層包）",
+        description="第一步“拆分”工具：plan（检查）／prepare（裁图与提示词）／place（对位与图层包）",
     )
     sub = parser.add_subparsers(dest="subcmd", required=True)
 
-    p_plan = sub.add_parser("plan", help="檢查 split_jobs.json 格式並列出部件表與要生成的張數")
-    p_plan.add_argument("jobs_json", help="split_jobs.json 路徑")
-    p_plan.add_argument("--no-source", action="store_true", help="容許原圖檔案暫時不存在")
+    p_plan = sub.add_parser("plan", help="检查 split_jobs.json 格式并列出部件表与要生成的张数")
+    p_plan.add_argument("jobs_json", help="split_jobs.json 路径")
+    p_plan.add_argument("--no-source", action="store_true", help="允许原图文件暂时不存在")
 
-    p_prep = sub.add_parser("prepare", help="裁出白底輸入圖、紅色標記圖與完整提示詞")
-    p_prep.add_argument("jobs_json", help="split_jobs.json 路徑")
-    p_prep.add_argument("--out", required=True, help="輸出工作目錄（會寫入 <dir>/in/）")
-    p_prep.add_argument("--only", default=None, help="只處理指定 id（以逗號分隔）")
+    p_prep = sub.add_parser("prepare", help="裁出白底输入图、红色标记图与完整提示词")
+    p_prep.add_argument("jobs_json", help="split_jobs.json 路径")
+    p_prep.add_argument("--out", required=True, help="输出工作目录（会写入 <dir>/in/）")
+    p_prep.add_argument("--only", default=None, help="只处理指定 id（以逗号分隔）")
 
-    p_place = sub.add_parser("place", help="將生成圖 ECC 對位並還原原圖可見像素，輸出 layer-pack/1 與 compare.png")
-    p_place.add_argument("jobs_json", help="split_jobs.json 路徑")
-    p_place.add_argument("--out", required=True, help="工作目錄（讀 gen/<id>.png 或 .webp，輸出 layers.json、layers/、compare.png）")
+    p_place = sub.add_parser("place", help="将生成图 ECC 对位并还原原图可见像素，输出 layer-pack/1 与 compare.png")
+    p_place.add_argument("jobs_json", help="split_jobs.json 路径")
+    p_place.add_argument("--out", required=True, help="工作目录（读取 gen/<id>.png 或 .webp，输出 layers.json、layers/、compare.png）")
 
     return parser
 
@@ -1252,23 +1252,23 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         if args.subcmd == "prepare":
             res = run_prepare(Path(args.jobs_json), Path(args.out), only=args.only)
-            print(f"[prepare] 完成：共處理 {res['count']} 件工作")
-            print(f"  輸入圖資料夾：{res['out_dir']}")
-            print(f"  提示詞檔案：{res['out_dir']}/*.txt")
-            print(f"  請用任意生圖工具生成透明背景圖，將結果存入：{res['gen_dir']}/<id>.png（或 .webp）")
+            print(f"[prepare] 完成：共处理 {res['count']} 项任务")
+            print(f"  输入图文件夹：{res['out_dir']}")
+            print(f"  提示词文件：{res['out_dir']}/*.txt")
+            print(f"  请使用任意生图工具生成透明背景图，将结果存入：{res['gen_dir']}/<id>.png（或 .webp）")
             for item in res["items"]:
-                mark_note = f" ＋ 標記圖 {Path(item['mark']).name}" if item["mark"] else ""
+                mark_note = f" ＋ 标记图 {Path(item['mark']).name}" if item["mark"] else ""
                 print(
-                    f"  - {item['id']:<16} 輸入：{Path(item['image']).name}{mark_note}｜"
-                    f"提示詞：{Path(item['prompt']).name} → 存做：gen/{item['id']}.png（或 .webp）"
+                    f"  - {item['id']:<16} 输入：{Path(item['image']).name}{mark_note}｜"
+                    f"提示词：{Path(item['prompt']).name} → 保存为：gen/{item['id']}.png（或 .webp）"
                 )
             return 0
 
         if args.subcmd == "place":
             res = run_place(Path(args.jobs_json), Path(args.out))
-            print(f"[place] 完成：{res['pack_dir']}（共 {res['layers_count']} 層）")
+            print(f"[place] 完成：{res['pack_dir']}（共 {res['layers_count']} 层）")
             for jid, info in res["per_layer"].items():
-                status = "已對位" if info["aligned"] else "保持原位"
+                status = "已对位" if info["aligned"] else "保持原位"
                 print(
                     f"  - {jid:<16} ecc={info['ecc']:.4f}  位移={info['shift_px']:.2f}px  "
                     f"露出={info['visible'] * 100:5.1f}%  [{status}]"
@@ -1276,15 +1276,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             for w in res["warnings"]:
                 print(f"  [警告] {w}")
             print(
-                f"  疊合還原誤差：平均差 {res['mean_diff']:.4f}/255、p99 {res['p99_diff']:.2f}/255、"
+                f"  叠合还原误差：平均差 {res['mean_diff']:.4f}/255、p99 {res['p99_diff']:.2f}/255、"
                 f"最大 {res['max_diff']:.1f}/255"
             )
-            print(f"  對比圖已儲存：{res['compare']}")
+            print(f"  对比图已保存：{res['compare']}")
             return 0
 
         return 1
     except Exception as exc:
-        print(f"[錯誤] {exc}", file=sys.stderr)
+        print(f"[错误] {exc}", file=sys.stderr)
         return 1
 
 

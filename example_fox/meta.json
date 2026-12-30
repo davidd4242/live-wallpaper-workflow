@@ -2,27 +2,27 @@
  "title": "狐耳角色",
  "groups": [
   {
-   "name": "臉同眼",
+   "name": "脸和眼睛",
    "character": true
   },
   {
-   "name": "頭髮",
+   "name": "头发",
    "character": true
   },
   {
-   "name": "耳仔同鈴鐺",
+   "name": "耳朵和铃铛",
    "character": true
   },
   {
-   "name": "衣服同胸前飾物",
+   "name": "衣服和胸前饰物",
    "character": true
   },
   {
-   "name": "手腳",
+   "name": "四肢",
    "character": true
   },
   {
-   "name": "環境光",
+   "name": "环境光",
    "character": false
   },
   {
@@ -34,7 +34,7 @@
    "character": false
   },
   {
-   "name": "遠景",
+   "name": "远景",
    "character": false
   }
  ],
@@ -46,7 +46,7 @@
    ],
    "visible": 0.28,
    "drawings": [],
-   "group": "遠景"
+   "group": "远景"
   },
   "meteors": {
    "made": [
@@ -56,7 +56,7 @@
    "drawings": [
     "light"
    ],
-   "group": "遠景"
+   "group": "远景"
   },
   "stars": {
    "made": [
@@ -65,7 +65,7 @@
    ],
    "visible": 0.81,
    "drawings": [],
-   "group": "遠景"
+   "group": "远景"
   },
   "star_glow": {
    "made": [
@@ -75,7 +75,7 @@
    "drawings": [
     "light"
    ],
-   "group": "遠景"
+   "group": "远景"
   },
   "star_big": {
    "made": [
@@ -85,7 +85,7 @@
    "drawings": [
     "light"
    ],
-   "group": "遠景"
+   "group": "远景"
   },
   "cloud_l": {
    "made": [
@@ -94,7 +94,7 @@
    ],
    "visible": 0.25,
    "drawings": [],
-   "group": "遠景",
+   "group": "远景",
    "motion": {
     "type": "float",
     "dx": 14,
@@ -110,7 +110,7 @@
    ],
    "visible": 0.19,
    "drawings": [],
-   "group": "遠景",
+   "group": "远景",
    "motion": {
     "type": "float",
     "dx": 18,
@@ -126,7 +126,7 @@
    ],
    "visible": 0.19,
    "drawings": [],
-   "group": "遠景"
+   "group": "远景"
   },
   "tree_r": {
    "made": [
@@ -135,7 +135,7 @@
    ],
    "visible": 0.55,
    "drawings": [],
-   "group": "遠景"
+   "group": "远景"
   },
   "leaf1": {
    "made": [
@@ -202,7 +202,7 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   },
   "haze": {
    "made": [
@@ -212,7 +212,7 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   },
   "field_b": {
    "made": [
@@ -221,7 +221,7 @@
    ],
    "visible": 0.21,
    "drawings": [],
-   "group": "遠景"
+   "group": "远景"
   },
   "petal1": {
    "made": [
@@ -665,7 +665,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -692,7 +692,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -719,7 +719,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "tassel_l": {
    "made": [
@@ -728,7 +728,7 @@
    ],
    "visible": 0.99,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "chain",
     "root": [
@@ -755,7 +755,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -779,7 +779,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -806,7 +806,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -830,7 +830,7 @@
    ],
    "visible": 0.57,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -854,7 +854,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "chain",
     "root": [
@@ -878,7 +878,7 @@
    ],
    "visible": 0.47,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "rotate",
     "pivot": [
@@ -897,7 +897,7 @@
    ],
    "visible": 0.74,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "rotate",
     "pivot": [
@@ -916,7 +916,7 @@
    ],
    "visible": 0.97,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "rotate",
     "pivot": [
@@ -935,7 +935,7 @@
    ],
    "visible": 0.95,
    "drawings": [],
-   "group": "耳仔同鈴鐺",
+   "group": "耳朵和铃铛",
    "motion": {
     "type": "rotate",
     "pivot": [
@@ -957,7 +957,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "skirt_b": {
    "made": [
@@ -969,7 +969,7 @@
    "drawings": [
     "skirt"
    ],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "torso": {
    "made": [
@@ -981,7 +981,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "衣服同胸前飾物",
+   "group": "衣服和胸前饰物",
    "motion": {
     "type": "breathe",
     "pivot": [
@@ -1004,7 +1004,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "arm_r": {
    "made": [
@@ -1016,7 +1016,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "hand_r": {
    "made": [
@@ -1025,7 +1025,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "apron": {
    "made": [
@@ -1038,7 +1038,7 @@
    "drawings": [
     "skirt"
    ],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "hem": {
    "made": [
@@ -1048,7 +1048,7 @@
    ],
    "visible": 0.56,
    "drawings": [],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "leg_b": {
    "made": [
@@ -1060,7 +1060,7 @@
    "drawings": [
     "legs"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "leg_shade_b": {
    "made": [
@@ -1070,7 +1070,7 @@
    "drawings": [
     "legs"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "ring_b": {
    "made": [
@@ -1079,7 +1079,7 @@
    ],
    "visible": 0.03,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "leg_a": {
    "made": [
@@ -1091,7 +1091,7 @@
    "drawings": [
     "legs"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "leg_shade_a": {
    "made": [
@@ -1101,7 +1101,7 @@
    "drawings": [
     "legs"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "ank_shadow": {
    "made": [
@@ -1111,7 +1111,7 @@
    "drawings": [
     "legs"
    ],
-   "group": "手腳"
+   "group": "四肢"
   },
   "apron_f": {
    "made": [
@@ -1123,7 +1123,7 @@
    "drawings": [
     "skirt"
    ],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "ring_f": {
    "made": [
@@ -1132,7 +1132,7 @@
    ],
    "visible": 0.73,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "abell1": {
    "made": [
@@ -1141,7 +1141,7 @@
    ],
    "visible": 0.55,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "abell2": {
    "made": [
@@ -1150,7 +1150,7 @@
    ],
    "visible": 0.75,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "abell3": {
    "made": [
@@ -1159,7 +1159,7 @@
    ],
    "visible": 0.47,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "abell4": {
    "made": [
@@ -1168,7 +1168,7 @@
    ],
    "visible": 0.82,
    "drawings": [],
-   "group": "手腳"
+   "group": "四肢"
   },
   "chain_n": {
    "made": [
@@ -1177,7 +1177,7 @@
    ],
    "visible": 0.91,
    "drawings": [],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "ribbon_l": {
    "made": [
@@ -1189,7 +1189,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "衣服同胸前飾物",
+   "group": "衣服和胸前饰物",
    "motion": {
     "type": "chain",
     "root": [
@@ -1216,7 +1216,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "衣服同胸前飾物",
+   "group": "衣服和胸前饰物",
    "motion": {
     "type": "chain",
     "root": [
@@ -1240,7 +1240,7 @@
    ],
    "visible": 0.99,
    "drawings": [],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "bow": {
    "made": [
@@ -1251,7 +1251,7 @@
    "drawings": [
     "clothes"
    ],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "bell_c": {
    "made": [
@@ -1260,7 +1260,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "衣服同胸前飾物"
+   "group": "衣服和胸前饰物"
   },
   "face": {
    "made": [
@@ -1272,7 +1272,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "shadow": {
    "made": [
@@ -1282,7 +1282,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "crease_l": {
    "made": [
@@ -1293,7 +1293,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "crease_r": {
    "made": [
@@ -1304,7 +1304,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eye_white_l": {
    "made": [
@@ -1313,7 +1313,7 @@
    ],
    "visible": 0.16,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eye_white_r": {
    "made": [
@@ -1322,7 +1322,7 @@
    ],
    "visible": 0.13,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eye_shade_l": {
    "made": [
@@ -1330,7 +1330,7 @@
    ],
    "visible": 0.0,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eye_shade_r": {
    "made": [
@@ -1338,7 +1338,7 @@
    ],
    "visible": 0.0,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "iris_l": {
    "made": [
@@ -1347,7 +1347,7 @@
    ],
    "visible": 0.53,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "iris_r": {
    "made": [
@@ -1356,7 +1356,7 @@
    ],
    "visible": 0.59,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "hl_l": {
    "made": [
@@ -1364,7 +1364,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "hl_r": {
    "made": [
@@ -1372,7 +1372,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eyebag_l": {
    "made": [
@@ -1381,7 +1381,7 @@
    ],
    "visible": 0.91,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "eyebag_r": {
    "made": [
@@ -1390,7 +1390,7 @@
    ],
    "visible": 0.93,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "lash_l": {
    "made": [
@@ -1399,7 +1399,7 @@
    ],
    "visible": 0.93,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "lash_r": {
    "made": [
@@ -1408,7 +1408,7 @@
    ],
    "visible": 0.95,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "mouth": {
    "made": [
@@ -1417,7 +1417,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "crown": {
    "made": [
@@ -1428,7 +1428,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "side_l1": {
    "made": [
@@ -1440,7 +1440,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "side_l2": {
    "made": [
@@ -1449,7 +1449,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -1476,7 +1476,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "side_r3": {
    "made": [
@@ -1485,7 +1485,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -1509,7 +1509,7 @@
    ],
    "visible": 1,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -1535,7 +1535,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "bang_r": {
    "made": [
@@ -1546,7 +1546,7 @@
    "drawings": [
     "hair"
    ],
-   "group": "頭髮"
+   "group": "头发"
   },
   "bang_m": {
    "made": [
@@ -1555,7 +1555,7 @@
    ],
    "visible": 0.99,
    "drawings": [],
-   "group": "頭髮",
+   "group": "头发",
    "motion": {
     "type": "chain",
     "root": [
@@ -1582,7 +1582,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "brow_r": {
    "made": [
@@ -1594,7 +1594,7 @@
    "drawings": [
     "face"
    ],
-   "group": "臉同眼"
+   "group": "脸和眼睛"
   },
   "field_f": {
    "made": [
@@ -2095,7 +2095,7 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   },
   "flare_shoulder": {
    "made": [
@@ -2105,7 +2105,7 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   },
   "flare_sky": {
    "made": [
@@ -2115,7 +2115,7 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   },
   "flare_ring": {
    "made": [
@@ -2125,13 +2125,13 @@
    "drawings": [
     "light"
    ],
-   "group": "環境光"
+   "group": "环境光"
   }
  },
  "drawings": [
   {
    "id": "all",
-   "title": "全部補畫",
+   "title": "全部补画",
    "file": "pack/drawings/all.nibl",
    "layers": [
     "ank_shadow",
@@ -2176,7 +2176,7 @@
   },
   {
    "id": "face",
-   "title": "臉、劉海陰影同眉毛",
+   "title": "脸、刘海阴影和眉毛",
    "file": "pack/drawings/face.nibl",
    "layers": [
     "brow_l",
@@ -2195,7 +2195,7 @@
   },
   {
    "id": "hair",
-   "title": "頭髮補畫",
+   "title": "头发补画",
    "file": "pack/drawings/hair.nibl",
    "layers": [
     "bang_l",
@@ -2218,7 +2218,7 @@
   },
   {
    "id": "clothes",
-   "title": "衫袖、上身同蝴蝶結",
+   "title": "衣袖、上身和蝴蝶结",
    "file": "pack/drawings/clothes.nibl",
    "layers": [
     "arm_r",
@@ -2238,7 +2238,7 @@
   },
   {
    "id": "skirt",
-   "title": "圍裙同裙擺",
+   "title": "围裙和裙摆",
    "file": "pack/drawings/skirt.nibl",
    "layers": [
     "apron",
@@ -2254,7 +2254,7 @@
   },
   {
    "id": "legs",
-   "title": "雙腳同陰影",
+   "title": "双腿和阴影",
    "file": "pack/drawings/legs.nibl",
    "layers": [
     "ank_shadow",
@@ -2272,7 +2272,7 @@
   },
   {
    "id": "light",
-   "title": "環境光、流星同大星",
+   "title": "环境光、流星和大星",
    "file": "pack/drawings/light.nibl",
    "layers": [
     "sun",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""wallpaper.py 單元與整合測試（使用小型合成圖層包，不依賴外部大檔）。"""
+"""wallpaper.py 单元与集成测试（使用小型合成图层包，不依赖外部大文件）。"""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def _save_rgba(path: Path, arr: np.ndarray) -> None:
 
 
 def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path:
-    """建立含 8 層、涵蓋五種 motion、剪貼、混合、隱藏與補畫檔的小型合成圖層包（320x180, ppu=1）。"""
+    """创建含 8 层、涵盖五种 motion、剪贴、混合、隐藏与补画文件的小型合成图层包（320x180, ppu=1）。"""
     w, h = 320, 180
     layers_dir = pack_dir / "layers"
     layers_dir.mkdir(parents=True, exist_ok=True)
@@ -51,12 +51,12 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
     bg[..., 3] = 255
     _save_rgba(layers_dir / "bg.png", bg)
 
-    # 2. 身體（breathe）
+    # 2. 身体（breathe）
     body = np.zeros((90, 70, 4), dtype=np.uint8)
     body[5:85, 5:65] = (230, 190, 175, 255)
     _save_rgba(layers_dir / "body.png", body)
 
-    # 3. 眼白底層（still，作為剪貼底層）
+    # 3. 眼白底层（still，作为剪贴底层）
     eye_im = Image.new("RGBA", (60, 40), (0, 0, 0, 0))
     ImageDraw.Draw(eye_im).ellipse((4, 4, 56, 36), fill=(250, 250, 255, 255))
     eye_im.save(layers_dir / "eye_base.png", format="PNG")
@@ -66,7 +66,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
     ImageDraw.Draw(iris_im).ellipse((6, 6, 34, 34), fill=(50, 90, 190, 255))
     iris_im.save(layers_dir / "iris.png", format="PNG")
 
-    # 5. 長髮（chain）
+    # 5. 长发（chain）
     hair = np.zeros((100, 44, 4), dtype=np.uint8)
     hair[4:96, 6:38] = (210, 130, 90, 255)
     _save_rgba(layers_dir / "hair.png", hair)
@@ -76,12 +76,12 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
     ear[4:42, 4:32] = (240, 200, 160, 255)
     _save_rgba(layers_dir / "ear.png", ear)
 
-    # 7. 飄落花瓣（fall）
+    # 7. 飘落花瓣（fall）
     petal = np.zeros((20, 20, 4), dtype=np.uint8)
     petal[3:17, 3:17] = (255, 160, 190, 255)
     _save_rgba(layers_dir / "petal.png", petal)
 
-    # 8. 光暈（screen，預設隱藏）
+    # 8. 光晕（screen，默认隐藏）
     glow = np.zeros((60, 60, 4), dtype=np.uint8)
     glow[10:50, 10:50] = (255, 240, 180, 180)
     _save_rgba(layers_dir / "glow.png", glow)
@@ -90,7 +90,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         {
             "id": "bg",
             "name": "背景",
-            "group": "場景",
+            "group": "场景",
             "file": "layers/bg.png",
             "x": 0,
             "y": 0,
@@ -121,7 +121,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         {
             "id": "eye_base",
             "name": "眼白",
-            "group": "臉同眼",
+            "group": "脸部与眼部",
             "file": "layers/eye_base.png",
             "x": 130,
             "y": 40,
@@ -136,7 +136,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         {
             "id": "iris",
             "name": "瞳孔",
-            "group": "臉同眼",
+            "group": "脸部与眼部",
             "file": "layers/iris.png",
             "x": 140,
             "y": 40,
@@ -151,7 +151,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         },
         {
             "id": "hair",
-            "name": "長髮",
+            "name": "长发",
             "group": "人物",
             "file": "layers/hair.png",
             "x": 85,
@@ -207,7 +207,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         },
         {
             "id": "glow",
-            "name": "光暈",
+            "name": "光晕",
             "group": "前景",
             "file": "layers/glow.png",
             "x": 240,
@@ -223,13 +223,13 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
     ]
 
     if include_warnings:
-        # 透明層 + 遠離主體雜點
+        # 透明层 + 远离主体噪点
         empty = np.zeros((20, 20, 4), dtype=np.uint8)
         _save_rgba(layers_dir / "empty.png", empty)
         layers.append(
             {
                 "id": "empty",
-                "name": "空白層",
+                "name": "空白层",
                 "group": "前景",
                 "file": "layers/empty.png",
                 "x": 0,
@@ -245,12 +245,12 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         )
         speck = np.zeros((160, 160, 4), dtype=np.uint8)
         speck[10:50, 10:50] = (200, 120, 80, 255)
-        speck[155:157, 155:157] = (200, 120, 80, 255)  # 遠離主體的 2x2 雜點
+        speck[155:157, 155:157] = (200, 120, 80, 255)  # 远离主体的 2x2 噪点
         _save_rgba(layers_dir / "speck.png", speck)
         layers.append(
             {
                 "id": "speck",
-                "name": "含雜點層",
+                "name": "含噪点层",
                 "group": "前景",
                 "file": "layers/speck.png",
                 "x": 10,
@@ -265,7 +265,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
             }
         )
 
-    # 建立測試用 .nibl 補畫檔
+    # 创建测试用 .nibl 补画文件
     drawings_dir = pack_dir / "drawings"
     drawings_dir.mkdir(parents=True, exist_ok=True)
     nibl_payload = b"NIBL-TEST-DATA-1234567890"
@@ -273,21 +273,21 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
 
     data = {
         "format": "layer-pack/1",
-        "title": "合成測試包",
+        "title": "合成测试包",
         "canvas": {"w": w, "h": h},
         "pixels_per_unit": 1,
         "original": "original.webp",
         "groups": [
-            {"name": "場景", "character": False},
+            {"name": "场景", "character": False},
             {"name": "人物", "character": True},
-            {"name": "臉同眼", "character": True},
+            {"name": "脸部与眼部", "character": True},
             {"name": "前景", "character": False},
         ],
         "layers": layers,
         "drawings": [
             {
                 "id": "body_patch",
-                "title": "身體補畫",
+                "title": "身体补画",
                 "file": "drawings/body_patch.nibl",
                 "layers": ["body"],
                 "box": [125, 70, 195, 160],
@@ -295,7 +295,7 @@ def _make_synthetic_pack(pack_dir: Path, include_warnings: bool = False) -> Path
         ],
     }
 
-    # 用合成結果當無損 original.webp，誤差必為 0
+    # 用合成结果作为无损 original.webp，误差必为 0
     comp = composite_pack(pack_dir, data, 1.0)
     Image.fromarray(comp, mode="RGB").save(pack_dir / "original.webp", format="WEBP", lossless=True)
 
@@ -321,29 +321,29 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertIsNotNone(res["diff"])
         self.assertLessEqual(res["diff"]["mean"], 0.01)
         self.assertTrue(Path(res["diff"]["diff_image"]).is_file())
-        # 應偵測到空白層與遠距雜點兩個警告，且仍維持 ok=True
+        # 应检测到空白层与远离主体噪点两个警告，且仍维持 ok=True
         warn_text = "\n".join(res["warnings"])
         self.assertIn("完全透明", warn_text)
-        self.assertIn("零星雜點", warn_text)
+        self.assertIn("零星噪点", warn_text)
 
     def test_check_pack_errors(self) -> None:
-        # 1. 缺圖
+        # 1. 缺图
         p_miss = _make_synthetic_pack(self.root / "pack_miss")
         (p_miss / "layers" / "ear.png").unlink()
         res_miss = check_pack(p_miss)
         self.assertFalse(res_miss["ok"])
-        self.assertTrue(any("找不到圖檔" in e for e in res_miss["errors"]))
+        self.assertTrue(any("找不到图片文件" in e for e in res_miss["errors"]))
 
-        # 2. 重複 id
+        # 2. 重复 id
         p_dup = _make_synthetic_pack(self.root / "pack_dup")
         data = json.loads((p_dup / "layers.json").read_text(encoding="utf-8"))
         data["layers"][1]["id"] = data["layers"][0]["id"]
         (p_dup / "layers.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         res_dup = check_pack(p_dup)
         self.assertFalse(res_dup["ok"])
-        self.assertTrue(any("重複" in e for e in res_dup["errors"]))
+        self.assertTrue(any("重复" in e for e in res_dup["errors"]))
 
-        # 3. clip 目標不存在
+        # 3. clip 目标不存在
         p_clip = _make_synthetic_pack(self.root / "pack_clip")
         data = json.loads((p_clip / "layers.json").read_text(encoding="utf-8"))
         data["layers"][3]["clip"] = "ghost_base"
@@ -359,15 +359,15 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertTrue(md_path.is_file())
         csv_path = Path(res_parts["csv"])
         self.assertTrue(csv_path.is_file())
-        # 驗證 UTF-8 BOM 與中文顯示文字（製作方式／混合模式）
+        # 验证 UTF-8 BOM 与中文显示文本（制作方式／混合模式）
         self.assertTrue(csv_path.read_bytes().startswith(b"\xef\xbb\xbf"))
         md_text = md_path.read_text(encoding="utf-8")
         csv_text = csv_path.read_text(encoding="utf-8-sig")
         self.assertIn("狐耳", md_text)
-        self.assertIn("原圖、Nibelle 補畫", md_text)
-        self.assertIn("濾色", md_text)
-        self.assertIn("原圖、Nibelle 補畫", csv_text)
-        self.assertIn("濾色", csv_text)
+        self.assertIn("原图、Nibelle 补画", md_text)
+        self.assertIn("滤色", md_text)
+        self.assertIn("原图、Nibelle 补画", csv_text)
+        self.assertIn("滤色", csv_text)
         self.assertIn("正常", csv_text)
 
         chk_dir = self.root / "out" / "checker"
@@ -381,14 +381,14 @@ class TestWallpaperTools(unittest.TestCase):
         for lyr in proj["layers"]:
             self.assertTrue(lyr["src"].startswith("data:image/webp;base64,"))
             self.assertTrue(lyr["thumb"].startswith("data:image/webp;base64,"))
-            # 驗證縮圖最長邊 <= 92
+            # 验证缩略图最长边 <= 92
             raw_thumb = base64.b64decode(lyr["thumb"].split(",", 1)[1])
             from io import BytesIO
 
             with Image.open(BytesIO(raw_thumb)) as tim:
                 self.assertLessEqual(max(tim.size), 92)
 
-        # 驗證 drawings/<id>.js
+        # 验证 drawings/<id>.js
         d_js = (chk_dir / "drawings" / "body_patch.js").read_text(encoding="utf-8")
         self.assertTrue(d_js.startswith('document.currentScript.nibl="'))
         b64_nibl = d_js.split('"', 2)[1]
@@ -399,14 +399,14 @@ class TestWallpaperTools(unittest.TestCase):
         spine_dir = self.root / "spine_out"
         res = build_spine_from_pack(pack, spine_dir, name="demo", seconds=6.0)
         self.assertTrue((spine_dir / "demo.json").is_file())
-        self.assertTrue((spine_dir / "匯入步驟.txt").is_file())
+        self.assertTrue((spine_dir / "导入步骤.txt").is_file())
 
         chk = check_spine(spine_dir)
         self.assertTrue(chk["ok"], chk["errors"])
         self.assertEqual(chk["stats"]["clippings"], 1)
         self.assertEqual(chk["stats"]["weighted_meshes"], 1)
 
-        # 檢查 clipping 細節（<=40 點、alpha 00、end 指向最後被剪插槽）
+        # 检查 clipping 细节（<=40 点、alpha 00、end 指向最后被剪贴插槽）
         J = json.loads((spine_dir / "demo.json").read_text(encoding="utf-8"))
         clip_att = next(
             att
@@ -418,12 +418,12 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertTrue(clip_att["color"].endswith("00"))
         self.assertEqual(clip_att["end"], "瞳孔")
 
-        # 檢查隱藏層插槽無 attachment
-        glow_slot = next(s for s in J["slots"] if s["name"] == "光暈")
+        # 检查隐藏层插槽无 attachment
+        glow_slot = next(s for s in J["slots"] if s["name"] == "光晕")
         self.assertNotIn("attachment", glow_slot)
         self.assertEqual(glow_slot.get("blend"), "screen")
 
-        # 測試 rig 模式整理：數值完全一致
+        # 测试 rig 模式整理：数值完全一致
         rig_dir = self.root / "spine_rig_out"
         export_spine_from_rig(spine_dir / "demo.json", spine_dir / "images", rig_dir, name="demo_rig")
         J_rig = json.loads((rig_dir / "demo_rig.json").read_text(encoding="utf-8"))
@@ -433,15 +433,15 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertEqual(J["animations"], J_rig["animations"])
         self.assertTrue(check_spine(rig_dir)["ok"])
 
-        # 故意破壞 spine 檢查項目：科學記號、父骨在後、頭尾不合
+        # 故意破坏 spine 检查项目：科学记数法、父骨骼在后、首尾不合
         bad_dir = self.root / "spine_bad"
         shutil.copytree(spine_dir, bad_dir)
         bad_json = bad_dir / "demo.json"
         bad_data = copy.deepcopy(J)
-        # 父骨排在子骨後
+        # 父骨骼排在子骨骼后
         bad_data["bones"].append({"name": "orphan", "parent": "later_parent"})
         bad_data["bones"].append({"name": "later_parent", "parent": "root"})
-        # 循環動畫頭尾不同
+        # 循环动画首尾不同
         bad_data["animations"]["loop"]["bones"]["狐耳"]["rotate"][-1]["value"] = 99.0
         import re
 
@@ -455,26 +455,26 @@ class TestWallpaperTools(unittest.TestCase):
         bad_chk = check_spine(bad_dir)
         self.assertFalse(bad_chk["ok"])
         joined = "\n".join(bad_chk["errors"])
-        self.assertIn("科學記號", joined)
-        self.assertIn("父骨", joined)
-        self.assertIn("頭尾關鍵格不同", joined)
+        self.assertIn("科学记数法", joined)
+        self.assertIn("父骨骼", joined)
+        self.assertIn("首尾关键帧不同", joined)
 
     def test_check_loop_pass_and_fail(self) -> None:
         ffmpeg = shutil.which("ffmpeg")
         if not ffmpeg:
-            self.skipTest("系統未安裝 ffmpeg")
+            self.skipTest("系统未安装 ffmpeg")
 
         def make_mp4(path: Path, seamless: bool) -> None:
-            # 用原始 RGB24 管線寫出 30 格 160x90 短片
+            # 用原始 RGB24 管线写出 30 帧 160x90 短视频
             w, h, n = 160, 90, 30
             frames = bytearray()
             for i in range(n):
                 img = np.full((h, w, 3), 240, dtype=np.uint8)
                 if seamless:
-                    # 週期正弦移動：第 0 格與第 n 格完全銜接
+                    # 周期正弦移动：第 0 帧与第 n 帧完全衔接
                     cx = int(80 + 45 * np.sin(2.0 * np.pi * i / n))
                 else:
-                    # 單向移動到底直接跳回起點，尾→頭劇烈跳變
+                    # 单向移动到底直接跳回起点，尾→头剧烈跳变
                     cx = int(15 + (130 * i) / (n - 1))
                 img[30:60, max(0, cx - 12) : min(w, cx + 12)] = (30, 80, 210)
                 frames.extend(img.tobytes())
@@ -519,11 +519,11 @@ class TestWallpaperTools(unittest.TestCase):
 
         out_z = self.root / "exists.zipzi"
         out_z.write_bytes(b"placeholder")
-        # 已存在且無 --force 必須拒絕
+        # 已存在且无 --force 必须拒绝
         with self.assertRaises(FileExistsError):
             import_to_zipzi(spine_dir, out_z, force=False)
 
-        # 未設定 ZIPZI_PYTHON 時給出清楚安裝教學
+        # 未设置 ZIPZI_PYTHON 时给出清晰的安装说明
         old_env = os.environ.pop("ZIPZI_PYTHON", None)
         try:
             with self.assertRaises(RuntimeError) as ctx:
@@ -547,13 +547,13 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertEqual(rc, 0)
 
     def _make_split_scene(self, work_dir: Path) -> Tuple[Path, Path, Dict[str, Any]]:
-        """建立 800x600 合成拆分測試場（天空、圓形、遮住圓一半的長方形），並產生平移 3px 的假生成圖。"""
+        """创建 800x600 合成拆分测试场景（天空、圆形、遮住圆一半的长方形），并生成平移 3px 的模拟生成图。"""
         import cv2
 
         work_dir.mkdir(parents=True, exist_ok=True)
         W, H = 800, 600
 
-        # 1. 漸層＋雲朵紋理天空（讓 ECC 對位有足夠紋理）
+        # 1. 渐变＋云朵纹理天空（使 ECC 对位有足够纹理）
         yy, xx = np.mgrid[:H, :W].astype(np.float32)
         sky_rgb = np.zeros((H, W, 3), dtype=np.float32)
         sky_rgb[..., 0] = 70 + 80 * (yy / H) + 18 * np.sin(xx / 45.0) * np.cos(yy / 35.0)
@@ -561,7 +561,7 @@ class TestWallpaperTools(unittest.TestCase):
         sky_rgb[..., 2] = 225 - 35 * (yy / H) + 10 * np.sin((xx + yy) / 55.0)
         sky_rgba = np.dstack([np.clip(np.round(sky_rgb), 0, 255).astype(np.uint8), np.full((H, W), 255, np.uint8)])
 
-        # 2. 完整的圓（中心 (360, 300)，半徑 120）
+        # 2. 完整的圆（中心 (360, 300)，半径 120）
         circle_im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         cd = ImageDraw.Draw(circle_im)
         cx, cy, rad = 360, 300, 120
@@ -569,21 +569,21 @@ class TestWallpaperTools(unittest.TestCase):
         cd.ellipse((cx - 55, cy - 45, cx - 15, cy - 5), fill=(255, 200, 160, 255))
         circle_rgba = np.array(circle_im, dtype=np.uint8)
 
-        # 3. 遮住圓右半邊的長方形（x: 360..580, y: 150..460）
+        # 3. 遮住圆右半边的长方形（x: 360..580, y: 150..460）
         rect_im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         rd = ImageDraw.Draw(rect_im)
         rd.rectangle((360, 150, 580, 460), fill=(55, 145, 110, 255), outline=(25, 75, 55, 255), width=4)
         rd.rectangle((395, 195, 545, 415), fill=(85, 175, 135, 255))
         rect_rgba = np.array(rect_im, dtype=np.uint8)
 
-        # 合成原圖（底到頂：sky -> circle -> rect）
+        # 合成原图（底到顶：sky -> circle -> rect）
         comp = Image.fromarray(sky_rgba, mode="RGBA")
         comp = Image.alpha_composite(comp, circle_im)
         comp = Image.alpha_composite(comp, rect_im)
         orig_path = work_dir / "source.png"
         comp.convert("RGB").save(orig_path, format="PNG")
 
-        # 輔助：將圖層裁出並故意平移 (dx, dy) 像素放入 gen/
+        # 辅助：将图层裁出并故意平移 (dx, dy) 像素放入 gen/
         def shift_rgba(arr: np.ndarray, dx: float, dy: float, border: int) -> np.ndarray:
             M = np.array([[1.0, 0.0, dx], [0.0, 1.0, dy]], dtype=np.float32)
             return cv2.warpAffine(arr, M, (arr.shape[1], arr.shape[0]), flags=cv2.INTER_LINEAR, borderMode=border, borderValue=(0, 0, 0, 0))
@@ -591,7 +591,7 @@ class TestWallpaperTools(unittest.TestCase):
         gen_dir = work_dir / "out" / "gen"
         gen_dir.mkdir(parents=True, exist_ok=True)
 
-        # sky: 整張 800x600 故意平移 (+3, +2) px
+        # sky: 整张 800x600 故意平移 (+3, +2) px
         sky_shifted = shift_rgba(sky_rgba, 3.0, 2.0, cv2.BORDER_REPLICATE)
         Image.fromarray(sky_shifted, mode="RGBA").save(gen_dir / "sky.png", format="PNG")
 
@@ -609,7 +609,7 @@ class TestWallpaperTools(unittest.TestCase):
 
         cfg = {
             "format": "split-jobs/1",
-            "title": "幾何遮擋對位測試",
+            "title": "几何遮挡对位测试",
             "source": "source.png",
             "canvas_scale": 1,
             "resolution": "2K",
@@ -618,9 +618,9 @@ class TestWallpaperTools(unittest.TestCase):
                 {"name": "前景", "character": True},
             ],
             "prompt": {
-                "base": "測試底圖。",
-                "mark": "紅色為標記。",
-                "rule": "逐像素對齊。",
+                "base": "测试底图。",
+                "mark": "红色为标记。",
+                "rule": "逐像素对齐。",
             },
             "jobs": [
                 {
@@ -641,11 +641,11 @@ class TestWallpaperTools(unittest.TestCase):
                 },
                 {
                     "id": "circle",
-                    "name": "圓形",
+                    "name": "圆形",
                     "group": "前景",
                     "box": list(c_box),
                     "ratio": "1:1",
-                    "what": "完整圓形",
+                    "what": "完整圆形",
                     "mark": [[[250, 200], [450, 200], [450, 400], [250, 400]]],
                     "refs": [],
                     "order": 50,
@@ -656,11 +656,11 @@ class TestWallpaperTools(unittest.TestCase):
                 },
                 {
                     "id": "rect",
-                    "name": "長方形",
+                    "name": "长方形",
                     "group": "前景",
                     "box": list(r_box),
                     "ratio": "3:4",
-                    "what": "遮住圓一半的長方形",
+                    "what": "遮住圆一半的长方形",
                     "mark": None,
                     "refs": [],
                     "order": 90,
@@ -679,17 +679,17 @@ class TestWallpaperTools(unittest.TestCase):
     def test_split_plan_prepare_and_place(self) -> None:
         jobs_json, out_dir, truth = self._make_split_scene(self.root / "split_scene")
 
-        # 1. plan 通過（透過 wallpaper.py split 轉交，列出要生成幾多張且不需 model）
+        # 1. plan 通过（通过 wallpaper.py split 转发，列出要生成的张数且不需 model）
         plan_out = io.StringIO()
         with contextlib.redirect_stdout(plan_out):
             rc = wallpaper.main(["split", "plan", str(jobs_json)])
         self.assertEqual(rc, 0)
-        self.assertIn("3 張", plan_out.getvalue())
+        self.assertIn("3 张", plan_out.getvalue())
 
-        # 驗證 plan 錯誤檢查（重複 id、壞比例、mark 超界、唔存在群組）
+        # 验证 plan 错误检查（重复 id、错误比例、mark 越界、不存在分组）
         bad_cfg = json.loads(jobs_json.read_text(encoding="utf-8"))
         bad_cfg["jobs"][1]["id"] = "sky"
-        bad_cfg["jobs"][1]["group"] = "無呢個群組"
+        bad_cfg["jobs"][1]["group"] = "无此分组"
         bad_cfg["jobs"][2]["ratio"] = "16:9"
         bad_cfg["jobs"][1]["mark"] = [[[0, 0], [10, 0], [10, 10]]]
         bad_json = self.root / "split_scene" / "bad_jobs.json"
@@ -697,7 +697,7 @@ class TestWallpaperTools(unittest.TestCase):
         ok_bad, errs = split_job.validate_jobs_config(bad_json)
         self.assertTrue(len(errs) >= 4, errs)
 
-        # 2. prepare 產出輸入圖、紅色標記圖與完整提示詞，並印清楚輸入、提示詞同目標檔名
+        # 2. prepare 产出输入图、红色标记图与完整提示词，并打印清楚输入、提示词与目标文件名
         prep_out = io.StringIO()
         with contextlib.redirect_stdout(prep_out):
             rc_prep = wallpaper.main(["split", "prepare", str(jobs_json), "--out", str(out_dir)])
@@ -709,14 +709,14 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertTrue((out_dir / "in" / "circle.png").is_file())
         self.assertTrue((out_dir / "in" / "circle_mark.png").is_file())
         self.assertTrue((out_dir / "in" / "circle.txt").is_file())
-        self.assertIn("紅色為標記", (out_dir / "in" / "circle.txt").read_text(encoding="utf-8"))
+        self.assertIn("红色为标记", (out_dir / "in" / "circle.txt").read_text(encoding="utf-8"))
 
-        # 3. place 對位 3px 平移、疊返誤差 < 1.5/255、圓位移誤差 < 0.5px、check-pack 通過
+        # 3. place 对位 3px 平移、叠合误差 < 1.5/255、圆位移误差 < 0.5px、check-pack 通过
         res_place = split_job.run_place(jobs_json, out_dir)
         self.assertLess(res_place["mean_diff"], 1.5)
         self.assertTrue((out_dir / "compare.png").is_file())
 
-        # 量度對位後圓形的質心誤差，並驗證 made 使用 generated（不是舊名稱）
+        # 测量对位后圆形的质心误差，并验证 made 使用 generated（不是旧名称）
         pack_data = json.loads((out_dir / "layers.json").read_text(encoding="utf-8"))
         circle_lyr = next(x for x in pack_data["layers"] if x["id"] == "circle")
         self.assertIn("generated", circle_lyr["made"])
@@ -725,21 +725,21 @@ class TestWallpaperTools(unittest.TestCase):
         est_cx = float(circle_lyr["x"]) + float(xs.mean())
         est_cy = float(circle_lyr["y"]) + float(ys.mean())
         err_px = float(np.hypot(est_cx - truth["cx"], est_cy - truth["cy"]))
-        self.assertLess(err_px, 0.5, f"圓形質心誤差過大：{err_px:.3f}px")
+        self.assertLess(err_px, 0.5, f"圆形质心误差过大：{err_px:.3f}px")
 
-        # 驗證 parts 輸出「AI 補畫」中文標籤
+        # 验证 parts 输出“AI 补画”中文标签
         parts_md = self.root / "split_scene" / "parts.md"
         export_parts(out_dir, parts_md)
-        self.assertIn("AI 補畫", parts_md.read_text(encoding="utf-8"))
+        self.assertIn("AI 补画", parts_md.read_text(encoding="utf-8"))
 
-        # 產出的 layer-pack/1 必須直接通過 check-pack
+        # 产出的 layer-pack/1 必须直接通过 check-pack
         cp = check_pack(out_dir)
         self.assertTrue(cp["ok"], cp["errors"])
 
     def test_split_place_missing_all_listed_and_exit_1(self) -> None:
-        """place 欠缺多張生成圖時，必須一次過列出全部欠缺嘅 gen/<id> 並以退出碼 1 停止。"""
+        """place 缺少多张生成图时，必须一次性列出全部缺失的 gen/<id> 并以退出码 1 停止。"""
         jobs_json, out_dir, _ = self._make_split_scene(self.root / "split_missing")
-        # 刪走 circle.png 同 rect.png，只留 sky.png
+        # 删除 circle.png 与 rect.png，只保留 sky.png
         (out_dir / "gen" / "circle.png").unlink()
         (out_dir / "gen" / "rect.png").unlink()
 
@@ -752,7 +752,7 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertIn("gen/rect.png", err_txt)
         self.assertNotIn("gen/sky.png", err_txt)
 
-        # 成個 gen/ 唔存在時，全部 3 張都要一次過列晒並返回 1
+        # 整个 gen/ 不存在时，全部 3 张都必须一次性列出并返回 1
         shutil.rmtree(out_dir / "gen")
         err_buf2 = io.StringIO()
         with contextlib.redirect_stderr(err_buf2):
@@ -763,25 +763,25 @@ class TestWallpaperTools(unittest.TestCase):
             self.assertIn(f"gen/{jid}.png", err_txt2)
 
     def test_split_place_webp_and_different_sizes(self) -> None:
-        """place 支援 .webp 同尺寸與裁圖唔同但比例相符嘅結果圖，且唔依賴任何 gen/<id>.json。"""
+        """place 支持 .webp 及尺寸与裁图不同但比例相符的结果图，且不依赖任何 gen/<id>.json。"""
         jobs_json, out_dir, truth = self._make_split_scene(self.root / "split_webp_size")
         gen_dir = out_dir / "gen"
 
-        # 1. sky (800x600, 4:3) -> 存做 .webp 且縮成 1000x750（同比例不同尺寸）
+        # 1. sky (800x600, 4:3) -> 保存为 .webp 且缩放为 1000x750（同比例不同尺寸）
         with Image.open(gen_dir / "sky.png") as im:
             im.resize((1000, 750), Image.LANCZOS).save(gen_dir / "sky.webp", format="WEBP", lossless=True)
         (gen_dir / "sky.png").unlink()
 
-        # 2. circle (400x400, 1:1) -> 存做 .webp 且縮成 640x640（同比例不同尺寸）
+        # 2. circle (400x400, 1:1) -> 保存为 .webp 且缩放为 640x640（同比例不同尺寸）
         with Image.open(gen_dir / "circle.png") as im:
             im.resize((640, 640), Image.LANCZOS).save(gen_dir / "circle.webp", format="WEBP", lossless=True)
         (gen_dir / "circle.png").unlink()
 
-        # 3. rect (300x400, 3:4) -> 保持 .png 但縮成 450x600（同比例不同尺寸）
+        # 3. rect (300x400, 3:4) -> 保持 .png 但缩放为 450x600（同比例不同尺寸）
         with Image.open(gen_dir / "rect.png") as im:
             im.resize((450, 600), Image.LANCZOS).save(gen_dir / "rect.png", format="PNG")
 
-        # 確認 gen/ 入面完全冇 .json 紀錄
+        # 确认 gen/ 中完全没有 .json 记录
         self.assertEqual(list(gen_dir.glob("*.json")), [])
 
         res = split_job.run_place(jobs_json, out_dir)
@@ -795,37 +795,37 @@ class TestWallpaperTools(unittest.TestCase):
         est_cx = float(circle_lyr["x"]) + float(xs.mean())
         est_cy = float(circle_lyr["y"]) + float(ys.mean())
         err_px = float(np.hypot(est_cx - truth["cx"], est_cy - truth["cy"]))
-        self.assertLess(err_px, 0.5, f"不同尺寸 .webp 圓形質心誤差過大：{err_px:.3f}px")
+        self.assertLess(err_px, 0.5, f"不同尺寸 .webp 圆形质心误差过大：{err_px:.3f}px")
 
         cp = check_pack(out_dir)
         self.assertTrue(cp["ok"], cp["errors"])
 
     def test_split_place_opaque_image_warning(self) -> None:
-        """需要透明背景嘅部件若圖片完全冇透明像素，place 必須發出警告；transparent=False 唔應該誤報。"""
+        """需要透明背景的部件若图片完全没有透明像素，place 必须发出警告；transparent=False 不应误报。"""
         jobs_json, out_dir, _ = self._make_split_scene(self.root / "split_opaque")
         gen_dir = out_dir / "gen"
 
-        # 正常透明部件下，sky (transparent=False) 雖然不透明亦唔應觸發「完全冇透明像素」警告
+        # 正常透明部件下，sky (transparent=False) 虽然不透明也不应触发“完全没有透明像素”警告
         res_ok = split_job.run_place(jobs_json, out_dir)
-        self.assertFalse(any("完全冇透明像素" in w for w in res_ok["warnings"]), res_ok["warnings"])
+        self.assertFalse(any("完全没有透明像素" in w for w in res_ok["warnings"]), res_ok["warnings"])
 
-        # 將 circle.png 疊到純白底存成不透明 RGB PNG（完全冇透明像素）
+        # 将 circle.png 叠到纯白底保存为不透明 RGB PNG（完全没有透明像素）
         with Image.open(gen_dir / "circle.png") as im:
             bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
             bg.alpha_composite(im.convert("RGBA"))
             bg.convert("RGB").save(gen_dir / "circle.png", format="PNG")
 
         res_warn = split_job.run_place(jobs_json, out_dir)
-        opaque_warns = [w for w in res_warn["warnings"] if "完全冇透明像素" in w]
+        opaque_warns = [w for w in res_warn["warnings"] if "完全没有透明像素" in w]
         self.assertTrue(any("circle" in w for w in opaque_warns), res_warn["warnings"])
         self.assertFalse(any("sky" in w for w in opaque_warns), res_warn["warnings"])
 
     def test_review_items_1_to_3_checker_and_psd2pack_meta(self) -> None:
-        """覆核第 1–3 點：checker 帶出 visible/motion（冇就唔寫）、psd2pack 合併 visible 且只留有用 groups。"""
+        """复核第 1–3 项：checker 带出 visible/motion（无则不写）、psd2pack 合并 visible 且只保留有用 groups。"""
         import struct
         from psd_tools.compression import encode_rle
 
-        # 1. 驗證 checker：有 visible/motion 原樣帶出，冇就唔寫
+        # 1. 验证 checker：有 visible/motion 原样带出，没有则不写
         pack = _make_synthetic_pack(self.root / "pack_r1")
         data = json.loads((pack / "layers.json").read_text(encoding="utf-8"))
         data["layers"][1]["visible"] = 0.72
@@ -842,7 +842,7 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertEqual(l_body["visible"], 0.72)
         self.assertEqual(l_body["motion"]["type"], "breathe")
 
-        # 2. 建立極簡 2 層 32x32 PSD 測 psd2pack --meta 合併 visible 與去走空資料夾
+        # 2. 创建极简 2 层 32x32 PSD 测试 psd2pack --meta 合并 visible 与去除空文件夹
         def _tag(k: bytes, d: bytes) -> bytes:
             d += b"\0" * (-len(d) % 4)
             return b"8BIM" + k + struct.pack(">I", len(d)) + d
@@ -873,8 +873,8 @@ class TestWallpaperTools(unittest.TestCase):
 
         img_a = np.full((32, 32, 4), (100, 120, 200, 255), dtype=np.uint8)
         img_b = np.full((32, 32, 4), (220, 80, 90, 255), dtype=np.uint8)
-        r1, c1 = _rec("底層", "layer_a", img_a, 1)
-        r2, c2 = _rec("上層", "layer_b", img_b, 2)
+        r1, c1 = _rec("底层", "layer_a", img_a, 1)
+        r2, c2 = _rec("上层", "layer_b", img_b, 2)
         body = r1 + r2
         all_c = c1 + c2
         n_bytes = 2 + len(body) + sum(len(x) for x in all_c)
@@ -892,9 +892,9 @@ class TestWallpaperTools(unittest.TestCase):
         meta_path = self.root / "meta.json"
         meta_obj = {
             "groups": [
-                {"name": "空資料夾1", "character": False},
+                {"name": "空文件夹1", "character": False},
                 {"name": "角色", "character": True},
-                {"name": "空資料夾2", "character": False},
+                {"name": "空文件夹2", "character": False},
                 {"name": "背景", "character": False},
             ],
             "layers": {
@@ -907,40 +907,40 @@ class TestWallpaperTools(unittest.TestCase):
         out_pack = self.root / "mini_pack"
         psd2pack(psd_path, out_pack, canvas=(32, 32), ppu=1, meta_path=meta_path)
         packed = json.loads((out_pack / "layers.json").read_text(encoding="utf-8"))
-        # 只保留有圖層用到的資料夾，且次序跟 meta（「角色」在「背景」前）
+        # 只保留有图层用到的文件夹，且顺序跟从 meta（“角色”在“背景”前）
         self.assertEqual([g["name"] for g in packed["groups"]], ["角色", "背景"])
         by_id = {x["id"]: x for x in packed["layers"]}
         self.assertEqual(by_id["layer_a"]["visible"], 0.45)
         self.assertEqual(by_id["layer_b"]["visible"], 1.0)
 
     def test_review_item_7_place_noisy_vis_mask_and_exact_alpha(self) -> None:
-        """覆核第 7 點：加 ±20 雜訊與細色塊後，vis_mask 冇小於 40*scale² 孤島，且 alpha 逐粒一致。"""
+        """复核第 7 项：加入 ±20 噪点与小色块后，vis_mask 无小于 40*scale² 孤岛，且 alpha 逐像素一致。"""
         jobs_json, out_dir, _ = self._make_split_scene(self.root / "split_noise")
         rng = np.random.default_rng(42)
 
-        # 在 circle 生成圖加入 ±20 隨機雜訊與一塊 12x12 色塊（製造邊緣外或內部差值區）
+        # 在 circle 生成图中加入 ±20 随机噪点与一块 12x12 色块（制造边缘外或内部差值区）
         c_path = out_dir / "gen" / "circle.png"
         c_arr = np.array(Image.open(c_path).convert("RGBA"), dtype=np.int16)
         noise = rng.integers(-20, 21, size=(c_arr.shape[0], c_arr.shape[1], 3))
         fg = c_arr[..., 3] > 140
         c_arr[..., :3] = np.where(fg[..., None], np.clip(c_arr[..., :3] + noise, 0, 255), c_arr[..., :3])
-        # 在圓左半可見區加入一個明顯不同色塊（40x40=1600px > 40px，形成清晰可見/生成交界）與一個 4x4 細雜點
+        # 在圆左半可见区加入一个明显不同色块（40x40=1600px > 40px，形成清晰可见/生成交界）与一个 4x4 小噪点
         c_arr[160:200, 120:160, :3] = (40, 210, 230)
         c_arr[220:224, 130:134, :3] = (10, 10, 10)
         Image.fromarray(c_arr.astype(np.uint8), mode="RGBA").save(c_path, format="PNG")
 
         res = split_job.run_place(jobs_json, out_dir)
         for jid, info in res["per_layer"].items():
-            self.assertTrue(info["alpha_exact_match"], f"{jid} alpha 被改動！")
+            self.assertTrue(info["alpha_exact_match"], f"{jid} alpha 被改动！")
             if info["min_vis_island_area"] is not None:
-                self.assertGreaterEqual(info["min_vis_island_area"], 40, f"{jid} 存在細於 40px 的孤島！")
+                self.assertGreaterEqual(info["min_vis_island_area"], 40, f"{jid} 存在小于 40px 的孤岛！")
 
-        # 額外直接驗證 _refine_vis_mask 規則：細孤島移除、非 claimed 小窿補返、claimed 窿絕不補
+        # 额外直接验证 _refine_vis_mask 规则：小孤岛移除、非 claimed 小洞补回、claimed 孔洞绝不补回
         raw_vis = np.zeros((100, 100), dtype=bool)
-        raw_vis[10:60, 10:60] = True  # 2500 px 主區塊
-        raw_vis[20:24, 20:24] = False  # 16 px 小窿（unclaimed → 應補返）
-        raw_vis[40:44, 40:44] = False  # 16 px 小窿（claimed → 絕不可補）
-        raw_vis[80:84, 80:84] = True  # 16 px 孤島（< 40 → 應移除）
+        raw_vis[10:60, 10:60] = True  # 2500 px 主区块
+        raw_vis[20:24, 20:24] = False  # 16 px 小洞（unclaimed → 应补回）
+        raw_vis[40:44, 40:44] = False  # 16 px 小洞（claimed → 绝不可补回）
+        raw_vis[80:84, 80:84] = True  # 16 px 孤岛（< 40 → 应移除）
         unclaimed = np.ones((100, 100), dtype=bool)
         unclaimed[40:44, 40:44] = False
         refined, min_area = split_job._refine_vis_mask(
@@ -950,27 +950,27 @@ class TestWallpaperTools(unittest.TestCase):
             opaque_mask=np.ones((100, 100), dtype=bool),
             scale=1.0,
         )
-        self.assertFalse(refined[80:84, 80:84].any(), "細於 40px 的孤島應被移除")
-        self.assertTrue(refined[20:24, 20:24].all(), "非 claimed 小窿應補返為可見")
-        self.assertFalse(refined[40:44, 40:44].any(), "屬於前層 claimed 的小窿絕不可補")
+        self.assertFalse(refined[80:84, 80:84].any(), "小于 40px 的孤岛应被移除")
+        self.assertTrue(refined[20:24, 20:24].all(), "非 claimed 小洞应补回为可见")
+        self.assertFalse(refined[40:44, 40:44].any(), "属于前层 claimed 的小洞绝不可补回")
         self.assertGreaterEqual(min_area, 40)
 
         cp = check_pack(out_dir)
         self.assertTrue(cp["ok"], cp["errors"])
 
     def test_review_item_9_pieces_split(self) -> None:
-        """覆核第 9 點：pieces 按相連區域拆層（gap 合併、多餘細件併入最近、少件報錯、細於 min_area 警告丟走、疊返逐粒一致、motion map）。"""
+        """复核第 9 项：pieces 按连通区域拆层（gap 合并、多余小件并入最近、少件报错、小于 min_area 警告丢弃、叠合逐像素一致、motion map）。"""
         work_dir = self.root / "split_pieces"
         work_dir.mkdir(parents=True)
         W, H = 400, 300
 
-        # 畫背景＋左眼白＋右眼白（右眼白旁邊故意放一塊 3x3 細碎點測併入）＋3 塊花瓣＋1 塊細於 min_area 的 2x2 碎點
+        # 绘制背景＋左眼白＋右眼白（右眼白旁边故意放一块 3x3 小碎点测并入）＋3 块花瓣＋1 块小于 min_area 的 2x2 碎点
         bg = np.full((H, W, 4), (40, 60, 90, 255), dtype=np.uint8)
         eyes = np.zeros((H, W, 4), dtype=np.uint8)
-        # 左眼白（含兩段相距 4px，用 gap=6 合併）
+        # 左眼白（含两段相距 4px，用 gap=6 合并）
         eyes[90:130, 80:130] = (245, 245, 255, 255)
         eyes[95:125, 134:146] = (240, 240, 255, 255)
-        # 右眼白＋一塊細碎點（20px 遠，超出 gap，但因為固定 2 件所以必須併入最近嗰件）
+        # 右眼白＋一块小碎点（20px 远，超出 gap，但因为固定 2 件所以必须并入最近的一件）
         eyes[90:130, 250:310] = (245, 245, 255, 255)
         eyes[142:146, 275:279] = (230, 230, 245, 255)
 
@@ -978,7 +978,7 @@ class TestWallpaperTools(unittest.TestCase):
         petals[30:55, 40:65] = (255, 150, 180, 255)      # 花瓣 1 (625 px)
         petals[180:210, 180:210] = (255, 170, 195, 255)  # 花瓣 2 (900 px)
         petals[60:80, 330:350] = (255, 140, 175, 255)    # 花瓣 3 (400 px)
-        petals[260:262, 20:22] = (255, 160, 185, 255)    # 4 px 碎點 (< min_area=40 → 警告並丟走)
+        petals[260:262, 20:22] = (255, 160, 185, 255)    # 4 px 碎点 (< min_area=40 → 警告并丢弃)
 
         comp = Image.fromarray(bg, "RGBA")
         comp = Image.alpha_composite(comp, Image.fromarray(eyes, "RGBA"))
@@ -993,18 +993,18 @@ class TestWallpaperTools(unittest.TestCase):
 
         cfg = {
             "format": "split-jobs/1",
-            "title": "pieces 測試",
+            "title": "pieces 测试",
             "source": "source.png",
             "canvas_scale": 1,
             "resolution": "2K",
-            "groups": [{"name": "場景", "character": False}, {"name": "臉", "character": True}],
+            "groups": [{"name": "场景", "character": False}, {"name": "脸部", "character": True}],
             "prompt": {"base": "b", "mark": "m", "rule": "r"},
             "jobs": [
-                {"id": "bg", "name": "背景", "group": "場景", "box": [0, 0, 400, 300], "ratio": "4:3", "what": "bg", "order": 10, "transparent": False},
+                {"id": "bg", "name": "背景", "group": "场景", "box": [0, 0, 400, 300], "ratio": "4:3", "what": "bg", "order": 10, "transparent": False},
                 {
                     "id": "eye_white",
                     "name": "眼白",
-                    "group": "臉",
+                    "group": "脸部",
                     "box": [0, 0, 400, 300],
                     "ratio": "4:3",
                     "what": "eyes",
@@ -1018,7 +1018,7 @@ class TestWallpaperTools(unittest.TestCase):
                 {
                     "id": "petals",
                     "name": "花瓣",
-                    "group": "場景",
+                    "group": "场景",
                     "box": [0, 0, 400, 300],
                     "ratio": "4:3",
                     "what": "petals",
@@ -1035,9 +1035,9 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertEqual(errs, [])
 
         res = split_job.run_place(jobs_json, out_dir)
-        # 1 bg + 2 eyes + 3 petals = 6 層
+        # 1 bg + 2 eyes + 3 petals = 6 层
         self.assertEqual(res["layers_count"], 6)
-        # 4px 花瓣碎點必須有警告
+        # 4px 花瓣碎点必须有警告
         self.assertTrue(any("min_area" in w for w in res["warnings"]), res["warnings"])
 
         pdata = json.loads((out_dir / "layers.json").read_text(encoding="utf-8"))
@@ -1050,30 +1050,30 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertEqual(by_id["petals_1"]["name"], "花瓣 1")
         self.assertEqual(by_id["petals_2"]["motion"]["type"], "fall")
 
-        # 驗證 eye_white_l + eye_white_r 疊返埋與未拆前 eyes 逐粒完全一樣！
+        # 验证 eye_white_l + eye_white_r 叠合后与未拆前 eyes 逐像素完全一致！
         rebuilt_eyes = np.zeros((H, W, 4), dtype=np.uint8)
         for pid in ("eye_white_l", "eye_white_r"):
             lyr = by_id[pid]
             im = np.array(Image.open(out_dir / lyr["file"]).convert("RGBA"))
             x0, y0 = int(lyr["x"]), int(lyr["y"])
             rebuilt_eyes[y0 : y0 + im.shape[0], x0 : x0 + im.shape[1]] += im
-        self.assertTrue(np.array_equal(rebuilt_eyes, eyes), "拆件疊返後與未拆前逐粒不同！")
+        self.assertTrue(np.array_equal(rebuilt_eyes, eyes), "拆件叠合后与未拆前逐像素不同！")
         self.assertTrue(check_pack(out_dir)["ok"])
 
-        # 測試少件報錯：把 eye_white 指定要拆成 3 件但實際只有 2 件（因為 gap=6）
+        # 测试少件报错：把 eye_white 指定拆成 4 件但实际只有 2 件（因为 gap=6）
         bad_cfg = copy.deepcopy(cfg)
         bad_cfg["jobs"][1]["pieces"] = {"names": ["A", "B", "C", "D"], "ids": ["a", "b", "c", "d"], "min_area": 40, "gap": 6}
         bad_json = work_dir / "bad_pieces.json"
         bad_json.write_text(json.dumps(bad_cfg, ensure_ascii=False), encoding="utf-8")
         with self.assertRaises(ValueError) as ctx:
             split_job.run_place(bad_json, out_dir)
-        self.assertIn("只搵到", str(ctx.exception))
+        self.assertIn("只找到", str(ctx.exception))
 
     def test_review_items_10_11_12_fall_phase_page_and_guide(self) -> None:
-        """覆核第 10–12 點：fall 黃金比例錯開 phase、checker --page 即開即用頁面、匯入步驟.txt 範本。"""
+        """复核第 10–12 项：fall 黄金比例错开 phase、checker --page 即开即用页面、导入步骤.txt 模板。"""
         pack = _make_synthetic_pack(self.root / "pack_add")
         data = json.loads((pack / "layers.json").read_text(encoding="utf-8"))
-        # 加入 3 塊冇寫 phase 嘅落花 + 1 塊明確寫 phase=0.25 嘅落花
+        # 加入 3 块未写 phase 的落花 + 1 块明确写 phase=0.25 的落花
         for idx, (pid, phase_v) in enumerate([("p_auto0", None), ("p_auto1", None), ("p_auto2", None), ("p_fixed", 0.25)]):
             shutil.copy2(pack / "layers/petal.png", pack / f"layers/{pid}.png")
             m = {"type": "fall", "dx": -40, "dy": 180, "spin": 180, "turns": 1}
@@ -1099,7 +1099,7 @@ class TestWallpaperTools(unittest.TestCase):
             )
         (pack / "layers.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
-        # 第 10 點：驗證 3 塊冇寫 phase 嘅落花初始位置皆互不相同（黃金比例錯開）
+        # 第 10 项：验证 3 块未写 phase 的落花初始位置互不相同（黄金比例错开）
         sp_dir = self.root / "sp_add"
         build_spine_from_pack(pack, sp_dir, name="stagger", seconds=6.0)
         J = json.loads((sp_dir / "stagger.json").read_text(encoding="utf-8"))
@@ -1108,28 +1108,28 @@ class TestWallpaperTools(unittest.TestCase):
             (b_anim[f"落花{i}"]["translate"][0]["x"], b_anim[f"落花{i}"]["translate"][0]["y"])
             for i in range(3)
         ]
-        self.assertEqual(len(set(starts)), 3, f"落花 phase 未錯開：{starts}")
+        self.assertEqual(len(set(starts)), 3, f"落花 phase 未错开：{starts}")
 
-        # 第 12 點：驗證匯入步驟.txt 套用範本、填入 {json} 與 {animations} 且排除 參數/ 動作
-        guide_txt = (sp_dir / "匯入步驟.txt").read_text(encoding="utf-8")
+        # 第 12 项：验证导入步骤.txt 套用模板、填入 {json} 与 {animations} 且排除 参数/ 动作
+        guide_txt = (sp_dir / "导入步骤.txt").read_text(encoding="utf-8")
         self.assertIn("stagger.json", guide_txt)
-        self.assertIn("動作：loop", guide_txt)
+        self.assertIn("动作：loop", guide_txt)
         self.assertNotIn("{json}", guide_txt)
         self.assertNotIn("{animations}", guide_txt)
 
-        # 用 --rig 測多動作＋排除「參數/」前綴
-        J["animations"]["待機"] = {}
-        J["animations"]["參數/左眼閉合"] = {}
+        # 用 --rig 测多动作＋排除“参数/”前缀
+        J["animations"]["待机"] = {}
+        J["animations"]["参数/左眼闭合"] = {}
         rig_json = self.root / "rig_multi.json"
         rig_json.write_text(json.dumps(J, ensure_ascii=False), encoding="utf-8")
         rig_out = self.root / "sp_rig_guide"
         export_spine_from_rig(rig_json, sp_dir / "images", rig_out, name="fox_demo")
-        rig_guide = (rig_out / "匯入步驟.txt").read_text(encoding="utf-8")
+        rig_guide = (rig_out / "导入步骤.txt").read_text(encoding="utf-8")
         self.assertIn("fox_demo.json", rig_guide)
-        self.assertIn("動作：loop、待機", rig_guide)
-        self.assertNotIn("參數/左眼閉合", rig_guide)
+        self.assertIn("动作：loop、待机", rig_guide)
+        self.assertNotIn("参数/左眼闭合", rig_guide)
 
-        # 第 11 點：驗證 checker --page 複製頁面（不抄原 data/）且更新目標 data/project.js 與 data/drawings/ 而不刪其他檔
+        # 第 11 项：验证 checker --page 复制页面（不复制原 data/）且更新目标 data/project.js 与 data/drawings/ 而不删其他文件
         fake_page = self.root / "fake_page"
         (fake_page / "data").mkdir(parents=True)
         (fake_page / "index.html").write_text("<html>checker</html>", encoding="utf-8")
@@ -1149,11 +1149,11 @@ class TestWallpaperTools(unittest.TestCase):
         self.assertTrue((dst_page / "data" / "drawings" / "body_patch.js").is_file())
 
     def test_review_item_14_psd2pack_drawings(self) -> None:
-        """覆核第 14 點：psd2pack 補畫檔缺檔報錯與同檔不報 SameFileError。"""
+        """复核第 14 项：psd2pack 补画文件缺文件报错与同文件不报 SameFileError。"""
         import struct
         from psd_tools.compression import encode_rle
 
-        # 測試 14：psd2pack 補畫檔不存在時報錯；來源與目的地同檔時不報 SameFileError
+        # 测试 14：psd2pack 补画文件不存在时报错；来源与目的地同文件时不报 SameFileError
         def _tag(k: bytes, d: bytes) -> bytes:
             d += b"\0" * (-len(d) % 4)
             return b"8BIM" + k + struct.pack(">I", len(d)) + d
@@ -1163,7 +1163,7 @@ class TestWallpaperTools(unittest.TestCase):
 
         img_a = np.full((16, 16, 4), (100, 120, 200, 255), dtype=np.uint8)
         chans = [_rle(img_a[..., c]) for c in (3, 0, 1, 2)]
-        u = "層".encode("utf-16-be")
+        u = "层".encode("utf-16-be")
         p = b"\x01a\x00\x00"
         ex = struct.pack(">II", 0, 0) + p + _tag(b"luni", struct.pack(">I", len(u) // 2) + u) + _tag(b"lyid", struct.pack(">I", 1))
         body = (
@@ -1184,16 +1184,16 @@ class TestWallpaperTools(unittest.TestCase):
                 fo.write(d)
             fo.write(b"\0" * pad + struct.pack(">I", 0) + b"\0\0" + bytes(16 * 16 * 3))
 
-        # 14a：缺補畫檔必報 FileNotFoundError
+        # 14a：缺补画文件必报 FileNotFoundError
         bad_meta = self.root / "meta_missing_d.json"
         bad_meta.write_text(
-            json.dumps({"drawings": [{"id": "d1", "title": "補畫1", "file": "no_such.nibl", "layers": ["a"], "box": [0, 0, 16, 16]}]}),
+            json.dumps({"drawings": [{"id": "d1", "title": "补画1", "file": "no_such.nibl", "layers": ["a"], "box": [0, 0, 16, 16]}]}),
             encoding="utf-8",
         )
         with self.assertRaises(FileNotFoundError):
             psd2pack(psd_p, self.root / "pack14_bad", canvas=(16, 16), ppu=1, meta_path=bad_meta)
 
-        # 14b：來源與目的地為同一檔案時不應報 SameFileError
+        # 14b：来源与目的地为同一文件时不应报 SameFileError
         same_pack = self.root / "pack14_same"
         (same_pack / "drawings").mkdir(parents=True)
         nibl_file = same_pack / "drawings" / "face.nibl"
