@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans" data-shade="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>骨架预览</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="astryx.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar top">
+  <h1>骨架预览</h1>
+  <select id="file" aria-label="Zipzi 里打开的文件"></select>
+  <select id="motion" aria-label="动作"></select>
+  <label class="num">从 <input id="start" type="number" min="0" step="0.5" value="0"> 秒</label>
+  <label class="num">播 <input id="seconds" type="number" min="1" max="12" step="1" value="6"> 秒</label>
+  <span class="fill"></span>
+  <button type="button" id="undo" disabled>撤销</button>
+  <button type="button" id="redo" disabled>重做</button>
+  <button type="button" id="compare" aria-pressed="false" disabled>对比改动前</button>
+  <button type="button" id="showBones" aria-pressed="false">显示骨骼</button>
+  <button type="button" id="fit">适应窗口</button>
+  <button type="button" id="save" class="primary" disabled>另存为…</button>
+</header>
+<main>
+  <section class="sheet tree" aria-label="骨骼">
+    <div class="strip"><h2>骨骼</h2><span class="dim" id="boneCount"></span><span class="fill"></span><button type="button" id="pickAll" class="small">全选</button></div>
+    <div class="find"><input type="search" id="find" placeholder="搜索骨骼" aria-label="搜索骨骼"><label class="check"><input type="checkbox" id="onlyPhys"> 只看有物理的</label></div>
+    <div id="bones" role="listbox" aria-multiselectable="true" aria-label="骨骼列表" tabindex="0"></div>
+  </section>
+  <section class="sheet stage" id="stage" aria-label="预览画面">
+    <canvas id="gl"></canvas><canvas id="ov"></canvas>
+    <div id="wipe" role="slider" tabindex="0" aria-label="对比分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span class="tag left">改动前</span><span class="tag right">现在</span></div>
+    <p id="cover" role="status">正在连接 Zipzi…</p>
+    <p id="busy" role="status" hidden></p>
+  </section>
+  <section class="sheet side" aria-label="数值">
+    <div class="strip"><h2 id="picked">未选骨骼</h2></div>
+    <div class="body" id="values"></div>
+    <p id="note" role="alert" hidden></p>
+  </section>
+</main>
+<footer class="bar">
+  <button type="button" id="play" aria-label="播放"></button>
+  <input type="range" id="seek" min="0" value="0" step="any" aria-label="时间">
+  <output id="time"></output>
+  <div class="seg" id="speed" role="group" aria-label="速度"><button type="button" data-v="0.25">¼×</button><button type="button" data-v="0.5">½×</button><button type="button" data-v="1" aria-pressed="true">1×</button></div>
+</footer>
+<dialog id="saveDialog" aria-labelledby="saveTitle"><form method="dialog">
+  <h2 id="saveTitle">另存为新文件</h2>
+  <label>保存位置<input id="savePath" type="text" spellcheck="false" autocomplete="off" required></label>
+  <p class="dim">原文件不会改变。保存后，Zipzi 会转为打开新文件。</p>
+  <p id="saveError" class="error" role="alert" hidden></p>
+  <div class="foot"><button type="button" id="saveCancel">取消</button><button type="submit" class="primary" id="saveOk">保存</button></div>
+</form></dialog>
+<script src="view.js"></script><script src="app.js"></script>
+</body>
+</html>
