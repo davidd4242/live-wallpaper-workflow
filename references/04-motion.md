@@ -63,14 +63,43 @@ python3 -W ignore tools/wallpaper.py check-loop 新图/loop.mp4
 
 检查视频时，停在摆动幅度最大的几帧，查看是否有露出空白、撕裂和网格穿插。
 
+## 微调骨架
+
+`.zipzi` 做好之后，头发太硬、摆幅太大这类问题，可以直接在 Zipzi 里改数值，不用重做骨架。用户要先打开 Zipzi Editor 和要调的文件。
+
+- **网页**：`$ZIPZI_PYTHON -I tools/zipzi_live.py` 打开“骨架预览”，由用户自己拖滑块。
+- **MCP**：`tools/zipzi_mcp.py` 让 AI 代理读写同一个文件。两边可以同时开着，网页会自动更新。
+
+用 MCP 时按以下顺序：
+
+1. `zipzi_status` 看打开的是哪个文件。不是用户要改的那个，就先问清楚。
+2. `zipzi_constraints`、`zipzi_bones` 读出现在的数值，`zipzi_measure` 量出现在的摆幅。
+3. `zipzi_edit` 修改。整束头发用 `match` 加 `scale`（倍数）或 `add`（增减），可以保留从根到尾逐节变软的差别；用 `set` 会把每一节变成同一个数值。
+4. 再量一次摆幅，用 `zipzi_render` 出图，把前后的数值和图给用户看。
+5. 用户满意后，用 `zipzi_save_as` 另存为新文件名。另存后编辑器会改为打开新文件。
+
+每次修改都要带上最近读到的 `version`。返回 `STALE` 表示文件刚被改过，要重新读取，再决定怎么改，不要直接重发。
+
+| 数值 | 作用 |
+| --- | --- |
+| `strength` 回弹力 | 越小越软，摆得越宽 |
+| `damping` 阻尼 | 越接近 1，停下来越慢 |
+| `inertia` 惯性 | 越大，越容易被身体的移动带动，甩得越开 |
+| `mix` 物理强度 | 0 为只用动作，1 为完全用物理 |
+| `wind`、`gravity` | 持续的风和重力，默认为 0 |
+
+调完后要重新用 `movie` 导出视频，再运行 `check-loop`。
+
 ## Zipzi 环境
 
-`zipzi` 和 `movie` 需要独立的 Python 环境。安装前先征得用户同意：
+`zipzi`、`movie` 和微调骨架需要独立的 Python 环境。安装前先征得用户同意：
 
 ```bash
-uv venv ~/zipzi_env
-uv pip install --python ~/zipzi_env/bin/python zipzi==0.10.0a1
+uv venv --python 3.14 ~/zipzi_env
+uv pip install --python ~/zipzi_env/bin/python "zipzi[inspection]==0.10.0a1" zipzi-native==0.10.0a1
 export ZIPZI_PYTHON=~/zipzi_env/bin/python
 ```
+
+只支持 Python 3.14。`zipzi-native` 是计算部分，缺少时会报 `LOCAL_BACKEND_MISSING`；`inspection` 会装上 Pillow，“骨架预览”要用它读取图片。
 
 编辑器是 Zipzi Editor，官方页面 <https://github.com/getzipzi/zipzi-2d>。打开文件：文件 → 打开… → 选 `.zipzi`。它仍是测试版，请保留 Spine 文件夹作为主文件。

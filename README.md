@@ -21,6 +21,7 @@
 - [第 4 步：动态](#第-4-步动态)
 - [快速开始](#快速开始)
 - [处理自己的图片](#处理自己的图片)
+- [在 Zipzi 里微调骨架](#在-zipzi-里微调骨架)
 - [命令一览](#命令一览)
 - [图层包格式](#图层包格式)
 - [项目结构](#项目结构)
@@ -241,11 +242,11 @@ cd live-wallpaper-workflow
 python3 -m pip install -r requirements.txt
 ```
 
-输出 `.zipzi` 和视频时，还需要一个独立的 Zipzi 环境。检查视频时，`PATH` 中需要有 `ffmpeg`。
+输出 `.zipzi` 和视频，以及微调骨架时，还需要一个独立的 Zipzi 环境。它只支持 Python 3.14，两个包都要安装。检查视频时，`PATH` 中需要有 `ffmpeg`。
 
 ```bash
-uv venv ~/zipzi_env
-uv pip install --python ~/zipzi_env/bin/python zipzi==0.10.0a1
+uv venv --python 3.14 ~/zipzi_env
+uv pip install --python ~/zipzi_env/bin/python "zipzi[inspection]==0.10.0a1" zipzi-native==0.10.0a1
 export ZIPZI_PYTHON=~/zipzi_env/bin/python
 ```
 
@@ -318,6 +319,32 @@ python3 -W ignore tools/wallpaper.py check-loop 新图/成品/loop.mp4
 
 [`SKILL.md`](SKILL.md) 是写给 AI 代理的完整步骤，包括每一步的完成标准。把整个文件夹和插画交给支持 Skill 的代理（例如 Claude Code），要求它“按照 SKILL.md 处理这张图”。它会先列出部件表和需要生成的张数，确认后才开始。
 
+## 在 Zipzi 里微调骨架
+
+![骨架预览：选中全部长发，一起调整物理数值](docs/images/ui_rig.webp)
+
+做好的 `.zipzi` 可以继续调整头发的软硬、风、骨骼角度等数值。有两种方法，改的都是 Zipzi Editor 里正打开的文件，可以撤销。先打开 Zipzi Editor 和要调的文件，并按[安装工具](#安装工具)设置好 `ZIPZI_PYTHON`。
+
+**在网页里调**
+
+```bash
+$ZIPZI_PYTHON -I tools/zipzi_live.py
+```
+
+浏览器会打开“骨架预览”。点选骨骼，或搜索“长发”再按“全选结果”，然后拖动滑块。几秒后会按 Zipzi 的计算结果重新播放，也可以左右对比改动前后。
+
+**让 Claude Code 调**
+
+在本文件夹运行一次，然后开一个新对话：
+
+```bash
+claude mcp add zipzi -- "$ZIPZI_PYTHON" -I "$PWD/tools/zipzi_mcp.py"
+```
+
+之后可以直接说“把长发放软一点，量一下摆幅，再出一张图给我看”。
+
+满意后用“另存为”保存成新文件。已有的文件不会被覆盖。另存后，Zipzi 会改为打开新文件。
+
 ## 命令一览
 
 | 命令 | 用途 |
@@ -338,7 +365,7 @@ python3 -W ignore tools/wallpaper.py check-loop 新图/成品/loop.mp4
 | `check-loop` | 检查视频首尾是否衔接 |
 | `all` | 依次运行从 `check-pack` 到 `zipzi` 的步骤 |
 
-全部选项见 [工具说明](tools/README.md)。
+以上命令都通过 `tools/wallpaper.py` 运行。`tools/zipzi_live.py` 和 `tools/zipzi_mcp.py` 要用 Zipzi 环境的 Python 单独运行。全部选项见 [工具说明](tools/README.md)。
 
 ## 图层包格式
 
@@ -376,6 +403,7 @@ requirements.txt    工具需要的 Python 依赖包
 references/         每一步的详细做法、部件表示例、常见错误
 tools/              格式转换和检查工具，入口是 wallpaper.py
 检查台/             离线检查网页，内含狐耳角色的数据
+骨架预览/           微调骨架的网页，由 tools/zipzi_live.py 打开
 example_fox/        完整示例：图层包、部件清单、Spine 文件夹、Zipzi 项目
 docs/images/        本页的图片
 ```
@@ -385,6 +413,7 @@ docs/images/        本页的图片
 - 检查台只在 Chrome 中测试过。“绘画过程”需要支持 WebGPU 的浏览器。
 - 骨架以 Spine 4.3 为准。Zipzi 不支持 Spine 的滑块（slider）约束，导入时工具会自动略过，并列出略过了哪些。
 - Zipzi 仍在测试阶段，请保留 Spine 文件夹作为主文件。
+- 微调骨架只在 macOS 和狐耳角色上测试过。网页可以调物理数值和骨骼初始位置，不能新增骨骼、改网格或改关键帧。
 - 角色用骨架绑定，不能导出成 Live2D Cubism 格式。
 
 ## 使用的开源软件与授权
@@ -396,7 +425,7 @@ docs/images/        本页的图片
 | 软件 | 用途 | 许可证 |
 | --- | --- | --- |
 | [Nibelle Studio](https://github.com/luern0313/Nibelle-Studio)<br>Copyright (c) 2026 luern0313 | `检查台/`，以它的网页编辑器和渲染引擎为基础修改 | MIT，见 [LICENSE](检查台/LICENSE)。引擎用到的 Rust 依赖包见 [THIRD-PARTY.txt](检查台/THIRD-PARTY.txt) |
-| [Meta Astryx](https://github.com/meta/astryx)<br>Copyright (c) 2026 Meta Platforms, Inc. | `检查台/checker/astryx.css`，把它的设计数值和组件尺寸写成普通 CSS | MIT，见 [ASTRYX-LICENSE.txt](检查台/checker/ASTRYX-LICENSE.txt) |
+| [Meta Astryx](https://github.com/meta/astryx)<br>Copyright (c) 2026 Meta Platforms, Inc. | `检查台/checker/astryx.css` 和 `骨架预览/astryx.css`，把它的设计数值和组件尺寸写成普通 CSS | MIT，见 [ASTRYX-LICENSE.txt](检查台/checker/ASTRYX-LICENSE.txt) |
 
 对 Nibelle Studio 的主要修改：加入“拆分图层”画面和画稿列表，改成分离式面板，换上 Astryx 外观，加入过渡动画，移除连接外部网站的脚本。
 
@@ -404,7 +433,7 @@ docs/images/        本页的图片
 
 | 软件 | 用途 | 许可证 |
 | --- | --- | --- |
-| [Zipzi SDK](https://github.com/getzipzi/zipzi-2d)（Python 包 `zipzi`） | 输出 `.zipzi` 和视频 | MIT |
+| [Zipzi SDK](https://github.com/getzipzi/zipzi-2d)（Python 包 `zipzi` 和 `zipzi-native`） | 输出 `.zipzi` 和视频，微调骨架 | MIT |
 | [Zipzi Editor](https://github.com/getzipzi/zipzi-2d) | 打开和编辑 `.zipzi` | GPL-3.0-only |
 | [NumPy](https://numpy.org)、[SciPy](https://scipy.org) | 图像计算 | BSD-3-Clause |
 | [Pillow](https://python-pillow.org) | 读写图片 | MIT-CMU |

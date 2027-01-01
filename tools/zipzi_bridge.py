@@ -30,16 +30,16 @@ def resolve_zipzi_python(cli_path: Optional[str] = None) -> Path:
     if not raw:
         raise RuntimeError(
             "未设置 Zipzi Python 路径！请通过 --zipzi-python <路径> 或环境变量 ZIPZI_PYTHON 指定。\n"
-            "若尚未安装 Zipzi 独立环境，请按以下步骤创建（需要 Python 3.12+）：\n"
-            "  uv venv <环境目录>\n"
-            "  uv pip install --python <环境目录>/bin/python zipzi==0.10.0a1\n"
+            "若尚未安装 Zipzi 独立环境，请按以下步骤创建（需要 Python 3.14）：\n"
+            "  uv venv --python 3.14 <环境目录>\n"
+            "  uv pip install --python <环境目录>/bin/python \"zipzi[inspection]==0.10.0a1\" zipzi-native==0.10.0a1\n"
             "完成后设置：export ZIPZI_PYTHON=<环境目录>/bin/python"
         )
     exe = Path(raw)
     if not exe.is_file():
         raise FileNotFoundError(
             f"找不到指定的 Zipzi Python 可执行文件：{exe}\n"
-            "请确认 --zipzi-python / ZIPZI_PYTHON 路径是否正确，或使用 uv venv + uv pip install zipzi==0.10.0a1 安装。"
+            "请确认 --zipzi-python / ZIPZI_PYTHON 路径是否正确，或按 tools/README.md 的“环境需求”重新安装。"
         )
     return exe
 

@@ -23,6 +23,7 @@ The checker's interface, the detailed guides and the messages printed by the too
 - [Step 4: Animate](#step-4-animate)
 - [Quick start](#quick-start)
 - [Use your own art](#use-your-own-art)
+- [Fine-tune the rig in Zipzi](#fine-tune-the-rig-in-zipzi)
 - [Commands](#commands)
 - [Layer pack format](#layer-pack-format)
 - [Project structure](#project-structure)
@@ -243,11 +244,11 @@ You need Python 3.9 or later:
 python3 -m pip install -r requirements.txt
 ```
 
-Exporting `.zipzi` files and videos also needs a separate Zipzi environment. Checking videos needs `ffmpeg` on your `PATH`.
+Exporting `.zipzi` files and videos, and fine-tuning a rig, also need a separate Zipzi environment. It only supports Python 3.14, and both packages are required. Checking videos needs `ffmpeg` on your `PATH`.
 
 ```bash
-uv venv ~/zipzi_env
-uv pip install --python ~/zipzi_env/bin/python zipzi==0.10.0a1
+uv venv --python 3.14 ~/zipzi_env
+uv pip install --python ~/zipzi_env/bin/python "zipzi[inspection]==0.10.0a1" zipzi-native==0.10.0a1
 export ZIPZI_PYTHON=~/zipzi_env/bin/python
 ```
 
@@ -320,6 +321,32 @@ python3 -W ignore tools/wallpaper.py check-loop my_art/out/loop.mp4
 
 [`SKILL.md`](SKILL.md) contains the full procedure for an AI agent, including when each step counts as finished. Give the whole folder and your illustration to an agent that supports skills, such as Claude Code, and ask it to "follow SKILL.md for this picture". It lists the parts and the number of images to generate first, and starts only after you confirm.
 
+## Fine-tune the rig in Zipzi
+
+![Rig preview with all the long hair selected, ready to adjust together](docs/images/ui_rig.webp)
+
+You can keep adjusting a finished `.zipzi`: how soft the hair is, the wind, bone angles and so on. There are two ways, and both change the file that is open in Zipzi Editor, so you can undo. First open Zipzi Editor and the file you want to adjust, and set `ZIPZI_PYTHON` as shown in [Install the tools](#install-the-tools).
+
+**In the web page**
+
+```bash
+$ZIPZI_PYTHON -I tools/zipzi_live.py
+```
+
+Your browser opens 骨架预览 (Rig preview). Click a bone, or search for `长发` (long hair) and press 全选结果 (Select all results), then drag the sliders. After a few seconds it replays the motion as Zipzi calculates it. You can also compare before and after side by side.
+
+**With Claude Code**
+
+Run this once in this folder, then start a new conversation:
+
+```bash
+claude mcp add zipzi -- "$ZIPZI_PYTHON" -I "$PWD/tools/zipzi_mcp.py"
+```
+
+Then just ask, for example: "Make the long hair a little softer, measure how far it swings, and show me a frame."
+
+When you like the result, use 另存为 (Save as) to save a new file. Existing files are never overwritten. After saving, Zipzi switches to the new file.
+
 ## Commands
 
 | Command | What it does |
@@ -340,7 +367,7 @@ python3 -W ignore tools/wallpaper.py check-loop my_art/out/loop.mp4
 | `check-loop` | Checks that the end of a video meets its start |
 | `all` | Runs every step from `check-pack` to `zipzi` |
 
-All options are listed in the [tools reference](tools/README.md).
+These all run through `tools/wallpaper.py`. Run `tools/zipzi_live.py` and `tools/zipzi_mcp.py` separately, with the Zipzi environment's Python. All options are listed in the [tools reference](tools/README.md).
 
 ## Layer pack format
 
@@ -378,6 +405,7 @@ requirements.txt    Python packages the tools need
 references/         a guide for each step, an example parts table and common mistakes
 tools/              conversion and checking tools, run through wallpaper.py
 检查台/             the offline checker page, loaded with the example character
+骨架预览/           the rig preview page, opened by tools/zipzi_live.py
 example_fox/        the full example: layer pack, parts list, Spine folder and Zipzi project
 docs/images/        images for this page
 ```
@@ -387,6 +415,7 @@ docs/images/        images for this page
 - The checker has only been tested in Chrome. The 绘画过程 (Drawing) view needs a browser with WebGPU.
 - Rigs target Spine 4.3. Zipzi does not support Spine's slider constraints, so the tool skips them on import and lists what it skipped.
 - Zipzi is still in testing. Keep the Spine folder as your master copy.
+- Fine-tuning has only been tested on macOS with the example character. The page adjusts physics values and the bones' starting positions. It cannot add bones, or edit meshes or keyframes.
 - The character is rigged with bones, so it cannot be exported to the Live2D Cubism format.
 
 ## Open-source software used
@@ -398,7 +427,7 @@ This project uses the following open-source software. Thank you to the authors.
 | Software | Where it is used | License |
 | --- | --- | --- |
 | [Nibelle Studio](https://github.com/luern0313/Nibelle-Studio)<br>Copyright (c) 2026 luern0313 | `检查台/`, which is modified from its web editor and rendering engine | MIT, see [LICENSE](检查台/LICENSE). The engine's Rust packages are listed in [THIRD-PARTY.txt](检查台/THIRD-PARTY.txt) |
-| [Meta Astryx](https://github.com/meta/astryx)<br>Copyright (c) 2026 Meta Platforms, Inc. | `检查台/checker/astryx.css`, which restates its design values and component sizes as plain CSS | MIT, see [ASTRYX-LICENSE.txt](检查台/checker/ASTRYX-LICENSE.txt) |
+| [Meta Astryx](https://github.com/meta/astryx)<br>Copyright (c) 2026 Meta Platforms, Inc. | `检查台/checker/astryx.css` and `骨架预览/astryx.css`, which restate its design values and component sizes as plain CSS | MIT, see [ASTRYX-LICENSE.txt](检查台/checker/ASTRYX-LICENSE.txt) |
 
 Main changes to Nibelle Studio: added the 拆分图层 (Layers) view and a drawing list, switched to separate floating panels, applied the Astryx look, added transitions, and removed scripts that connect to outside websites.
 
@@ -406,7 +435,7 @@ Main changes to Nibelle Studio: added the 拆分图层 (Layers) view and a drawi
 
 | Software | Where it is used | License |
 | --- | --- | --- |
-| [Zipzi SDK](https://github.com/getzipzi/zipzi-2d) (Python package `zipzi`) | Exporting `.zipzi` files and videos | MIT |
+| [Zipzi SDK](https://github.com/getzipzi/zipzi-2d) (Python packages `zipzi` and `zipzi-native`) | Exporting `.zipzi` files and videos, fine-tuning rigs | MIT |
 | [Zipzi Editor](https://github.com/getzipzi/zipzi-2d) | Opening and editing `.zipzi` files | GPL-3.0-only |
 | [NumPy](https://numpy.org), [SciPy](https://scipy.org) | Image calculations | BSD-3-Clause |
 | [Pillow](https://python-pillow.org) | Reading and writing images | MIT-CMU |

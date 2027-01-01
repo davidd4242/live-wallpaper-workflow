@@ -9,12 +9,12 @@ Python 工具组，负责将分层 PSD／图层包转换为检查台数据、Spi
    ```bash
    python3 -W ignore wallpaper.py <子命令> [选项]
    ```
-2. **Zipzi 独立 Python（仅 `zipzi`、`movie`、`all` 需要）**：
+2. **Zipzi 独立 Python 3.14（仅 `zipzi`、`movie`、`all`、`zipzi_live.py`、`zipzi_mcp.py` 需要）**：
    通过 `--zipzi-python <路径>` 或环境变量 `ZIPZI_PYTHON` 指定，主程序会使用 `python -I` 子进程调用。
    若尚未创建 Zipzi 环境：
    ```bash
-   uv venv /path/to/zipzi_env
-   uv pip install --python /path/to/zipzi_env/bin/python zipzi==0.10.0a1
+   uv venv --python 3.14 /path/to/zipzi_env
+   uv pip install --python /path/to/zipzi_env/bin/python "zipzi[inspection]==0.10.0a1" zipzi-native==0.10.0a1
    export ZIPZI_PYTHON=/path/to/zipzi_env/bin/python
    ```
 3. **视频解码（`check-loop`）**：使用 `PATH` 中的 `ffmpeg`。
@@ -33,8 +33,12 @@ Python 工具组，负责将分层 PSD／图层包转换为检查台数据、Spi
 - `spine_tools.py`：`spine`（自动建立骨架 + `--rig` 整理、网格绕向与骨骼顺序规范化）
 - `spine_check.py`：`check-spine`（8 项骨架与动作验证）
 - `zipzi_bridge.py` + `_zipzi_worker.py`：`zipzi`、`movie`、`check-loop`
+- `zipzi_core.py`：连接打开中的 Zipzi Editor，读取、修改、采样和渲染
+- `zipzi_live.py`：“骨架预览”网页的本机服务
+- `zipzi_mcp.py`：供 Claude Code 等 MCP 客户端使用的 stdio 服务器
 - `test_wallpaper.py`：基于小型合成图层包运行的自动化测试
 - `test_generation.py`：生图设置与生成的自动化测试，只用假服务，不联网
+- `test_zipzi_live.py`：骨架预览与 MCP 的自动化测试，只用临时文件，不连接打开中的编辑器
 
 ## 子命令用法
 
@@ -148,7 +152,40 @@ python3 -W ignore wallpaper.py all PACK OUTDIR [--name wallpaper] [--seconds 30]
 ```
 - 依次运行 `check-pack` → `checker`（默认取 `tools/` 旁的 `检查台/` 输出即开即用的 `<OUTDIR>/检查台/`）→ `spine` → `check-spine` → `zipzi`，任何一步失败立即中止。
 
+## 微调骨架
+
+以下两个程序都连接打开中的 Zipzi Editor，要用 Zipzi 环境的 Python 运行。
+
+### `zipzi_live.py`：骨架预览
+```bash
+$ZIPZI_PYTHON -I tools/zipzi_live.py [页面文件夹] [--port 47720] [--no-open]
+```
+- 只有这台电脑能打开，按 Ctrl-C 结束。端口被占用时会往后找，实际地址显示在终端。
+- 数值直接写入 Zipzi 里打开的文件，每次修改是一个撤销步骤。Zipzi 或 MCP 做了其他修改时，页面会自动更新。
+
+### `zipzi_mcp.py`：MCP 服务器
+在仓库文件夹运行一次，加入 Claude Code，然后开一个新对话：
+```bash
+claude mcp add zipzi -- "$ZIPZI_PYTHON" -I "$PWD/tools/zipzi_mcp.py"
+```
+移除：`claude mcp remove zipzi`。设置里是绝对路径，移动文件夹后要重新加入。
+
+| 工具 | 用途 |
+| --- | --- |
+| `zipzi_status` | 打开的文件、版本号、有没有未保存的修改 |
+| `zipzi_motions` | 动作列表 |
+| `zipzi_constraints`、`zipzi_bones` | 读取约束和骨骼的数值，可按名称筛选 |
+| `zipzi_edit` | 批量修改，可用 `set`、`scale`、`add`；有一项无效就全部不改 |
+| `zipzi_undo`、`zipzi_redo` | 撤销、重做一步 |
+| `zipzi_measure` | 量出骨骼末端的摆动范围 |
+| `zipzi_render` | 输出某一时刻的 PNG |
+| `zipzi_save_as` | 另存为新文件，目标已存在时拒绝。之后编辑器打开的是新文件 |
+
+修改、撤销、重做和另存都要带上最近读到的 `version`。文件在这之后改过就返回 `STALE`，不会写入。
+
 ## 运行自动化测试
 ```bash
 python3 -W ignore test_wallpaper.py
+python3 -W ignore test_generation.py
+$ZIPZI_PYTHON -I test_zipzi_live.py
 ```

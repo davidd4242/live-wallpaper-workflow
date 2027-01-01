@@ -57,7 +57,12 @@ python3 -W ignore tools/wallpaper.py all 新图/pack 新图/成品 --name <英�
 # 导出视频，再检查首尾是否衔接
 python3 -W ignore tools/wallpaper.py movie 新图/成品/<英文名>.zipzi loop 新图/成品/loop.mp4 --size 3840x2160
 python3 -W ignore tools/wallpaper.py check-loop 新图/成品/loop.mp4
+
+# 微调骨架：用户先在 Zipzi Editor 打开文件，再打开网页自己调
+$ZIPZI_PYTHON -I tools/zipzi_live.py
 ```
+
+有 `zipzi_*` 工具（来自 `tools/zipzi_mcp.py`）时，可以直接修改 Zipzi 里打开的文件，做法见 [04-motion.md](references/04-motion.md) 的“微调骨架”。没有时，征得用户同意后再接入，命令见 [tools/README.md](tools/README.md)。
 
 ## 每一步的完成标准
 
