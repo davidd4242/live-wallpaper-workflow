@@ -9,7 +9,7 @@ description: 将一张动漫插画拆成可动图层，修补被遮住的部分�
 
 | 步骤 | 工具 | 输出 | 详细做法 |
 | --- | --- | --- | --- |
-| 1 拆分 | 任何支持参考图和透明背景的生图工具 | 图层包 `pack/`、`部件清单.md` | [01-split.md](references/01-split.md) |
+| 1 拆分 | UPdream、TapNow 或自己的 API，也可以用其他支持参考图和透明背景的生图工具 | 图层包 `pack/`、`部件清单.md` | [01-split.md](references/01-split.md) |
 | 2 修补 | Nibelle（SVG，GPU 渲染） | 改好的图层、`.nibl` 画稿 | [02-nibelle.md](references/02-nibelle.md) |
 | 3 检查 | 检查台 `index.html` | 用户确认 | [03-check.md](references/03-check.md) |
 | 4 动态 | Spine、Zipzi | `spine/`、`.zipzi`、MP4 | [04-motion.md](references/04-motion.md) |
@@ -20,7 +20,8 @@ description: 将一张动漫插画拆成可动图层，修补被遮住的部分�
 
 1. 看原图，列出部件表：会动的部件各一层，被遮住的部分要补画完整。表的写法见第 1 步。
 2. 把部件表和预计生成张数给用户看。用户同意才开始生成。
-3. 为这张图开一个新文件夹，不要改动 `example_fox/`。那是完整示例，格式不清楚时对照它。
+3. 请用户打开“生图设置”，选好来源、登录和模型。运行 `python3 tools/wallpaper.py studio`，再点击页面右上角的设置按钮。登录和 Key 都由用户自己填写。
+4. 为这张图开一个新文件夹，不要改动 `example_fox/`。那是完整示例，格式不清楚时对照它。
 
 用户已有分层 PSD 时，跳过第 1 步：
 
@@ -37,7 +38,12 @@ python3 -W ignore tools/wallpaper.py psd2pack 图.psd 新图/pack --canvas 2000x
 python3 -W ignore tools/wallpaper.py split plan 新图/split_jobs.json
 python3 -W ignore tools/wallpaper.py split prepare 新图/split_jobs.json --out 新图/pack
 
-# 用生图工具逐件生成，存成 新图/pack/gen/<id>.png（透明背景）。然后对位、还原原图像素、组成图层包
+# 列出要生成的件、来源、模型和预估费用。不加 --yes 不会生成，也不会扣费
+python3 -W ignore tools/wallpaper.py split generate 新图/split_jobs.json --out 新图/pack
+# 用户看过张数和费用并同意之后，才加 --yes。结果存成 新图/pack/gen/<id>.png
+python3 -W ignore tools/wallpaper.py split generate 新图/split_jobs.json --out 新图/pack --yes
+
+# 对位、还原原图像素、组成图层包
 python3 -W ignore tools/wallpaper.py split place 新图/split_jobs.json --out 新图/pack
 
 # 部件清单和检查台
@@ -62,7 +68,7 @@ python3 -W ignore tools/wallpaper.py check-loop 新图/成品/loop.mp4
 
 ## 不可以做的事
 
-- 没有用户同意，不要开始生成。
-- 不要读取、显示或存放任何密钥。
+- 没有用户同意，不要开始生成。生成中断或网络出错时，原样重新运行同一条命令，不要改参数再提交，以免重复扣费。
+- 不要读取、显示或存放任何密钥，也不要请用户把 Key 发到对话里。`~/.updream/cli.json` 和 `~/.live-wallpaper/credentials.json` 都不要打开。
 - 不要覆盖用户的文件和正在打开的项目，尤其是 `.spine`、`.zipzi`、`.psd`。修改后另存为新文件名。
 - 不要用模糊或羽化掩盖接缝。线条要保持锐利。

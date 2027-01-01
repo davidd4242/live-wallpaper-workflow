@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="checker/controls.css">
   <link rel="stylesheet" href="checker/shell.css">
   <link rel="stylesheet" href="checker/layers-view.css">
+  <link rel="stylesheet" href="checker/settings.css">
   <link rel="stylesheet" href="checker/motion.css">
 
   <script defer src="data/project.js"></script>
@@ -69,6 +70,7 @@
   <script defer src="psd/dialog.js"></script>
   <script defer src="app.js"></script>
   <script defer src="checker/menubar.js"></script>
+  <script defer src="checker/settings.js"></script>
   <script defer src="checker/start.js"></script>
 </head>
 <body>
@@ -91,6 +93,7 @@
   <div class="menubar-end">
     <button id="about" class="icon" hidden aria-haspopup="dialog" aria-controls="aboutDialog" title="关于 Nibelle Studio" aria-label="关于 Nibelle Studio"><i data-icon="info"></i></button>
     <button id="gpuNotice" aria-haspopup="dialog" aria-controls="aboutDialog" hidden><i data-icon="warning"></i><span></span></button>
+    <button id="genSettings" class="icon" aria-haspopup="dialog" aria-controls="genDialog" title="生图设置" aria-label="生图设置"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
     <button id="theme" class="icon" aria-label="切换深色或浅色" title="切换深色或浅色"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500Z"/></svg><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
   </div>
 </header>
@@ -221,6 +224,61 @@
 </dialog>
 <dialog id="keysDialog" aria-labelledby="keysTitle"><form method="dialog"><div class="dialoghead"><h2 id="keysTitle">快捷键</h2><button class="icon" value="cancel" aria-label="关闭快捷键"><i data-icon="close"></i></button></div>
 <div class="dialog-body keys"><section><h3>拆分图层</h3><dl><div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>上一层、下一层</dd></div><div><dt><kbd>V</kbd></dt><dd>选择部件</dd></div><div><dt><kbd>H</kbd></dt><dd>拖动画面</dd></div><div><dt><kbd>Z</kbd></dt><dd>放大镜</dd></div><div><dt><kbd>E</kbd></dt><dd>分层展开</dd></div><div><dt><kbd>S</kbd></dt><dd>单独查看选中的图层</dd></div><div><dt><kbd>C</kbd></dt><dd>对比原图</dd></div><div><dt><kbd>F</kbd></dt><dd>适应画面</dd></div><div><dt><kbd>Esc</kbd></dt><dd>取消选择</dd></div></dl></section><section><h3>绘画过程</h3><dl><div><dt><kbd>V</kbd></dt><dd>选择笔画</dd></div><div><dt><kbd>H</kbd></dt><dd>拖动画布</dd></div><div><dt><kbd>+</kbd><kbd>-</kbd></dt><dd>放大、缩小</dd></div><div><dt><kbd>F</kbd></dt><dd>适应画布</dd></div><div><dt><kbd>1</kbd></dt><dd>原尺寸显示</dd></div><div><dt><kbd>空格键</kbd></dt><dd>播放、暂停（播放时）</dd></div></dl></section></div></form></dialog>
+<dialog id="genDialog" aria-labelledby="genTitle"><form method="dialog" autocomplete="off"><div class="dialoghead"><h2 id="genTitle">生图设置</h2><button class="icon" value="cancel" aria-label="关闭生图设置"><i data-icon="close"></i></button></div>
+<div class="dialog-body">
+  <div id="genOffline" class="gen-note">
+    <p>拆分时用哪个服务补画，在这里设置。登录和 Key 由本机的小服务保管，直接双击打开的页面不能使用。</p>
+    <p>请在工作流文件夹的终端中运行下面的命令，它会重新打开这个页面：</p>
+    <div class="gen-row"><code id="genCommand">python3 tools/wallpaper.py studio</code><button type="button" id="genCopyCommand"><i data-icon="copy"></i><span>复制</span></button></div>
+  </div>
+  <div id="genOnline" class="dialog-stack" hidden>
+    <fieldset class="gen-section"><legend>生图来源</legend>
+      <div class="gen-sources">
+        <label class="gen-source"><input type="radio" name="genProvider" value="updream"><span><strong>UPdream</strong><small>通过本机的 updream 命令行，用 API Key 登录</small></span><span class="gen-state"></span></label>
+        <label class="gen-source"><input type="radio" name="genProvider" value="tapnow"><span><strong>TapNow</strong><small>在 TapNow 官方页面登录授权</small></span><span class="gen-state"></span></label>
+        <label class="gen-source"><input type="radio" name="genProvider" value="api"><span><strong>自己的 API</strong><small>填写兼容 OpenAI 的接口地址和 Key</small></span><span class="gen-state"></span></label>
+      </div>
+    </fieldset>
+
+    <section id="gen-updream" class="gen-section" aria-label="UPdream 连接" hidden>
+      <h3>连接 UPdream</h3>
+      <div class="field"><label for="genCliPath">命令行位置</label><div class="gen-row"><input type="text" id="genCliPath" spellcheck="false" autocomplete="off"><button type="button" id="genCliCheck">检查</button></div>
+        <p>留空会自动查找。还没有安装，可以看<a href="https://www.bilibili.com/aka/cli/" target="_blank" rel="noopener noreferrer">官方安装教程</a>。</p></div>
+      <div class="gen-row"><span id="genCliState" class="gen-state" role="status"></span></div>
+      <div id="genCliOld" class="gen-note" data-kind="warning" hidden><p>updream 版本过旧，请按官方教程升级到 0.2.0 或以上。升级后不需要重新登录。</p></div>
+      <div id="genCliColor" class="gen-note" data-kind="warning" hidden><p>updream 正连着测试环境。请先运行 updream debug color --clear，再开始生图。</p></div>
+      <div class="field"><label for="genUpdreamKey">API Key</label><div class="gen-row"><input type="password" id="genUpdreamKey" placeholder="sk-" spellcheck="false" autocomplete="new-password"><button type="button" id="genUpdreamLogin">登录</button></div>
+        <p>在 UPdream 网页的“设置 → API 密钥”创建。UPdream 命令行只支持 Key 登录，登录后这台电脑上的 updream 会一起换成这个账号。</p></div>
+    </section>
+
+    <section id="gen-tapnow" class="gen-section" aria-label="TapNow 连接" hidden>
+      <h3>连接 TapNow</h3>
+      <div class="gen-row"><span id="genTapnowState" class="gen-state" role="status"></span><button type="button" id="genTapnowLogin">登录 TapNow</button><button type="button" id="genTapnowLogout" hidden>退出登录</button></div>
+      <p class="gen-hint">登录和授权都在 TapNow 的页面完成，这里不会看到你的密码。</p>
+    </section>
+
+    <section id="gen-api" class="gen-section" aria-label="API 连接" hidden>
+      <h3>连接自己的 API</h3>
+      <div class="field"><label for="genBaseUrl">接口地址</label><input type="url" id="genBaseUrl" placeholder="https://api.openai.com/v1" spellcheck="false" autocomplete="off"><p>原图的裁图和提示词会发送到这个地址。</p></div>
+      <div class="field"><label for="genApiKey">API Key</label><div class="gen-row"><input type="password" id="genApiKey" spellcheck="false" autocomplete="new-password"><button type="button" id="genApiSave">保存</button><button type="button" id="genApiClear" hidden>清除</button></div><p>保存在本机，只有当前用户能读取。</p></div>
+      <div class="gen-row"><button type="button" id="genApiTest">测试连接</button></div>
+    </section>
+
+    <section id="genModels" class="gen-section" aria-label="模型" hidden>
+      <h3>模型</h3>
+      <div id="genProjectField" class="field"><label for="genProject">保存到项目</label><select id="genProject"></select></div>
+      <div class="gen-pair">
+        <div id="genModelPick" class="field"><label for="genModel">图片模型</label><select id="genModel"></select></div>
+        <div id="genModelText" class="field" hidden><label for="genModelName">图片模型</label><input type="text" id="genModelName" list="genModelNames" spellcheck="false" autocomplete="off"><datalist id="genModelNames"></datalist></div>
+        <div id="genResolutionField" class="field"><label for="genResolution">分辨率</label><select id="genResolution"></select></div>
+      </div>
+      <p id="genModelHint" class="gen-hint"></p>
+      <div id="genOpaque" class="gen-note" data-kind="warning" hidden><p id="genOpaqueText"></p></div>
+    </section>
+  </div>
+</div>
+<div class="dialog-foot"><p id="genStatus" role="status"></p><button value="done" class="primary">完成</button></div>
+</form></dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><div class="dialoghead"><h2 id="exportTitle">导出 PNG</h2><button class="icon" value="cancel" aria-label="关闭导出"><i data-icon="close"></i></button></div>
 <div class="dialog-body">
 <div class="field"><span id="ratioLabel">导出倍率</span><select id="ratio" aria-labelledby="ratioLabel"><option value="0.5">0.5×</option><option value="1" selected>1×（原尺寸）</option><option value="2">2×</option><option value="4">4×</option></select><p id="outputDims" aria-live="polite"></p></div>

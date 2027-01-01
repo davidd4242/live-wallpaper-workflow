@@ -18,7 +18,8 @@ function createMenuBar(host, layers) {
         press("reloadDrawing", "重新加载画稿"), null,
         press("openReference", "加载原图…"), null,
         press("splitPsd", "拆分成 PSD…"), press("export", "导出 PNG…")
-      ] : [null, layers.command("saveLayer"), layers.command("saveView")]
+      ] : [null, layers.command("saveLayer"), layers.command("saveView")],
+      null, press("genSettings", "生图设置…")
     ],
     视图: () => [
       pick("拆分图层", !painting(), () => Checker.show("layers")),

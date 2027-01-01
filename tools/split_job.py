@@ -1215,6 +1215,47 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# 子命令：generate
+# ---------------------------------------------------------------------------
+
+
+def run_generate(args: argparse.Namespace) -> int:
+    """收集每件的裁图、标记图、参考图和提示词，交给 gen_run 生成。"""
+    import gen_run
+    from gen_settings import Settings
+
+    jobs_path, out_dir = Path(args.jobs_json), Path(args.out)
+    cfg, errors = validate_jobs_config(jobs_path, allow_missing_source=False)
+    if errors or cfg is None:
+        raise ValueError("工作文件检查失败：\n  " + "\n  ".join(errors))
+    jobs = sorted(_filter_jobs(cfg["jobs"], args.only), key=lambda j: (j.get("order", 0), j["id"]))
+
+    items, missing, stale = [], [], []
+    for job in jobs:
+        jid, in_dir = job["id"], out_dir / "in"
+        paths = [in_dir / f"{jid}.png"] + ([in_dir / f"{jid}_mark.png"] if job.get("mark") else [])
+        text = in_dir / f"{jid}.txt"
+        if not all(path.is_file() for path in paths + [text]):
+            missing.append(jid)
+            continue
+        prompt = text.read_text(encoding="utf-8").strip()
+        if prompt != build_job_prompt(cfg, job).strip():
+            stale.append(jid)
+        refs = [str(ref) for ref in job.get("refs") or []]
+        items.append(gen_run.Item(
+            id=jid, name=str(job.get("name") or jid), ratio=job["ratio"], ratio_value=RATIO_MAP[job["ratio"]],
+            transparent=bool(job.get("transparent", True)), prompt=prompt, images=paths,
+            refs=[ref if ref.startswith(("http://", "https://")) else str(_resolve_rel(jobs_path.parent, ref)) for ref in refs],
+        ))
+    if missing:
+        raise ValueError(f"缺少 {len(missing)} 件的裁图或提示词，请先运行 split prepare：{', '.join(missing)}")
+    if stale:
+        print(f"[提示] 这些提示词与 jobs.json 不同，会使用 in/ 里的版本；如果不是你改的，请重新运行 split prepare：{', '.join(stale)}")
+    return gen_run.run(items, out_dir / "gen", Settings(), provider=args.provider, model=args.model,
+                       resolution=args.resolution, yes=args.yes, force=args.force, resubmit=args.resubmit)
+
+
+# ---------------------------------------------------------------------------
 # CLI 入口
 # ---------------------------------------------------------------------------
 
@@ -1222,7 +1263,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="split_job.py",
-        description="第一步“拆分”工具：plan（检查）／prepare（裁图与提示词）／place（对位与图层包）",
+        description="第一步“拆分”工具：plan（检查）／prepare（裁图与提示词）／generate（逐件生图）／place（对位与图层包）",
     )
     sub = parser.add_subparsers(dest="subcmd", required=True)
 
@@ -1234,6 +1275,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_prep.add_argument("jobs_json", help="split_jobs.json 路径")
     p_prep.add_argument("--out", required=True, help="输出工作目录（会写入 <dir>/in/）")
     p_prep.add_argument("--only", default=None, help="只处理指定 id（以逗号分隔）")
+
+    p_gen = sub.add_parser("generate", help="按生图设置逐件生图，存入 <dir>/gen/；不加 --yes 只列出内容")
+    p_gen.add_argument("jobs_json", help="split_jobs.json 路径")
+    p_gen.add_argument("--out", required=True, help="工作目录（读取 in/，写入 gen/）")
+    p_gen.add_argument("--only", default=None, help="只处理指定 id（以逗号分隔）")
+    p_gen.add_argument("--provider", choices=["updream", "tapnow", "api"], default=None, help="这次使用的来源（默认用生图设置）")
+    p_gen.add_argument("--model", default=None, help="这次使用的模型（默认用生图设置）")
+    p_gen.add_argument("--resolution", default=None, help="这次使用的分辨率，例如 2K（默认用生图设置）")
+    p_gen.add_argument("--yes", action="store_true", help="确认开始生成，会消耗积分或额度")
+    p_gen.add_argument("--force", action="store_true", help="已有结果的也重新生成，旧图移到 gen/old/")
+    p_gen.add_argument("--resubmit", action="store_true", help="上次没有收到确认的也重新提交，可能重复扣费")
 
     p_place = sub.add_parser("place", help="将生成图 ECC 对位并还原原图可见像素，输出 layer-pack/1 与 compare.png")
     p_place.add_argument("jobs_json", help="split_jobs.json 路径")
@@ -1263,6 +1315,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     f"提示词：{Path(item['prompt']).name} → 保存为：gen/{item['id']}.png（或 .webp）"
                 )
             return 0
+
+        if args.subcmd == "generate":
+            return run_generate(args)
 
         if args.subcmd == "place":
             res = run_place(Path(args.jobs_json), Path(args.out))

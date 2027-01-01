@@ -274,7 +274,20 @@ Then open `try/checker/index.html`.
    python3 -W ignore tools/wallpaper.py split prepare my_art/split_jobs.json --out my_art/pack
    ```
 
-3. Generate each part with your image generator. Save it as `my_art/pack/gen/<id>.png` or `.webp`, with a transparent background.
+3. Open the checker, click "生图设置" (image generation settings) at the top right, choose UPdream, TapNow or your own API, then sign in and pick a model:
+
+   ```bash
+   python3 tools/wallpaper.py studio
+   ```
+
+   Then generate the parts. The first command only lists the parts and any cost estimate. The second one starts generating and spends credits:
+
+   ```bash
+   python3 -W ignore tools/wallpaper.py split generate my_art/split_jobs.json --out my_art/pack
+   python3 -W ignore tools/wallpaper.py split generate my_art/split_jobs.json --out my_art/pack --yes
+   ```
+
+   You can also use any other image generator. Save each part as `my_art/pack/gen/<id>.png` or `.webp`, with a transparent background.
 4. Align the parts and build the layer pack, then open `my_art/pack/compare.png` to see the result:
 
    ```bash
@@ -313,7 +326,9 @@ python3 -W ignore tools/wallpaper.py check-loop my_art/out/loop.mp4
 | --- | --- |
 | `split plan` | Checks the parts table and lists how many images to generate |
 | `split prepare` | Crops images, draws markers and writes prompts |
+| `split generate` | Generates each part with your settings; starts only with `--yes` |
 | `split place` | Aligns results, restores original pixels and builds the layer pack |
+| `studio` | Opens the checker on this computer with image generation settings |
 | `psd2pack` | Converts a layered PSD to a layer pack |
 | `check-pack` | Checks files, sizes, clipping, stray specks and stacking error |
 | `parts` | Writes the parts list as Markdown and CSV |

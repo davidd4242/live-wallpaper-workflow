@@ -633,7 +633,7 @@
   window.addEventListener("keydown",e=>{
     // Without closedby, repeated Escape can send a non-cancelable dialog event.
     if(e.key==="Escape"&&exportSession?.job?.copying){e.preventDefault();return;}
-    if(e.isComposing||playback.active||$("aboutDialog").open||$("exportDialog").open||psdExport.open)return;
+    if(e.isComposing||playback.active||$("aboutDialog").open||$("exportDialog").open||$("genDialog").open||psdExport.open)return;
     if(e.target!==feedbackComparison.input&&["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;
     if(e.key==="Alt")canvasTools.altChanged(true);
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){e.preventDefault();pickDrawings();return}
@@ -679,6 +679,7 @@
   const closeExport=exportDialog.querySelector('[value="cancel"]');
   const canCopyPng=navigator.clipboard?.write&&window.ClipboardItem&&ClipboardItem.supports?.("image/png")!==false;
   closeOnBackdrop($("aboutDialog"));
+  closeOnBackdrop($("genDialog"));
   closeOnBackdrop(exportDialog,()=>!exportSession.job);
   const psdExport=createPsdExport($,{current:()=>documents.active,ready,closeOnBackdrop,report:message});
   exportDialog.oncancel=e=>{if(exportSession?.job?.copying)e.preventDefault();};

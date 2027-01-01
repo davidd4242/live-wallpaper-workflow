@@ -2,7 +2,7 @@
 """动态壁纸后端工具：分层图 → 图层包 → 检查台 → Spine 4.3 → Zipzi → 视频与衔接检查。
 
 用法：python3 -W ignore wallpaper.py <子命令> [选项]
-子命令：split, psd2pack, check-pack, parts, checker, spine, check-spine, zipzi, movie, check-loop, all
+子命令：studio, split, psd2pack, check-pack, parts, checker, spine, check-spine, zipzi, movie, check-loop, all
 """
 
 from __future__ import annotations
@@ -16,6 +16,12 @@ from typing import List, Optional, Tuple
 _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
+
+# studio 只用标准库，要在载入 numpy 等依赖之前分派，没有安装它们也能打开设置
+if __name__ == "__main__" and sys.argv[1:2] == ["studio"]:
+    from studio_server import main as _studio_main
+
+    raise SystemExit(_studio_main(sys.argv[2:]))
 
 from pack_tools import check_pack, export_checker, export_parts, parse_size, psd2pack
 from spine_check import check_spine
@@ -322,8 +328,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # 0. split（转发至 split_job.py）
-    p0 = sub.add_parser("split", help="转发至 split_job.py（plan / prepare / place）")
+    p0 = sub.add_parser("split", help="转发至 split_job.py（plan / prepare / generate / place）")
     p0.add_argument("split_args", nargs=argparse.REMAINDER, help="传递给 split_job.py 的参数")
+
+    # 本机服务（在 main 中提前分派，这里只为列入帮助）
+    sub.add_parser("studio", help="在本机打开检查台，可以使用生图设置", add_help=False)
 
     # 1. psd2pack
     p1 = sub.add_parser("psd2pack", help="将 PSD 转换为 layer-pack/1 图层包")
@@ -434,6 +443,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         import split_job
 
         return int(split_job.main(norm_argv[1:]))
+    if norm_argv and norm_argv[0] == "studio":
+        import studio_server
+
+        return int(studio_server.main(norm_argv[1:]))
 
     parser = build_parser()
     # 针对 `spine --rig ... --images ... OUTDIR`（省略 PACK 位置参数）作友好处理

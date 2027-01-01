@@ -272,7 +272,20 @@ python3 -W ignore tools/wallpaper.py checker example_fox/pack 试做/检查台 -
    python3 -W ignore tools/wallpaper.py split prepare 新图/split_jobs.json --out 新图/pack
    ```
 
-3. 用生图工具逐件生成，保存为 `新图/pack/gen/<id>.png` 或 `.webp`，背景要透明。
+3. 打开检查台，点击右上角的“生图设置”，选择 UPdream、TapNow 或自己的 API，登录并选好模型：
+
+   ```bash
+   python3 tools/wallpaper.py studio
+   ```
+
+   然后逐件生成。第一条只列出件数和预估费用，第二条才会开始生成并扣费：
+
+   ```bash
+   python3 -W ignore tools/wallpaper.py split generate 新图/split_jobs.json --out 新图/pack
+   python3 -W ignore tools/wallpaper.py split generate 新图/split_jobs.json --out 新图/pack --yes
+   ```
+
+   也可以用其他生图工具，保存为 `新图/pack/gen/<id>.png` 或 `.webp`，背景要透明。
 4. 对位并组成图层包，然后打开 `新图/pack/compare.png` 查看叠合效果：
 
    ```bash
@@ -311,7 +324,9 @@ python3 -W ignore tools/wallpaper.py check-loop 新图/成品/loop.mp4
 | --- | --- |
 | `split plan` | 检查部件表，列出需要生成的张数 |
 | `split prepare` | 裁图、画标记、写提示词 |
+| `split generate` | 按生图设置逐件生成，加 `--yes` 才会开始 |
 | `split place` | 对位、还原原图像素、组成图层包 |
+| `studio` | 在本机打开检查台，可以使用生图设置 |
 | `psd2pack` | 把分层 PSD 转成图层包 |
 | `check-pack` | 检查文件、尺寸、剪贴、噪点和叠合误差 |
 | `parts` | 输出部件清单（Markdown 和 CSV） |

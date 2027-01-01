@@ -1,6 +1,6 @@
 # 动态壁纸后端工具（`wallpaper.py`）
 
-离线 Python 工具组，负责将分层 PSD／图层包转换为检查台数据、Spine 4.3 通用项目文件夹、Zipzi 项目文件、循环视频与衔接检查。
+Python 工具组，负责将分层 PSD／图层包转换为检查台数据、Spine 4.3 通用项目文件夹、Zipzi 项目文件、循环视频与衔接检查。
 
 ## 环境需求
 
@@ -18,19 +18,34 @@
    export ZIPZI_PYTHON=/path/to/zipzi_env/bin/python
    ```
 3. **视频解码（`check-loop`）**：使用 `PATH` 中的 `ffmpeg`。
-4. **生图工具（仅 `split` 流程中间步骤需要）**：本工具组完全离线、不含内置生图界面；`split prepare` 产出裁图与提示词后，可用任意支持透明背景的生图工具生成 `<WORKDIR>/gen/<id>.png`（或 `.webp`），再由 `split place` 对位成图层包。
+4. **生图来源（仅 `split` 流程中间步骤需要）**：`split generate` 可以使用 UPdream（需安装 `updream` 0.2.0 或以上）、TapNow 或兼容 OpenAI 的 API，在 `studio` 的“生图设置”中登录和选择。也可以用任意支持透明背景的生图工具生成 `<WORKDIR>/gen/<id>.png`（或 `.webp`），再由 `split place` 对位成图层包。
+
+除了 `studio` 的登录与查询，以及 `split generate`，其他命令都不联网。`studio` 只用标准库，不需要安装第 1 项的依赖。
 
 ## 模块结构
 
-- `wallpaper.py`：主 CLI 入口（含 `split` 转发与全部 10 个子命令）
-- `split_job.py`：第一步“拆分”工具（`plan`、`prepare`、`place`）
+- `wallpaper.py`：主 CLI 入口（含 `split` 转发与其余子命令）
+- `split_job.py`：第一步“拆分”工具（`plan`、`prepare`、`generate`、`place`）
+- `studio_server.py`：`studio`，本机页面与生图设置接口
+- `gen_settings.py`：生图设置、登录凭证与三个来源的连接
+- `gen_run.py`：`split generate` 的提交、等待、续跑与保存
 - `pack_tools.py`：`psd2pack`、`check-pack`、`parts`、`checker`
 - `spine_tools.py`：`spine`（自动建立骨架 + `--rig` 整理、网格绕向与骨骼顺序规范化）
 - `spine_check.py`：`check-spine`（8 项骨架与动作验证）
 - `zipzi_bridge.py` + `_zipzi_worker.py`：`zipzi`、`movie`、`check-loop`
 - `test_wallpaper.py`：基于小型合成图层包运行的自动化测试
+- `test_generation.py`：生图设置与生成的自动化测试，只用假服务，不联网
 
 ## 子命令用法
+
+### `studio`：在本机打开检查台和生图设置
+```bash
+python3 tools/wallpaper.py studio [检查台文件夹] [--port 47700] [--no-open]
+```
+- 只有这台电脑能打开，按 Ctrl-C 结束。端口被占用时会往后找，实际地址显示在终端。
+- 设置存在 `~/.live-wallpaper/config.json`，不含密钥。TapNow 登录凭证和自定义 API Key 存在同一文件夹的 `credentials.json`，没有加密，只有当前用户可以读取，不要分享或提交到仓库。
+- UPdream 的 Key 直接交给 `updream` 命令行保存，登录后这台电脑的 `updream` 都会使用这个账号。
+- 自定义 API 的 Key 只用于保存它时的主机，换了主机要重新填写。
 
 ### 0. `split`（转发至 `split_job.py`）：拆分裁图与对位成图层包
 ```bash
@@ -40,12 +55,17 @@ python3 -W ignore wallpaper.py split plan jobs.json [--no-source]
 # 按 resolution 裁出白底输入图、红色标记图与完整提示词至 <WORKDIR>/in/
 python3 -W ignore wallpaper.py split prepare jobs.json --out WORKDIR [--only id,...]
 
-# （外部步骤）使用任意生图工具根据 <WORKDIR>/in/ 生成透明背景部件，结果保存为 <WORKDIR>/gen/<id>.png（或 .webp）
+# 按生图设置逐件生成，结果保存为 <WORKDIR>/gen/<id>.png（或 .webp）。不加 --yes 只列出内容，不上传也不生成
+python3 -W ignore wallpaper.py split generate jobs.json --out WORKDIR [--only id,...] \
+  [--provider updream|tapnow|api] [--model M] [--resolution 2K] [--yes] [--force] [--resubmit]
 
 # ECC 对位、还原原图可见像素、输出 layer-pack/1 图层包与 compare.png
 python3 -W ignore wallpaper.py split place jobs.json --out WORKDIR
 ```
 - `prepare` 完成时会列出每个部件的输入裁图、提示词路径与目标保存文件名。
+- `generate` 一件失败就停止，不会继续扣费。已有结果的会跳过，`--force` 才会重做，旧图移到 `gen/old/`。
+- 提交记录存在 `gen/.tasks.json`。中断或断网后重新运行同一条命令：UPdream 和 TapNow 用同一个编号继续，不会重复扣费；自定义 API 没有这种编号，没收到确认时会停下来，先到平台核对，确认没有生成后再加 `--resubmit`。
+- 需要透明背景而结果没有时，会存成 `gen/<id>.opaque.png`。去背后另存为 `gen/<id>.png`，`place` 才会使用。TapNow 的结果都属于这种情况。
 - `place` 支持 `.png` 与 `.webp`，以及尺寸与裁图不同但比例相符的结果图；若有缺文件会一次性列出所有缺失项并以退出码 `1` 停止；透明部件若完全不含透明像素会输出警告。
 
 ### 1. `psd2pack`：PSD 转图层包
