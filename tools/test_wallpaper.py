@@ -958,6 +958,43 @@ class TestWallpaperTools(unittest.TestCase):
         cp = check_pack(out_dir)
         self.assertTrue(cp["ok"], cp["errors"])
 
+    def test_place_leaves_no_edge_lines_from_layers_above(self) -> None:
+        """前面图层的柔边不能印到后面的图层上；大片半透明部分仍按原图还原。"""
+        size, root = 240, self.root / "split_edges"
+        (root / "out" / "gen").mkdir(parents=True)
+        yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+        ball = np.zeros((size, size, 4), np.float32)
+        ball[..., 0], ball[..., 1], ball[..., 2] = 150 + xx * 0.2, 130 + yy * 0.2, 215
+        ball[..., 3] = np.clip(95 - np.hypot(xx - 120, yy - 120), 0, 1) * 255
+        # 一束浅色头发：深色描边、2 像素柔边；右侧连着大片半透明的影子
+        edge = np.abs(xx - 110 - 12 * np.sin(yy / 40))
+        hair = np.zeros_like(ball)
+        hair[..., :3] = np.where((edge < 14)[..., None], 245.0, 70.0)
+        hair[..., 3] = np.clip((18 - edge) / 2, 0, 1) * 255
+        shade = (xx > 150) & (xx < 190) & (hair[..., 3] == 0)
+        hair[shade] = (150, 130, 200, 60)
+        source = np.full((size, size, 3), (175.0, 225.0, 240.0), np.float32)
+        for layer in (ball, hair):
+            a = layer[..., 3:] / 255.0
+            source = source * (1 - a) + layer[..., :3] * a
+        Image.fromarray(np.round(source).astype(np.uint8)).save(root / "src.png")
+        jobs = []
+        for order, (jid, layer) in enumerate((("ball", ball), ("hair", hair))):
+            _save_rgba(root / "out" / "gen" / f"{jid}.png", np.round(layer).astype(np.uint8))
+            jobs.append({"id": jid, "name": jid, "group": "g", "order": order, "ratio": "1:1", "box": [0, 0, size, size], "what": jid})
+        path = root / "jobs.json"
+        path.write_text(json.dumps({"format": "split-jobs/1", "source": "src.png", "resolution": "1K", "groups": [{"name": "g"}], "jobs": jobs}))
+        split_job.run_place(path, root / "out")
+
+        info = {x["id"]: x for x in json.loads((root / "out" / "layers.json").read_text(encoding="utf-8"))["layers"]}["ball"]
+        x0, y0 = int(info["x"]), int(info["y"])
+        got = np.array(Image.open(root / "out" / info["file"]).convert("RGBA"), np.float32)
+        want = ball[y0 : y0 + got.shape[0], x0 : x0 + got.shape[1]]
+        area = (edge < 30)[y0 : y0 + got.shape[0], x0 : x0 + got.shape[1]] & (np.hypot(xx - 120, yy - 120) < 85)[y0 : y0 + got.shape[0], x0 : x0 + got.shape[1]]
+        self.assertLess(float(np.abs(got[..., :3] - want[..., :3]).max(axis=2)[area].max()), 10.0, "后面的图层留下了前面图层的边线")
+        # 影子中央仍取自原图
+        self.assertLess(float(np.abs(got[120 - y0, 172 - x0, :3] - source[120, 172]).max()), 3.0)
+
     def test_review_item_9_pieces_split(self) -> None:
         """复核第 9 项：pieces 按连通区域拆层（gap 合并、多余小件并入最近、少件报错、小于 min_area 警告丢弃、叠合逐像素一致、motion map）。"""
         work_dir = self.root / "split_pieces"

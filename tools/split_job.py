@@ -678,6 +678,19 @@ def _refine_vis_mask(
     return clean_vis, min_kept
 
 
+def _edge_band(vis_mask: np.ndarray, gen_a: np.ndarray, scale: float) -> np.ndarray:
+    """前面图层实色边缘的半透明像素，再往外约 1*scale 像素。
+
+    原图在这里混有前面图层的颜色，后面的图层不能从原图还原，否则单独移动时会露出淡淡的边线。
+    只取靠近实色边缘的部分，大片半透明的阴影或光晕不受影响。
+    """
+    rad = max(1, int(round(1.5 * scale)))
+    kern = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rad + 1, 2 * rad + 1))
+    soft = (cv2.dilate(vis_mask.astype(np.uint8), kern) > 0) & (gen_a > 0.0)
+    ring = 2 * max(1, int(round(scale))) + 1
+    return cv2.dilate((vis_mask | soft).astype(np.uint8), np.ones((ring, ring), np.uint8)) > 0
+
+
 def _blend_interior_seam_rgb(
     orig_crop: np.ndarray,
     gen_rgb_corr: np.ndarray,
@@ -999,6 +1012,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
     layers_dir.mkdir(parents=True, exist_ok=True)
 
     claimed = np.zeros((H, W), dtype=bool)
+    edges = np.zeros((H, W), dtype=bool)  # 前面图层的柔边，见 _edge_band
     results_by_id: Dict[str, Dict[str, Any]] = {}
     warnings: List[str] = []
 
@@ -1032,7 +1046,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
         gen_raw = gen_raw_u8.astype(np.float32)
         gen_pm = _resize_premul_float(gen_raw, bw, bh)
         orig_crop, in_bounds = _extract_region(orig_full, bx0, by0, bx1, by1)
-        claimed_crop, _ = _extract_region(claimed, bx0, by0, bx1, by1)
+        claimed_crop, _ = _extract_region(claimed | edges, bx0, by0, bx1, by1)
         unclaimed_crop = ~claimed_crop
 
         aligned_pm, cc, shift_px, applied, warn_msg = _ecc_align_layer(
@@ -1074,7 +1088,9 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             sx0, sy0 = max(bx0, 0), max(by0, 0)
             sx1, sy1 = min(bx1, W), min(by1, H)
             if sx1 > sx0 and sy1 > sy0:
-                claimed[sy0:sy1, sx0:sx1] |= vis_mask[sy0 - by0 : sy1 - by0, sx0 - bx0 : sx1 - bx0]
+                inner = (slice(sy0 - by0, sy1 - by0), slice(sx0 - bx0, sx1 - bx0))
+                claimed[sy0:sy1, sx0:sx1] |= vis_mask[inner]
+                edges[sy0:sy1, sx0:sx1] |= _edge_band(vis_mask, gen_a, scale)[inner]
 
         gen_rgb_corr = _low_freq_color_match(gen_rgb, gen_a, orig_crop, vis_mask, scale)
         out_rgb = _blend_interior_seam_rgb(
