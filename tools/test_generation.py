@@ -213,9 +213,9 @@ class FakeWeb:
             result = {"estimate": {"amount": 5, "currency": "TAPIES"}}
         elif name == "submit_task":
             self.created.append(arguments)
-            result = {"task_id": "task_1", "status": "queued"}
+            result = {"id": "task_1", "status": "queued", "artifacts": [], "question": None, "error": None}
         elif name == "get_task":
-            result = {"task_id": arguments["task_id"], "status": "succeeded", "artifacts": [{"type": "image", "url": self.url + "/flat.png"}]}
+            result = {"id": arguments["task_id"], "status": "succeeded", "artifacts": [{"type": "image", "url": self.url + "/flat.png"}]}
         else:
             result = {"isError": True, "text": "Unknown tool"}
         wrapped = {"jsonrpc": "2.0", "id": message["id"], "result": {
@@ -665,9 +665,9 @@ class GenerateTest(Base):
         run = ("--provider", "tapnow", "--yes", "--only", "a")
         problem = lambda code, detail: {"isError": True, "code": code, "detail": detail}
         for reply, expected in (
-            ({"task_id": "task_q", "status": "input_required", "question": {"kind": "spend_confirmation", "text": "已花 5000"}}, "已花 5000"),
+            ({"id": "task_q", "status": "input_required", "question": {"kind": "spend_confirmation", "text": "已花 5000"}}, "已花 5000"),
             (problem("billing.insufficient_balance", "short by 3"), "余额不足"), (problem("billing.plan_required", ""), "付费方案"),
-            (problem("common.invalid_input", "bad"), "没有接受这些参数"), ({"task_id": "t", "status": "failed", "error": {"message": "审核"}}, "审核"),
+            (problem("common.invalid_input", "bad"), "没有接受这些参数"), ({"id": "t", "status": "failed", "error": {"message": "审核"}}, "审核"),
         ):
             with self.subTest(expected=expected):
                 self.web.tool = {"submit_task": reply}

@@ -995,6 +995,52 @@ class TestWallpaperTools(unittest.TestCase):
         # 影子中央仍取自原图
         self.assertLess(float(np.abs(got[120 - y0, 172 - x0, :3] - source[120, 172]).max()), 3.0)
 
+    def test_place_flags_part_drawn_at_wrong_angle(self) -> None:
+        """生成图画错角度时要警告，不贴原图；后面的图层也不能把它在原图里的像素当成自己的。"""
+        size, root = 240, self.root / "split_mismatch"
+        yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+        cloth = np.zeros((size, size, 4), np.float32)
+        cloth[20:220, 20:220] = (190, 165, 225, 255)
+        badge = np.zeros_like(cloth)
+        badge[..., :3] = (180, 150, 215)
+        badge[np.abs(xx - yy * 0.6 - 30) < 14] = (80, 50, 110, 0)
+        badge[np.hypot(xx - 150, yy - 90) < 16] = (245, 235, 250, 0)
+        badge[..., 3] = np.clip(70 - np.hypot(xx - 120, yy - 120), 0, 1) * 255
+        source = np.full((size, size, 3), (175.0, 225.0, 240.0), np.float32)
+        for layer in (cloth, badge):
+            a = layer[..., 3:] / 255.0
+            source = source * (1 - a) + layer[..., :3] * a
+        root.mkdir()
+        Image.fromarray(np.round(source).astype(np.uint8)).save(root / "src.png")
+        jobs = [{"id": jid, "name": jid, "group": "g", "order": order, "ratio": "1:1", "box": [0, 0, size, size], "what": jid}
+                for order, jid in enumerate(("cloth", "badge"))]
+        path = root / "jobs.json"
+        path.write_text(json.dumps({"format": "split-jobs/1", "source": "src.png", "resolution": "1K", "groups": [{"name": "g"}], "jobs": jobs}))
+
+        for name, drawn, wrong in (("right", badge, False), ("wrong", np.rot90(badge).copy(), True)):
+            with self.subTest(name):
+                out = root / name
+                (out / "gen").mkdir(parents=True)
+                for jid, layer in (("cloth", cloth), ("badge", drawn)):
+                    _save_rgba(out / "gen" / f"{jid}.png", np.round(layer).astype(np.uint8))
+                res = split_job.run_place(path, out)
+                flagged = [w for w in res["warnings"] if "不吻合" in w]
+                self.assertEqual((len(flagged), res["per_layer"]["badge"]["mismatch"], res["per_layer"]["cloth"]["mismatch"]), (int(wrong), wrong, False), res["warnings"])
+                info = {x["id"]: x for x in json.loads((out / "layers.json").read_text(encoding="utf-8"))["layers"]}
+                full = {}
+                for jid in ("cloth", "badge"):
+                    full[jid] = np.zeros((size, size, 4), np.float32)
+                    img = np.array(Image.open(out / info[jid]["file"]).convert("RGBA"), np.float32)
+                    x, y = int(info[jid]["x"]), int(info[jid]["y"])
+                    full[jid][y : y + img.shape[0], x : x + img.shape[1]] = img
+                inside = np.hypot(xx - 120, yy - 120) < 62
+                self.assertLess(float(np.abs(full["cloth"][..., :3] - cloth[..., :3]).max(axis=2)[inside].max()), 5.0, "布料混入了徽章的像素")
+                if wrong:
+                    self.assertIn("badge", flagged[0])
+                    self.assertEqual(info["badge"]["made"], ["generated"])
+                else:
+                    self.assertGreater(info["badge"]["visible"], 0.9)
+
     def test_review_item_9_pieces_split(self) -> None:
         """复核第 9 项：pieces 按连通区域拆层（gap 合并、多余小件并入最近、少件报错、小于 min_area 警告丢弃、叠合逐像素一致、motion map）。"""
         work_dir = self.root / "split_pieces"

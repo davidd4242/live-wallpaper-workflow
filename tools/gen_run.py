@@ -343,7 +343,7 @@ class TapNowSource(Source):
                     raise TaskFailed(error.code, str(error)) from None
                 raise GenError(error.code, f"{error}没有收到提交确认，重新运行会用同一个编号继续，不会重复扣费。") from None
             self._ended(reply)
-            task_id = reply.get("task_id")
+            task_id = reply.get("id")
             if not isinstance(task_id, str) or not task_id:
                 raise GenError("BAD_REPLY", "TapNow 没有返回任务编号，重新运行会用同一个编号继续。", 502)
             row["task_id"] = task_id

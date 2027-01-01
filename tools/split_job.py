@@ -626,6 +626,33 @@ def _ecc_align_layer(
     return warped_pm, float(cc), max_shift, True, None
 
 
+def _visible_match(
+    gen_rgb: np.ndarray, orig_crop: np.ndarray, open_mask: np.ndarray, scale: float
+) -> Optional[Tuple[float, float]]:
+    """部件露出来的部分与原图有多像：（颜色接近的比例, 明暗图案的相关度）。露出太少时无法判断，返回 None。
+
+    ECC 相关度连部件周围的画面也算在内，画对的部件可能偏低，画错的也可能偏高，所以另外只比部件自己。
+    """
+    if int(open_mask.sum()) < 100 * scale * scale:
+        return None
+    color = float((np.abs(gen_rgb - orig_crop).max(axis=2) < 48.0)[open_mask].mean())
+    inner = cv2.erode(open_mask.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    if not inner.any():
+        inner = open_mask
+    a, b = (cv2.GaussianBlur((rgb @ _LUM_WEIGHTS).astype(np.float32), (0, 0), scale)[inner] for rgb in (gen_rgb, orig_crop))
+    a, b = a - a.mean(), b - b.mean()
+    norm = float(np.sqrt(float((a * a).sum()) * float((b * b).sum())))
+    return color, float((a * b).sum()) / norm if norm > 1e-3 else 0.0
+
+
+def _is_mismatch(match: Optional[Tuple[float, float]], open_area: float) -> bool:
+    """门槛按 61 件现成图层量得：画对的、轻微偏移的，与故意转错角度、左右反转的比较。"""
+    if match is None:
+        return False
+    color, pattern = match
+    return (color < 0.75 and pattern < 0.75) or (open_area >= 1000 and color < 0.92 and pattern < 0.5)
+
+
 def _refine_vis_mask(
     raw_vis: np.ndarray,
     unclaimed_crop: np.ndarray,
@@ -1071,11 +1098,19 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
         color_diff = np.abs(gen_rgb - orig_crop).max(axis=2)
         hidden = bool(job.get("hidden", False))
         blend = str(job.get("blend", "normal"))
-        if hidden:
+        open_mask = in_bounds & unclaimed_crop & opaque_mask
+        match = None if hidden or blend != "normal" else _visible_match(gen_rgb, orig_crop, open_mask, scale)
+        mismatch = _is_mismatch(match, float(open_mask.sum()) / (scale * scale))
+        if match and mismatch:
+            warnings.append(
+                f"图层“{jname}”({jid})：露出的部分与原图不吻合（颜色接近 {match[0] * 100:.0f}%，图案相关度 {match[1]:.2f}），"
+                "没有贴回原图像素。请对照 compare.png：可能是生成图的角度或位置不对，也可能是遮住它的图层没有放进来。"
+            )
+        if hidden or mismatch:
             vis_mask = np.zeros((bh, bw), dtype=bool)
             min_island_area: Optional[int] = None
         else:
-            raw_vis = in_bounds & unclaimed_crop & opaque_mask & (color_diff < 48.0)
+            raw_vis = open_mask & (color_diff < 48.0)
             vis_mask, min_island_area = _refine_vis_mask(
                 raw_vis=raw_vis,
                 unclaimed_crop=unclaimed_crop,
@@ -1089,8 +1124,10 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             sx1, sy1 = min(bx1, W), min(by1, H)
             if sx1 > sx0 and sy1 > sy0:
                 inner = (slice(sy0 - by0, sy1 - by0), slice(sx0 - bx0, sx1 - bx0))
-                claimed[sy0:sy1, sx0:sx1] |= vis_mask[inner]
-                edges[sy0:sy1, sx0:sx1] |= _edge_band(vis_mask, gen_a, scale)[inner]
+                # 不吻合的部件仍然占住自己的位置，免得后面的图层把它在原图里的像素当成自己的
+                taken = open_mask if mismatch else vis_mask
+                claimed[sy0:sy1, sx0:sx1] |= taken[inner]
+                edges[sy0:sy1, sx0:sx1] |= _edge_band(taken, gen_a, scale)[inner]
 
         gen_rgb_corr = _low_freq_color_match(gen_rgb, gen_a, orig_crop, vis_mask, scale)
         out_rgb = _blend_interior_seam_rgb(
@@ -1182,6 +1219,7 @@ def run_place(jobs_path: Path, out_dir: Path) -> Dict[str, Any]:
             "ecc": round(cc, 4),
             "shift_px": round(shift_px, 3),
             "aligned": applied,
+            "mismatch": mismatch,
             "visible": vis_ratio,
             "min_vis_island_area": min_island_area,
             "alpha_exact_match": alpha_exact,
@@ -1339,7 +1377,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             res = run_place(Path(args.jobs_json), Path(args.out))
             print(f"[place] 完成：{res['pack_dir']}（共 {res['layers_count']} 层）")
             for jid, info in res["per_layer"].items():
-                status = "已对位" if info["aligned"] else "保持原位"
+                status = "与原图不吻合" if info["mismatch"] else "已对位" if info["aligned"] else "保持原位"
                 print(
                     f"  - {jid:<16} ecc={info['ecc']:.4f}  位移={info['shift_px']:.2f}px  "
                     f"露出={info['visible'] * 100:5.1f}%  [{status}]"
